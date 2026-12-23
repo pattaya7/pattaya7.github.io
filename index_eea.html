@@ -30,6 +30,7 @@
 	<input type="hidden" id="input_position" value="0">
 	<input type="hidden" id="input_position_data_id" value="0">
 	<div class="top_nav_btn" id="ths">THS</div><!-- Thai song and lyrics -->
+	<div class="top_nav_btn" id="thsb">THSB</div><!-- Thai elementary school book -->
 	<div class="top_nav_btn" id="eea">EEA</div><!-- Every day activities for English -->
 	<div class="top_nav_btn" id="smt">SMT</div><!-- Small Talks -->
 	<div class="top_nav_btn" id="e10">E10</div>
@@ -3601,6 +3602,10 @@
 	$(document).ready(function(){   
 		$('#ths').click(function(){              
 			window.location.href = './index.html';
+		});
+		
+		$('#thsb').click(function(){              
+			window.location.href = './thai-textbook-reader.html';
 		});
 		
 		$('#eea').click(function(){              

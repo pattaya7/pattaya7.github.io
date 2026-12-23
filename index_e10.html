@@ -21,8 +21,10 @@
 
 <body>
 <div class="top_nav">
-	<div class="top_nav_btn" id="ths">THS</div>
-	<div class="top_nav_btn" id="eea">EEA</div>
+	<div class="top_nav_btn" id="ths">THS</div><!-- Thai song and lyrics -->
+	<div class="top_nav_btn" id="thsb">THSB</div><!-- Thai elementary school book -->
+	<div class="top_nav_btn" id="eea">EEA</div><!-- Every day activities for English -->
+	<div class="top_nav_btn" id="smt">SMT</div><!-- Small Talks -->
 	<div class="top_nav_btn" id="e10">E10</div>
 </div>
 <div class="eea_top"></div>
@@ -1407,8 +1409,16 @@
 			window.location.href = './index.html';
 		});
 		
+		$('#thsb').click(function(){              
+			window.location.href = './thai-textbook-reader.html';
+		});
+		
 		$('#eea').click(function(){              
 			window.location.href = './index_eea.html';
+		});
+		
+		$('#smt').click(function(){              
+			window.location.href = './index_smt.html';
 		});
 		
 		$('#e10').click(function(){              
