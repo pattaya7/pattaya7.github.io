@@ -6,6 +6,26 @@
 <meta name="referrer" content="no-referrer">
 <title>Thai Textbook Reader</title>
 <meta name="claude:search" content="태국어 초등학교 교과서 페이지를 옮겨 놓은 학습용 페이지. 태국어 단어를 누르면 태국어·영어·일본어 뜻이 팝업으로 나오고, 각 언어를 소리로 들을 수 있으며, 예문 버튼으로 예문과 음성도 볼 수 있다. 종이 교과서 느낌의 따뜻한 색상. 태국어 리더, 어휘 학습 카드와 비슷하다.">
+<link rel="stylesheet" type="text/css" href="css.css">
+<script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+<!--font-awsome icons-->
+<script defer src="https://use.fontawesome.com/releases/v5.2.0/js/all.js" integrity="sha384-4oV5EgaV02iISL2ban6c/RmotsABqE4yZxZLcYMAdG7FAPsyHYAPpywE9PJo+Khy" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
+        integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog=="
+        crossorigin="anonymous" />
+</head>
+<body>
+
+<div class="top_nav">
+	<input type="hidden" id="input_position" value="0">
+	<input type="hidden" id="input_position_data_id" value="0">
+	<div class="top_nav_btn" id="ths">THS</div><!-- Thai song and lyrics -->
+	<div class="top_nav_btn" id="thsb">THSB</div><!-- Thai elementary school book -->
+	<div class="top_nav_btn" id="eea">EEA</div><!-- Every day activities for English -->
+	<div class="top_nav_btn" id="smt">SMT</div><!-- Small Talks -->
+	<div class="top_nav_btn" id="e10">E10</div>
+	<div id="eea_chapter"></div>
+</div>
 <style>
 :root{--bg:#f6f0e4;--paper:#fffdf7;--ink:#2b2622;--muted:#7a6f63;--line:#d8cdb8;--accent:#c4492b;--accent-soft:#f6dfd6;--blue:#2f6f8f;--green:#4a7c3f}
 @media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--paper:#26221e;--ink:#f1e9dc;--muted:#a79b8a;--line:#443d34;--accent:#ee8a6c;--accent-soft:#44281f;--blue:#7fbbd9;--green:#9bc98f}}
@@ -13,8 +33,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
 <style>
 header.top{max-width:720px;margin:0 auto;padding:20px 16px 8px}
 header.top h1{font-size:1.1rem;margin:0;color:var(--accent)}
@@ -25,13 +43,13 @@ header.top p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
 .nav span{font-size:.9rem;color:var(--muted)}
 main{max-width:720px;margin:0 auto 40px;padding:0 16px}
 .page{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px 24px 32px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.page h2.th-title{text-align:center;font-size:2rem;margin:0 0 18px}
+.page h2.th-title{text-align:center;font-size:1.5rem;margin:0 0 18px}
 .toc-row{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.toc-row.has:hover{background:var(--accent-soft)}.toc-row.off{cursor:default;opacity:.45}.dot{color:var(--accent);font-size:.6em;vertical-align:middle}.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pics>div{grid-column:1/-1}.pics>.half{grid-column:auto}.pics>.half .pic{font-size:3rem;min-height:110px;white-space:nowrap;letter-spacing:0}
 .toc-head,.toc-row{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:8px;padding:12px 4px;border-bottom:1px solid var(--line)}
-.toc-head{font-size:1.4rem;border-bottom:2px solid var(--ink)}
-.toc-row .no{text-align:center;font-size:1.3rem;color:var(--muted)}
-.toc-row .pg,.toc-head .pg{text-align:right;font-size:1.3rem}
-.toc-row .title{font-size:1.5rem}
+.toc-head{font-size:1.05rem;border-bottom:2px solid var(--ink)}
+.toc-row .no{text-align:center;font-size:.98rem;color:var(--muted)}
+.toc-row .pg,.toc-head .pg{text-align:right;font-size:.98rem}
+.toc-row .title{font-size:1.13rem}
 .w{cursor:pointer;border-radius:6px;padding:0 2px;margin:0 1px;border-bottom:2px dotted transparent;transition:background .15s}
 .w:hover,.w:focus-visible{background:var(--accent-soft);border-bottom-color:var(--accent);outline:none}
 .hint{margin:14px 4px 0;color:var(--muted);font-size:.8rem;text-align:center}
@@ -46,7 +64,7 @@ main{max-width:720px;margin:0 auto 40px;padding:0 16px}
 .lang:first-of-type{border-top:0}
 .tag{font-size:.7rem;font-weight:700;text-align:center;border-radius:6px;padding:3px 0;color:#fff}
 .tag.th{background:var(--accent)}.tag.en{background:var(--blue)}.tag.ja{background:var(--green)}
-.lang .txt{font-size:1.45rem;word-break:break-word}
+.lang .txt{font-size:1.09rem;word-break:break-word}
 .lang .sub{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}.lang .sub b{display:block;font-weight:500;color:var(--ink);font-size:.88rem;margin-top:2px}
 .snd{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.05rem}
 .snd:hover,.snd.on{background:var(--accent-soft);border-color:var(--accent)}
@@ -55,17 +73,17 @@ main{max-width:720px;margin:0 auto 40px;padding:0 16px}
 .exbtn:hover{filter:brightness(1.08)}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;white-space:nowrap;margin-right:10px;border-radius:12px;background:var(--accent-soft);font-size:1.6rem;vertical-align:middle;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pic{display:flex;align-items:center;justify-content:center;min-height:130px;border-radius:14px;background:linear-gradient(135deg,var(--accent-soft),var(--bg));font-size:4.2rem;letter-spacing:.1em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.cap{text-align:center;font-size:1.7rem;margin:8px 0 2px}
+.cap{text-align:center;font-size:1.28rem;margin:8px 0 2px}
 .capko{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:6px}
-.pgno{font-size:1.2rem;color:var(--muted);margin:-8px 0 8px}
+.pgno{font-size:.9rem;color:var(--muted);margin:-8px 0 8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.les h4{font-size:1.25rem;margin:22px 0 8px}.les h5{font-size:1.1rem;margin:18px 0 6px;padding-left:12px}.les small{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px}
-.les .rd{padding-left:28px;font-size:1.3rem;margin:6px 0}.plain{color:var(--ink)}.lt .w{margin:0 7px}.two{display:grid;grid-template-columns:1fr 1fr}.two>div:first-child{border-right:1px solid var(--ink)}.two .rd{padding-left:12px;font-size:1.1rem}.dr{display:flex;flex-wrap:wrap;gap:6px 26px}.dr .w{margin:0}
+.les h4{font-size:.94rem;margin:22px 0 8px}.les h5{font-size:1.1rem;margin:18px 0 6px;padding-left:12px}.les small{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px}
+.les .rd{padding-left:28px;font-size:.98rem;margin:6px 0}.plain{color:var(--ink)}.lt .w{margin:0 7px}.two{display:grid;grid-template-columns:1fr 1fr}.two>div:first-child{border-right:1px solid var(--ink)}.two .rd{padding-left:12px;font-size:1.1rem}.dr{display:flex;flex-wrap:wrap;gap:6px 26px}.dr .w{margin:0}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;padding-left:12px;margin:6px 0}
 .tile{min-width:78px;text-align:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .tart{font-size:1.9rem;line-height:1.2;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.tth{font-size:1.6rem;font-weight:700;color:var(--green)}
-.box{border:1px solid var(--ink);border-radius:4px;padding:10px;text-align:center;font-size:1.4rem;margin:8px 0}
+.tth{font-size:1.2rem;font-weight:700;color:var(--green)}
+.box{border:1px solid var(--ink);border-radius:4px;padding:10px;text-align:center;font-size:1.05rem;margin:8px 0}
 .note{margin-top:10px;font-size:.78rem;color:var(--accent);display:none}
 .note.show{display:block}
 </style>
@@ -2829,7 +2847,7 @@ PAGE_IMGS.push({no:8,pics:[
   {art:"👧🚆",th:"แก้ว ดู รถไฟ",ko:"깨우가 기차를 봐요",half:1},
   {art:"👦🚆",th:"กล้า ดู รถไฟ",ko:"끌라가 기차를 봐요",half:1}]});
 PAGE_IMGS.push({no:7,html:()=>`<div class="les">
-  <h4 style="text-align:center;font-size:1.6rem">${w("ดู รถไฟ")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ดู รถไฟ")}</h4>
   <p class="rd">${w("กล้า")}</p>
   <p class="rd">${w("กล้า ดู รถไฟ")}</p>
   <p class="rd">${w("แก้ว")}</p>
@@ -2875,7 +2893,7 @@ PAGE_IMGS.push({no:14,pics:[
   {art:"👧🐶",th:"แก้ว เล่น กับ ดำ",ko:"깨우가 담과 놀아요"}]});
 PAGE_IMGS.push({no:13,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:150px;font-size:2rem;letter-spacing:0;flex-wrap:wrap;gap:4px 8px;padding:8px">👴🐶 👧👦 🐱🦆</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ลูกหมา")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ลูกหมา")}</h4>
   ${["ตา มี ลูกหมา","ตา มี ลูกหมา มา ให้ แก้ว","ลูกหมา ชื่อ ดำ","แก้ว เล่น กับ ดำ","กล้า ก็ เล่น กับ ดำ"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:15,html:()=>`<div class="les">
   <h4>${w("คำใหม่ในบทเรียน")}<small>새 단어</small></h4>
@@ -2914,7 +2932,7 @@ PAGE_IMGS.push({no:22,pics:[
   {art:"👨🗣️🐶",th:"พ่อ ว่า ดำ มา หา พ่อ ไวไว",ko:"아빠가 '담, 어서 아빠한테 와' 하고 말해요"}]});
 PAGE_IMGS.push({no:21,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:140px;font-size:2.2rem;letter-spacing:0;flex-wrap:wrap;gap:4px 8px;padding:8px">👧👦🐶 👨👩</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ลูกหมา ตา โต")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ลูกหมา ตา โต")}</h4>
   ${["ลูกหมา ชื่อ ดำ","ลูกหมา มี ตา โต","ลูกหมา ดู แก้ว","กล้า พา ลูกหมา ไป หา พ่อ","กล้า พา ลูกหมา ไป หา แม่","แก้ว ก็ ไป หา พ่อ กับ แม่","พ่อ ดู ดำ","ดำ ดู พ่อ","ดำ ดีใจ","พ่อ ว่า ดำ มา หา พ่อ ไวไว","ดำ ก็ ไป หา พ่อ ไวไว"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:23,html:()=>`<div class="les">
   <h4>${w("คำใหม่ในบทเรียน")}<small>새 단어</small></h4>
@@ -2955,7 +2973,7 @@ PAGE_IMGS.push({no:26,html:()=>`<div class="les">
    <div>${["ดูปูไปในรูปู","มาดูปูดูอีกา","กาโมโหดีลูกหมา","ตาไถนาตาใจดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:29,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:120px;font-size:2.4rem">🐱🐶👧</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ลูกแมว")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ลูกแมว")}</h4>
   ${["แก้ว กับ กล้า มี ลูกแมว", "ลูกแมว มี ขา สีดำ", "ลูกแมว มี หู สีดำ", "ลูกแมว ชื่อ แต้ม", "ลูกหมา มี ตา โต", "ลูกหมา มี สีดำ", "ลูกหมา ชื่อ ดำ", "ลูกหมา ดู ลูกแมว"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:30,pics:[
   {art:"🐱",th:"ลูกแมว",ko:"새끼 고양이"},
@@ -3000,7 +3018,7 @@ PAGE_IMGS.push({no:36,html:()=>`<div class="les">
    <div>${["ลูกแมวขำดำตาโต","ลูกแมวมีโบสีดำ","ลูกแมวขู่ลูกหมาขำ","แต้มกับดำเล่นดีดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:37,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🏠🐶👨👦</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("บ้าน สีแดง")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("บ้าน สีแดง")}</h4>
   ${["ดำ ไม่ มี บ้าน", "พ่อ ว่า ดำ ไม่ มี บ้าน", "พ่อ จะ ทำ บ้าน ให้ ดำ", "กล้า ดีใจ พ่อ จะ ทำ บ้าน ให้ ดำ", "กล้า ว่า กล้า จะ ช่วย พ่อ ทำ บ้าน ให้ ดำ", "พ่อ ตี ตะปู", "กล้า ช่วย พ่อ ตี ตะปู", "ดำ ดู พ่อ ตี ตะปู"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:38,pics:[
   {art:"🏠🌳",th:"บ้าน",ko:"집",half:1},
@@ -3042,7 +3060,7 @@ PAGE_IMGS.push({no:42,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["จะทำบ้านหมา", "ตีไปไม่ดู", "บ้านหมาทาสี", "ทำไปให้ขำ"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["มาดีตะปู", "ตะปูจะตำ", "ช่วยที่ช่วยทำ", "หมาดำบ้านแดง"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:45,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">👦👧🛻🚂🌾</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("เล่น รถ ใน นา")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("เล่น รถ ใน นา")}</h4>
   ${["ตา ทำ รถกระบะ ให้ กล้า เล่น", "ตา ทำ รถไฟ ให้ แก้ว เล่น", "กล้า เล่น รถกระบะ", "แก้ว เล่น รถไฟ", "ตา พา กล้า กับ แก้ว ไป นา", "กล้า เล่น รถกระบะ ใน นา", "แก้ว เล่น รถไฟ ใน นา"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:46,pics:[
   {art:"🚗🚲",th:"รถ",ko:"자동차",half:1},
@@ -3082,7 +3100,7 @@ PAGE_IMGS.push({no:50,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["กระบะเกเร", "รถไฟไปนา", "โมโหโยเย", "จะเล่นอะไร"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["เฉไปเฉมา", "เฉมาเฉไป", "เกเรไม่ได้", "เล่นให้ดีดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:53,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🐄🌾👨</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("แม่วัว ตัว โต")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("แม่วัว ตัว โต")}</h4>
   ${["มอ มอ มอ", "แม่วัว ร้อง มอ มอ", "พ่อ มี แม่วัว ตัว โต", "แม่วัว ตัว โต ให้ นม ดี", "กล้า กับ แก้ว ดื่ม นมวัว", "นมวัว ทำให้ ตัว โต", "แม่วัว ไม่ กิน น้ำ มา หนึ่ง วัน", "แม่วัว ไม่ กิน หญ้า มา หนึ่ง วัน", "แม่วัว ไม่ กิน น้ำ ไม่ กิน หญ้า", "แม่วัว ก็ ให้ นม ไม่ พอ"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:54,pics:[
   {art:"🐄",th:"แม่วัว ตัว โต",ko:"몸집이 큰 어미 소"},
@@ -3121,7 +3139,7 @@ PAGE_IMGS.push({no:58,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["วัวร้องมอมอ", "พ่อแม่ไปนา", "วัวกินหญ้าพอ", "แม่วัวโตไว"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["วัวขอกินหญ้า", "หาหญ้ามาให้", "แม่พ่อดีใจ", "วัวให้นมดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:61,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🐔🐔🐶👦👧</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("แม่ไก่ ไป ไหน")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("แม่ไก่ ไป ไหน")}</h4>
   ${["พ่อ พา วัว ไป กิน หญ้า ใน นา", "แม่ ทำ กับข้าว อยู่ ใน บ้าน", "แก้ว ช่วย แม่ ทำ กับข้าว", "พ่อ มี แม่ไก่ สอง ตัว", "ตัว หนึ่ง มี สีดำ ตัว หนึ่ง มี สีเทา", "กล้า ช่วย เอา ข้าว กับ น้ำ ให้ แม่ไก่ กิน", "แม่ไก่ สีดำ มา กิน ข้าว", "แม่ไก่ สีเทา หาย ไป", "แม่ไก่ สีเทา หาย ไป ไหน", "กล้า เที่ยว ตาม หา", "กล้า ไป ดู ใน นา ไม่ เจอ แม่ไก่"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:62,pics:[
   {art:"👨🐄🌱",th:"พ่อ พา วัว ไป กิน หญ้า",ko:"아빠가 소를 데리고 풀을 먹이러 가요"},
@@ -3162,7 +3180,7 @@ PAGE_IMGS.push({no:66,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["แม่ไก่ไปในนา", "พอดีเจอแม่วัว", "แม่วัวก็ใจดี", "ทำบ้านให้พอใจ"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["ไปหาหญ้าทำบ้านตัว", "ไก่สองตัวก็ดีใจ", "หญ้าที่มีเราจะให้", "วัวช่วยไก่เราช่วยกัน"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:69,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🐔🥚🥚🥚🌱</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ไข่ไก่ ใน กอ หญ้า")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ไข่ไก่ ใน กอ หญ้า")}</h4>
   ${["แม่ไก่ ออกไข่ ใน กอ หญ้า", "กล้า กับ แก้ว เจอ แม่ไก่ ออกไข่ ใน กอ หญ้า", "แม่ไก่ ออกไข่ กี่ ฟอง", "หนึ่ง ฟอง สอง ฟอง สาม ฟอง", "แม่ไก่ ออกไข่ สาม ฟอง", "แก้ว ว่า เรา จะ เอา ไข่ไก่ ไป ทำ อะไร ดี", "กล้า ว่า จะ เอา ไข่ไก่ ไป ขาย", "เรา จะ ได้ เงิน", "แก้ว ว่า จะ เอา ไข่ไก่ ไว้ กิน", "เรา จะ ได้ โต ไวไว"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:70,pics:[
   {art:"🥚",th:"หนึ่ง ฟอง",ko:"한 개"},
@@ -3218,7 +3236,7 @@ PAGE_IMGS.push({no:76,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["แม่ไก่พาลูกไก่", "ไก่มีขาสองขา", "เรามีสองมือดี", "ทำมาหากินได้"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["ออกเที่ยวไปที่ในนา", "พาลูกหากินโตไว", "สองขามีเราพอใจ", "ดูแม่ไก่ที่ในนา"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:79,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🧒👦🐥🐥🐥</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("เพื่อน ของ กล้า")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("เพื่อน ของ กล้า")}</h4>
   ${["จอม เป็น เพื่อน กับ กล้า", "จอม แวะ มา หา กล้า ที่ บ้าน", "กล้า ว่า ฉัน มี อะไร จะ ให้ ดู", "กล้า พา จอม ไป ดู แม่ไก่ และ ลูกไก่", "จอม ว่า เธอ มี ลูกไก่ แยะ", "ลูกไก่ มี กี่ ตัว", "หนึ่ง สอง สาม สี่ ห้า", "กล้า มี ลูกไก่ ห้า ตัว", "ลูกไก่ ห้า ตัว ร้อง เจี๊ยบ เจี๊ยบ"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:80,pics:[
   {art:"🧒🤝👦",th:"จอม เป็น เพื่อน กับ กล้า",ko:"쩜은 끌라와 친구예요"},
@@ -3268,7 +3286,7 @@ PAGE_IMGS.push({no:86,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["แม่แพะแวะมา", "เจอถั่วมีแยะ", "เราดื่มนมแพะ", "กินนมกินไข่"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["มาหาถั่วแระ", "ลูกแพะดีใจ", "ดื่มแยะโตไว", "กินได้โตดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:89,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">🧒👦👧👧⭕🥚</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("กาฟักไข่")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("กาฟักไข่")}</h4>
   ${["มะลิ เป็น เพื่อน ของ แก้ว", "มะลิ แวะ มา หา แก้ว ที่ บ้าน", "จอม ก็ แวะ มา เล่น กับ กล้า ที่ บ้าน", "กล้า ชวน แก้ว จอม กับ มะลิ มา เล่น ด้วย กัน", "แก้ว ว่า เรา จะ เล่น อะไร กัน ดี", "จอม ว่า เรา มา เล่น กาฟักไข่ กัน เถอะ", "จอม เป็น แม่กา ฟัก ไข่ ใน วงกลม", "จอม เป็น แม่กา มี ไข่ เยอะแยะ", "จอม เป็น แม่กา คอย เฝ้า ไข่ ใน วงกลม", "กล้า แก้ว และ มะลิ อยู่ นอก วงกลม", "กล้า แก้ว และ มะลิ จะ ไป เอา ไข่ แม่กา ใน วงกลม แต่ จอม ไม่ ให้"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:90,pics:[
   {art:"👧",th:"มะลิ",ko:"마리(이름)"},
@@ -3321,7 +3339,7 @@ PAGE_IMGS.push({no:96,html:()=>`<div class="les">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div>${["ลูกไก่ลูกแกะ", "ลูกหมาเพื่อนฉัน", "เราทำดีดี", "ไม่ทำเลอะเทอะ"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div><div>${["ลูกแพะเพื่อนกัน", "เพื่อนกันมาเจอะ", "จะมีเพื่อนเยอะ", "พอเถอะไม่ดี"].map(t=>`<p class="rd" style="padding-left:6px;font-size:1.1rem">${w(t)}</p>`).join("")}</div></div></div>`});
 PAGE_IMGS.push({no:99,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">👴🛖🐐🐐</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("แม่แพะ กับ ลูกแพะ")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("แม่แพะ กับ ลูกแพะ")}</h4>
   ${["ตา นั่ง ที่ ศาลา ท่าน้ำ","กล้า แก้ว และ เพื่อน มา นั่ง กับ ตา ที่ ศาลา ท่าน้ำ","กล้า ขอ ให้ ตา เล่า นิทาน ให้ฟัง","ตา เล่า นิทาน ให้ กล้า แก้ว กับ เพื่อน ฟัง","แม่แพะ ตัว หนึ่ง มี ลูก สอง ตัว","ตัว พี่ เขา ยาว","ตัว น้อง เขา สั้น","วัน หนึ่ง แม่แพะ ไป หา กิน","แม่แพะ ให้ ลูกแพะ เฝ้า บ้าน","แม่แพะ พูด กับ ลูกแพะ ว่า ให้ ลูกแพะ เฝ้า บ้าน ดีดี ไม่ ให้ ออก ไป เที่ยว นอก บ้าน จะ เจอ หมาป่า","หมาป่า ดุ และ เกเร","ลูกแพะ สอง ตัว เฝ้า บ้าน","พี่แพะ พูด กับ น้อง ว่า บ้าน ของ เรา เลอะเทอะ ของเล่น ก็ เกะกะ เรา มา ทำงาน กัน เถอะ"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:100,pics:[
@@ -3409,7 +3427,7 @@ PAGE_IMGS.push({no:1001,pics:[
   {art:"🪢👴",th:"ไกว ชิงช้า",ko:"그네를 밀어요"}]});
 PAGE_IMGS.push({no:1002,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">👴🪚🌳🧒🧒</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("นั่ง ชิงช้า ร้อง เพลงช้าง")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("นั่ง ชิงช้า ร้อง เพลงช้าง")}</h4>
   ${["เวลา เที่ยง แดด ร้อน กล้า กับ จอม วิ่งเล่น ใน นา","แก้ว กับ มะลิ นั่งเล่น ที่ ศาลา ท่าน้ำ","แต้ม กับ ดำ นอน ที่ ใต้ โต๊ะ อย่าง สบาย","ตา ทำ ชิงช้า ให้ เด็ก นั่ง ใต้ ต้นไม้","กล้า กับ จอม วิ่ง แข่ง กัน มา หา ตา","ตา พูด ว่า วิ่ง เล่น ทำให้ ร่างกาย แข็งแรง หายใจ ได้ ดี แต่ เวลา เที่ยง แดด ร้อน ไม่ น่า วิ่งเล่น จะ ทำให้ ไม่สบาย"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1003,html:()=>`<div class="les">
@@ -3481,7 +3499,7 @@ PAGE_IMGS.push({no:1015,pics:[
   {art:"🎤",th:"ร้องเพลง",ko:"노래해요"}]});
 PAGE_IMGS.push({no:1016,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">👦🤒🛏️👨👩👧</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("กล้า ไม่สบาย")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("กล้า ไม่สบาย")}</h4>
   ${["เวลา เช้า พ่อไก่ และ แม่ไก่ พา ลูก ไป หากิน ที่ ลานดิน","พ่อ กับ แม่ ตื่น ขึ้น มา ทำงาน แต่ เช้า","แก้ว ก็ ตื่นนอน แต่ เช้า","แก้ว เก็บ ที่นอน แล้ว ไป ล้าง หน้า แปรงฟัน","เธอ ไป ช่วย แม่ ล้าง จาน แล้ว จึง มา อาบน้ำ","เมื่อ อาบน้ำ แล้ว เธอ มา ทา แป้ง แต่งตัว","เช้า วัน นี้ กล้า ยัง นอน อยู่ เขา ไม่สบาย มี ไข้ และ ตัวร้อน แม่ และ พ่อ จึง มา ดู กล้า","แม่ เช็ด ตัว ให้ กล้า และ ให้ กล้า กิน ยา","พ่อ มา ดู กล้า พ่อ พูด ว่า กิน ยา แล้ว ให้ กล้า นอน พักผ่อน ไม่ ช้า ก็ จะ หาย ต่อไป กล้า ต้อง ดูแล ร่างกาย ให้ แข็งแรง"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1017,html:()=>`<div class="les">
@@ -3566,7 +3584,7 @@ PAGE_IMGS.push({no:1031,pics:[
   {art:"👧👕👗",th:"แก้ว สวม เสื้อ และ กระโปรง ตัว ใหม่",ko:"깨우가 새 셔츠와 치마를 입어요"}]});
 PAGE_IMGS.push({no:1032,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:110px;font-size:2.4rem">👦👧🎒🎒</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ไป โรงเรียน")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ไป โรงเรียน")}</h4>
   ${["โรงเรียน เปิด แล้ว กล้า กับ แก้ว ดีใจ จะ ได้ ไป โรงเรียน","สอง คน พี่น้อง ตื่นนอน แต่ เช้า แปรงฟัน ล้าง หน้า อาบน้ำ แล้ว ไป แต่งตัว","กล้า สวม เสื้อ และ กางเกง ตัว ใหม่ ที่ แม่ ซื้อ ให้","แก้ว สวม เสื้อ และ กระโปรง ตัว ใหม่ ที่ แม่ ซื้อ ให้","เมื่อ กล้า กับ แก้ว แต่งตัว แล้ว ก็ มา กิน ข้าว","ก่อน กิน ข้าว ก็ ล้าง มือ ให้ สะอาด","กล้า กับ แก้ว กิน ข้าว แล้ว แม่ พูด ว่า เด็กๆ กิน ข้าว แล้ว ต้อง แปรงฟัน ให้ สะอาด ฟัน จะ ได้ ไม่ ผุ","กล้า กับ แก้ว จึง ไป แปรงฟัน"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1033,html:()=>`<div class="les">
@@ -3631,7 +3649,7 @@ PAGE_IMGS.push({no:1044,pics:[
   {art:"🐕🍃",th:"ดำ คาบ ใบไม้",ko:"담이 나뭇잎을 물어요"},
   {art:"🙏👨‍🏫👦👦",th:"นักเรียน ไหว้ ครู",ko:"학생들이 선생님께 인사해요"}]});
 PAGE_IMGS.push({no:1045,html:()=>`<div class="les">
-  <h4 style="text-align:center;font-size:1.6rem">${w("ก่อน ถึง เวลา เรียน")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ก่อน ถึง เวลา เรียน")}</h4>
   ${["กล้า แก้ว และ เพื่อนๆ มา โรงเรียน ดำ ก็ ตาม มา ด้วย นักเรียน ต่าง มา โรงเรียน แต่ เช้า ครู ก็ มา โรงเรียน แต่ เช้า กล้า กับ แก้ว ไม่ เคย มา โรงเรียน สาย ที่ หน้า โรงเรียน มี ครู คอย ดูแล นักเรียน นักเรียน เดิน มา ถึง โรงเรียน แล้ว ไป ไหว้ ครู นักเรียน ชาย พูด ว่า"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1046,html:()=>`<div class="les">
@@ -3666,7 +3684,7 @@ PAGE_IMGS.push({no:1051,html:()=>`<div class="les">
   <h4>${w("อ่านเป็นคำ")}<small>단어로 읽기</small></h4>
   ${lrow("ง่าย คุ้ย ร้อย เลื่อย ซ้าย เย้ย")}${lrow("ร้อยด้าย ท้ายเรือ ข้างซ้าย ย้ายบ้าน")}${lrow("งูเลื้อย เฉื่อยชา เสียงค่อย ถ้อยคำ")}${["เราย้ายบ้าน","เขาพูดเสียงค่อย","พ่อเลื่อยไม้ทำบ้าน","แม่ร้อยดอกไม้ให้ยาย"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}</div>`});
 PAGE_IMGS.push({no:1052,html:()=>`<div class="les">
-  <h4 style="text-align:center;font-size:1.6rem">${w("โมโห วัว")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("โมโห วัว")}</h4>
   ${["เจ้าลาย เป็น วัว ที่ ฉัน เลี้ยง ไว้ เจ้าลาย ชอบ ไป อยู่ ใน ไร่ อ้อย กับ ฉัน ข้างๆ ไร่ อ้อย เป็น ไร่ ฝ้าย ของ ยายช้อย ใน ไร่ ฝ้าย มี เตยหอม ขึ้น เยอะ","เวลา สาย เจ้าลาย หาย ไป ฉัน ไป ตาม หา ใน ไร่ อ้อย ไม่ เจอ เจ้าลาย มี แต่ รอยเท้า เจ้าลาย ที่ ชายทุ่ง"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1053,html:()=>`<div class="les">
@@ -3688,7 +3706,7 @@ PAGE_IMGS.push({no:1056,pics:[
   {art:"🍱",th:"ปิ่นโต",ko:"찬합 도시락"},
   {art:"📕🆕",th:"ใหม่",ko:"새것"}]});
 PAGE_IMGS.push({no:1057,html:()=>`<div class="les">
-  <h4 style="text-align:center;font-size:1.6rem">${w("เข้า แถว ซื้อ อาหาร")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("เข้า แถว ซื้อ อาหาร")}</h4>
   ${["เมื่อ ถึง เวลา กิน อาหาร กลางวัน นักเรียน ทุก คน รู้ ว่า ต้อง ล้าง มือ ให้ สะอาด ก่อน แล้ว รีบ มา เข้า แถว","ใคร มา ก่อน ก็ อยู่ ข้างหน้า ใคร มา ช้า ก็ อยู่ ข้างหลัง เวลา เดิน นักเรียน ต้อง เดิน เป็น แถว ไม่ แซง ขึ้น หน้า คน อื่น และ ไม่ ออก นอก แถว ไป เดิน คน เดียว"].map(t=>`<p class="rd">${w(t)}</p>`).join("")}
   </div>`});
 PAGE_IMGS.push({no:1058,html:()=>`<div class="les">
@@ -3739,7 +3757,7 @@ PAGE_IMGS.push({no:1065,html:()=>`<div class="les">
 const P=(a)=>a.map(t=>`<p class="rd">${w(t)}</p>`).join("");
 PAGE_IMGS.push({no:1067,html:()=>`<div class="les">
   <div class="pics" style="margin:6px 0 14px">${[{art:"🌿🏫",th:"สนามหญ้า",ko:"잔디밭"},{art:"📖🧒",th:"อ่าน",ko:"읽다"},{art:"😟🏫",th:"เขา ไม่ อยาก มา โรงเรียน",ko:"학교에 오기 싫어요"},{art:"🤸🧒🧒",th:"นักเรียน เล่น สนุกสนาน",ko:"학생들이 신나게 놀아요"},{art:"🙏🧒🧒🧒",th:"เดชา ขอบใจ กล้า กับ จอม",ko:"데차가 고마워해요"},{art:"📖👨‍🏫",th:"เดชา อ่าน หนังสือ เก่ง มาก",ko:"데차가 책을 잘 읽어요"}].map(x=>pic(x)).join("")}</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("อ่าน มาก เก่ง มาก")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("อ่าน มาก เก่ง มาก")}</h4>
   ${P(["เดชา เป็น นักเรียน ใหม่ เขา ย้าย มา จาก โรงเรียน อื่น เดชา อ่าน หนังสือ ไม่ ค่อย ได้ เขา จึง ไม่ อยาก มา โรงเรียน และ ไม่ อยาก เล่น กับ ใคร"])}
   </div>`});
 PAGE_IMGS.push({no:1068,html:()=>`<div class="les">
@@ -3779,7 +3797,7 @@ PAGE_IMGS.push({no:1076,html:()=>`<div class="les">
   </div>`});
 PAGE_IMGS.push({no:1077,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:90px;font-size:2.2rem">🐰🐯🐒🐴</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("นิทาน ของ แก้ว")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("นิทาน ของ แก้ว")}</h4>
   ${P(["บ่าย วันหนึ่ง ใน ห้องเรียน ร้อน มาก ครู จึง พา นักเรียน ชั้น ประถมศึกษา ปีที่ ๑ ไป นั่ง ใต้ ต้นไม้ ครู ให้ นักเรียน ออก มา เล่า นิทาน นักเรียน ทุก คน มี นิทาน สนุกๆ มา เล่า แก้ว ก็ มี นิทาน สนุก มา เล่า ให้ เพื่อน ฟัง เธอ เล่า ว่า","ลา เสือ ลิง และ กระต่าย เป็น เพื่อน กัน ทุก วัน สัตว์ ทั้ง สี่ จะ ไป ทอดแห ที่ ชายหาด","วันหนึ่ง ลา เสือ ลิง และ กระต่าย ไป ทอดแห ที่ ชายหาด แห ติด ตอไม้ ใต้ น้ำ ลา เสือ ลิง และ กระต่าย ช่วย กัน ดึง แห แต่ ก็ ดึง ไม่ ขึ้น สัตว์ ทั้ง สี่ จึง นั่ง ลง และ คิด หา วิธี แก้ไข","ลา พูด ว่า เรา ต้อง วิด น้ำ ให้ แห้ง เมื่อ น้ำ แห้ง ก็ เอา แห ขึ้น มา ได้"])}
   </div>`});
 PAGE_IMGS.push({no:1078,html:()=>`<div class="les">
@@ -3815,7 +3833,7 @@ PAGE_IMGS.push({no:1084,html:()=>`<div class="les">
   </div>`});
 PAGE_IMGS.push({no:1085,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:90px;font-size:2.2rem">🧒🧒🧒🌳</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("เที่ยว รอบ หมู่บ้าน")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("เที่ยว รอบ หมู่บ้าน")}</h4>
   ${P(["เช้า วันเสาร์ เดชา รีบ มา หน้า โรงเรียน กล้า และ จอม รอ เขา อยู่ เด็ก ทั้ง สาม คน จะ ไป เที่ยว ใน หมู่บ้าน เดชา ย้าย มา จาก หมู่บ้าน อื่น เขา ยัง เที่ยว ไม่ ทั่ว หมู่บ้าน นี้","กล้า พูด กับ เดชา ว่า ฉัน และ จอม จะ พา เธอ เดิน ไป รอบๆ หมู่บ้าน เรา จะ พา เธอ ไป เที่ยว ให้ ทั่ว"])}
   </div>`});
 PAGE_IMGS.push({no:1086,html:()=>`<div class="les">
@@ -3834,7 +3852,7 @@ PAGE_IMGS.push({no:1089,html:()=>`<div class="les">
 PAGE_IMGS.push({no:1090,html:()=>`<div class="les">
   <h4>${w("แบบฝึกอ่าน")}<small>읽기 연습</small></h4>
   <h4>${w("อ่านพยัญชนะ")}<small>자음 읽기</small></h4>
-  <div style="text-align:center;font-size:2rem">${w("ภ")}</div>
+  <div style="text-align:center;font-size:1.5rem">${w("ภ")}</div>
   <h4>${w("อ่านสะกดคำและแจกลูก คำที่มี บ สะกด")}<small>บ 받침 읽기</small></h4>
   <div class="box">${w("กาบ")} —— ${w("ก")} – ${w("-า")} – ${w("บ")} —— ${w("กาบ")}</div>
   ${lrow("คาบ อาบ ชุบ บุบ เทียบ เรียบ")}${lrow("ริบ สิบ จูบ ลูบ แบบ แสบ")}${lrow("บีบ หีบ โอบ โฉบ ตอบ สอบ")}
@@ -3867,7 +3885,7 @@ PAGE_IMGS.push({no:1096,html:()=>`<div class="les">
   </div>`});
 PAGE_IMGS.push({no:1097,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:90px;font-size:2.2rem">👴🧒🧒</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("ไป ส่ง ตา กลับบ้าน")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("ไป ส่ง ตา กลับบ้าน")}</h4>
   ${P(["เช้า วันอาทิตย์ กล้า กับ แก้ว รีบ ตื่นนอน แต่ เช้า วัน นี้ พ่อ แม่ กล้า และ แก้ว จะ ไป ส่ง ตา ขึ้น รถไฟ กลับบ้าน เด็กๆ ไม่ อยาก ให้ ตา กลับบ้าน แต่ ตา บอก กับ เด็กๆ ว่า ตา มา พัก ที่นี่ นาน แล้ว ตา ต้อง กลับ ไป อยู่ เป็น เพื่อน ยาย"])}
   </div>`});
 PAGE_IMGS.push({no:1098,html:()=>`<div class="les">
@@ -3882,7 +3900,7 @@ PAGE_IMGS.push({no:1100,html:()=>`<div class="les">
   <div class="tiles">${["ของฝาก","คิดถึง","จัด","ถัง","ทัน","ทิ้ง","ที่นั่ง","ที่นี่","นั้น","นาน","นาฬิกา","บันได","โบกมือ","แปด","ผัด","พอดี","พื้น","ม้านั่ง","ยาย","ระฆัง","ลื่นล้ม","ส่ง","เสา","หัน","เห่า","โฮ่ง","กลับ","ขนม","ความสุข","ใช่ไหม","ตั๋วรถไฟ","ถังขยะ","วันอาทิตย์","เหยียบ"].map(t=>lesTile(t,IC[t]||"")).join("")}</div>
   <h4>${w("แบบฝึกอ่าน")}<small>읽기 연습</small></h4>
   <h4>${w("อ่านพยัญชนะ")}<small>자음 읽기</small></h4>
-  <div style="text-align:center;font-size:2rem">${w("ฆ")}　${w("ฟ")}　${w("ฮ")}</div></div>`});
+  <div style="text-align:center;font-size:1.5rem">${w("ฆ")}　${w("ฟ")}　${w("ฮ")}</div></div>`});
 PAGE_IMGS.push({no:1101,html:()=>`<div class="les">
   <h4>อ่านสะกดคำและแจกลูก<br>คำที่ประสมสระ -ะ มีตัวสะกด<small>-ะ 모음 + 받침 (ะ → ั 마이한아깟)</small></h4>
   <div class="box">สระ -ะ มีตัวสะกด -ะ เปลี่ยนเป็น -ั (ไม้หันอากาศ)</div>
@@ -3947,7 +3965,7 @@ PAGE_IMGS.push({no:1110,html:()=>`<div class="les">
   <div class="pics" style="margin:6px 0 14px">${[["🇹🇭","ชาติ","나라, 민족"],["🛕","ศาสนา","종교"],["👑","พระมหากษัตริย์","국왕"],["🏯","วัดวาอาราม","사원"],["🧒🧒🧒","รัก เมืองไทย","태국을 사랑해요"]].map(x=>pic({art:x[0],th:x[1],ko:x[2]})).join("")}</div></div>`});
 PAGE_IMGS.push({no:1111,html:()=>`<div class="les">
   <div class="pic" aria-hidden="true" style="min-height:90px;font-size:2.2rem">🇹🇭🧒🧒</div>
-  <h4 style="text-align:center;font-size:1.6rem">${w("รัก เมืองไทย")}</h4>
+  <h4 style="text-align:center;font-size:1.2rem">${w("รัก เมืองไทย")}</h4>
   ${lines2([["คนไทยนี้ดี","เป็นพี่เป็นน้อง"],["เมืองไทยเมืองทอง","เป็นของคนไทย"],["คนไทยเข้มแข็ง","ร่วมแรงร่วมใจ"],["รักชาติยิ่งใหญ่","ไทยสามัคคี"],["ธงไทยไตรรงค์","เป็นธงสามสี"],["ทั้งสามสิ่งนี้","เป็นที่บูชา"],["สีแดงคือชาติ","สีขาวศาสนา"],["น้ำเงินงามตา","พระมหากษัตริย์ไทย"],["เรารักเพื่อนบ้าน","ไม่รานรุกใคร"],["เมื่อยามมีภัย","ร่วมใจป้องกัน"],["เรารักท้องถิ่น","ทำกินแบ่งปัน"],["ถิ่นไทยเรานั้น","ช่วยกันดูแล"]])}
   </div>`});
 PAGE_IMGS.push({no:1112,html:()=>`<div class="les">
@@ -3990,7 +4008,7 @@ function renderList(){
 const openCh=[]; /* 페이지가 있는 장 번호 목록 */
 function renderChapter(i){
  const r=toc[i],pages=chPages(i);
- view.innerHTML=`<div class="page"><div class="pgno">บทที่ ${r[0]} · หน้า ${pages.map(p=>pgShow(p.no)).join(", ")}</div><h2 class="th-title" style="text-align:left;font-size:1.8rem">${w(r[1])}</h2>
+ view.innerHTML=`<div class="page"><div class="pgno">บทที่ ${r[0]} · หน้า ${pages.map(p=>pgShow(p.no)).join(", ")}</div><h2 class="th-title" style="text-align:left;font-size:1.35rem">${w(r[1])}</h2>
  ${pages.map(pg=>`<div class="pgno" style="text-align:right">${pgShow(pg.no)}</div>${pg.html?pg.html():`<div class="pics">${pg.pics.map(pic).join("")}</div>`}`).join("")}
  <p class="hint">점선 밑줄이 생기는 글자·문장을 눌러 보세요</p></div>`;
  pageInfo.textContent=`${r[0]}장`;
@@ -4082,6 +4100,29 @@ document.addEventListener("keydown",e=>{
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("w")){e.preventDefault();(e.target.dataset.s?openSent(e.target.dataset.s):openWord(e.target.dataset.w))}
 });
 route();
+</script>
+<script type="text/javascript">
+	$(document).ready(function(){   
+		$('#ths').click(function(){              
+			window.location.href = './index.html';
+		});
+		
+		$('#thsb').click(function(){              
+			window.location.href = './thai-textbook-reader.html';
+		});
+		
+		$('#eea').click(function(){              
+			window.location.href = './index_eea.html';
+		});
+		
+		$('#smt').click(function(){              
+			window.location.href = './index_smt.html';
+		});
+		
+		$('#e10').click(function(){              
+			window.location.href = './index_e10.html';
+		});
+	});
 </script>
 </body>
 </html>
