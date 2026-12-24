@@ -41,6 +41,11 @@ header.top p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
 .nav{max-width:720px;margin:8px auto;padding:0 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .nav button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.9rem}
 .nav button:disabled{opacity:.4;cursor:default}
+/* 고정 네비게이션 + TOP 버튼 */
+.nav.fixed{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:720px;box-sizing:border-box;margin:0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);z-index:15}
+#toTopBtn{position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;z-index:18;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;line-height:1}
+#toTopBtn.show{display:flex}
+
 .nav span{font-size:.9rem;color:var(--muted)}
 main{max-width:720px;margin:0 auto 40px;padding:0 16px}
 .page{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px 24px 32px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
@@ -4022,7 +4027,7 @@ function route(){
  openCh.length=0;toc.forEach((_,i)=>chPages(i).length&&openCh.push(i));
  const m=/^#ch-(\d+)$/.exec(location.hash);const i=m?+m[1]-1:-1;
  cur=(openCh.includes(i))?i:-1;
- cur<0?renderList():renderChapter(cur);window.scrollTo(0,0);
+ cur<0?renderList():renderChapter(cur);window.scrollTo(0,0);window.__toTop&&window.__toTop();
 }
 const go=h=>{location.hash=h};
 addEventListener("hashchange",route);
@@ -4104,6 +4109,41 @@ document.addEventListener("keydown",e=>{
 route();
 </script>
 
+<script>
+/* 맨 위로 이동 / 고정 네비 / TOP 버튼 */
+(function(){
+ const nav=document.querySelector(".nav");
+ const box=document.getElementById("out_box_eea");
+ const btn=document.createElement("button");btn.id="toTopBtn";btn.type="button";btn.textContent="TOP";btn.setAttribute("aria-label","맨 위로");
+ document.body.appendChild(btn);
+ const spacer=document.createElement("div");nav.parentNode.insertBefore(spacer,nav);
+ function topOffset(){const tn=document.querySelector(".top_nav");if(!tn)return 0;const p=getComputedStyle(tn).position;return(p==="fixed"||p==="sticky")?Math.max(0,tn.getBoundingClientRect().bottom):0}
+ function place(){
+  nav.classList.add("fixed");
+  nav.style.top=topOffset()+"px";
+  spacer.style.height=nav.offsetHeight+"px";
+ }
+ window.__toTop=function(){
+  const els=[document.scrollingElement,document.documentElement,document.body,box,document.getElementById("view")];
+  let p=document.getElementById("view");while(p){els.push(p);p=p.parentElement}
+  els.forEach(e=>{try{e&&(e.scrollTop=0)}catch(_){}});
+  try{window.scrollTo(0,0)}catch(_){}
+ };
+ function pos(){
+  let y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+  if(box)y=Math.max(y,box.scrollTop||0);
+  const v=document.getElementById("view");let q=v;while(q){y=Math.max(y,q.scrollTop||0);q=q.parentElement}
+  return y;
+ }
+ function upd(){btn.classList.toggle("show",pos()>200);if(nav.classList.contains("fixed"))nav.style.top=topOffset()+"px"}
+ btn.addEventListener("click",()=>{window.__toTop();try{window.scrollTo({top:0,behavior:"smooth"})}catch(_){}});
+ document.addEventListener("scroll",upd,true);
+ addEventListener("resize",()=>{place();upd()});
+ addEventListener("load",()=>{place();upd()});
+ place();upd();
+ addEventListener("hashchange",()=>setTimeout(()=>{window.__toTop();place();upd()},0));
+})();
+</script>
 <script>
 jQuery(function($){   // 이 함수 안에서만 $ = jQuery
 	$('#ths').click(function(){ window.location.href = './index.html'; });
