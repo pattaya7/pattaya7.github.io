@@ -15,17 +15,6 @@
         crossorigin="anonymous" />
 </head>
 <body>
-<div class="top_nav" style="font-size: 0.7em;">
-	<input type="hidden" id="input_position" value="0">
-	<input type="hidden" id="input_position_data_id" value="0">
-	<div class="top_nav_btn" id="ths">THS</div><!-- Thai song and lyrics -->
-	<div class="top_nav_btn" id="thsb">THSB</div><!-- Thai elementary school book -->
-	<div class="top_nav_btn" id="eea">EEA</div><!-- Every day activities for English -->
-	<div class="top_nav_btn" id="smt">SMT</div><!-- Small Talks -->
-	<div class="top_nav_btn" id="e10">E10</div>
-	<div id="eea_chapter"></div>
-</div>
-<div class="eea_top"></div>
 <div class="out_box_eea" id="out_box_eea">
 <style>
 :root{--bg:#f6f0e4;--paper:#fffdf7;--ink:#2b2622;--muted:#7a6f63;--line:#d8cdb8;--accent:#c4492b;--accent-soft:#f6dfd6;--blue:#2f6f8f;--green:#4a7c3f}
@@ -43,6 +32,7 @@ header.top p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
 .nav button:disabled{opacity:.4;cursor:default}
 /* 고정 네비게이션 + TOP 버튼 */
 .nav.fixed{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:720px;box-sizing:border-box;margin:0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);z-index:15}
+.nav .sitebtns{display:flex;flex:1;gap:6px;justify-content:center;flex-wrap:wrap}.nav .sitebtns button{padding:6px 10px;font-size:.8rem;font-weight:700;letter-spacing:.02em}.nav .sitebtns button.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 #toTopBtn{position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;z-index:18;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;line-height:1}
 #toTopBtn.show{display:flex}
 
@@ -94,13 +84,13 @@ main{max-width:720px;margin:0 auto 40px;padding:0 16px}
 .note.show{display:block}
 </style>
 
+<div class="nav">
+  <button id="back">‹ 목록</button><span id="pageInfo"></span><span><button id="prev">← 이전 장</button> <button id="next">다음 장 →</button></span>
+</div>
 <header class="top">
   <h1>태국어 초등 교과서 리더</h1>
   <p>목차에서 장을 고르고, 단어를 누르면 뜻(태/영/일)과 소리·예문이 나옵니다</p>
 </header>
-<div class="nav">
-  <button id="back">‹ 목록</button><span id="pageInfo"></span><span><button id="prev">← 이전 장</button> <button id="next">다음 장 →</button></span>
-</div>
 <main id="view"></main>
 
 <div class="backdrop" id="wordModal" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
@@ -4009,16 +3999,21 @@ function renderList(){
   <p class="hint" style="margin:-8px 0 12px">교과서 이미지를 추가한 장만 열 수 있어요 (● 표시)</p>
   <div class="toc-head"><span>บทที่</span><span></span><span class="pg">หน้า</span></div>
   ${toc.map((r,i)=>{const vol=i===13?'<p class="hint" style="margin:10px 0 4px">เล่ม ๒ · 2권</p>':"";const has=chPages(i).length>0;return vol+`<button class="toc-row ${has?"has":"off"}" ${has?`data-ch="${i}"`:"disabled"}><span class="no">${r[0]}</span><span class="title">${r[1]}${has?' <span class="dot">●</span>':""}</span><span class="pg">${r[2]}</span></button>`}).join("")}</div>`;
- pageInfo.textContent="목차";
+ pageInfo.innerHTML=SITE_BTNS;$("back").style.display=$("prev").style.display=$("next").style.display="none";
  $("back").style.visibility="hidden";$("prev").style.visibility=$("next").style.visibility="hidden";
 }
+const SITE_BTNS='<span class="sitebtns">'+[["ths","THS"],["thsb","THSB"],["eea","EEA"],["smt","SMT"],["e10","E10"]].map(x=>`<button type="button" class="sitebtn${x[0]==="thsb"?" cur":""}" data-site="${x[0]}">${x[1]}</button>`).join("")+'</span>';
+const SITE_URL={ths:"./index.html",thsb:"./thai-textbook-reader.html",eea:"./index_eea.html",smt:"./index_smt.html",e10:"./index_e10.html"};
+document.addEventListener("click",e=>{const b=e.target.closest(".sitebtn");if(!b)return;const k=b.dataset.site;
+ try{if(window.jQuery&&jQuery("#"+k).length){jQuery("#"+k).trigger("click");return}}catch(_){}
+ window.location.href=SITE_URL[k]});
 const openCh=[]; /* 페이지가 있는 장 번호 목록 */
 function renderChapter(i){
  const r=toc[i],pages=chPages(i);
  view.innerHTML=`<div class="page"><div class="pgno">บทที่ ${r[0]} · หน้า ${pages.map(p=>pgShow(p.no)).join(", ")}</div><h2 class="th-title" style="text-align:left;font-size:1.35rem">${w(r[1])}</h2>
  ${pages.map(pg=>`<div class="pgno" style="text-align:right">${pgShow(pg.no)}</div>${pg.html?pg.html():`<div class="pics">${pg.pics.map(pic).join("")}</div>`}`).join("")}
  <p class="hint">점선 밑줄이 생기는 글자·문장을 눌러 보세요</p></div>`;
- pageInfo.textContent=`${r[0]}장`;
+ pageInfo.textContent=`${r[0]}장`;$("back").style.display=$("prev").style.display=$("next").style.display="";
  const k=openCh.indexOf(i);
  $("back").style.visibility="visible";
  $("prev").style.visibility=k>0?"visible":"hidden";$("next").style.visibility=k<openCh.length-1?"visible":"hidden";
@@ -4119,9 +4114,14 @@ route();
  const spacer=document.createElement("div");nav.parentNode.insertBefore(spacer,nav);
  function topOffset(){const tn=document.querySelector(".top_nav");if(!tn)return 0;const p=getComputedStyle(tn).position;return(p==="fixed"||p==="sticky")?Math.max(0,tn.getBoundingClientRect().bottom):0}
  function place(){
-  nav.classList.add("fixed");
-  nav.style.top=topOffset()+"px";
-  spacer.style.height=nav.offsetHeight+"px";
+  const off=topOffset();
+  const natural=nav.classList.contains("fixed")?spacer.getBoundingClientRect().top:nav.getBoundingClientRect().top;
+  if(natural<=off){
+   if(!nav.classList.contains("fixed")){spacer.style.height=nav.offsetHeight+"px";nav.classList.add("fixed")}
+   nav.style.top=off+"px";
+  }else if(nav.classList.contains("fixed")){
+   nav.classList.remove("fixed");nav.style.top="";spacer.style.height="0px";
+  }
  }
  window.__toTop=function(){
   const els=[document.scrollingElement,document.documentElement,document.body,box,document.getElementById("view")];
@@ -4135,7 +4135,7 @@ route();
   const v=document.getElementById("view");let q=v;while(q){y=Math.max(y,q.scrollTop||0);q=q.parentElement}
   return y;
  }
- function upd(){btn.classList.toggle("show",pos()>200);if(nav.classList.contains("fixed"))nav.style.top=topOffset()+"px"}
+ function upd(){btn.classList.toggle("show",pos()>200);place()}
  btn.addEventListener("click",()=>{window.__toTop();try{window.scrollTo({top:0,behavior:"smooth"})}catch(_){}});
  document.addEventListener("scroll",upd,true);
  addEventListener("resize",()=>{place();upd()});
