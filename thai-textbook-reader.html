@@ -15,8 +15,7 @@
         crossorigin="anonymous" />
 </head>
 <body>
-
-<div class="top_nav">
+<div class="top_nav" style="font-size: 0.7em;">
 	<input type="hidden" id="input_position" value="0">
 	<input type="hidden" id="input_position_data_id" value="0">
 	<div class="top_nav_btn" id="ths">THS</div><!-- Thai song and lyrics -->
@@ -26,6 +25,8 @@
 	<div class="top_nav_btn" id="e10">E10</div>
 	<div id="eea_chapter"></div>
 </div>
+<div class="eea_top"></div>
+<div class="out_box_eea" id="out_box_eea">
 <style>
 :root{--bg:#f6f0e4;--paper:#fffdf7;--ink:#2b2622;--muted:#7a6f63;--line:#d8cdb8;--accent:#c4492b;--accent-soft:#f6dfd6;--blue:#2f6f8f;--green:#4a7c3f}
 @media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--paper:#26221e;--ink:#f1e9dc;--muted:#a79b8a;--line:#443d34;--accent:#ee8a6c;--accent-soft:#44281f;--blue:#7fbbd9;--green:#9bc98f}}
@@ -115,6 +116,7 @@ main{max-width:720px;margin:0 auto 40px;padding:0 16px}
     <div class="note" id="note2"></div>
   </div>
 </div>
+</div><!-- out_box_eea -->
 
 <script>
 const $=id=>document.getElementById(id);
@@ -4101,28 +4103,15 @@ document.addEventListener("keydown",e=>{
 });
 route();
 </script>
-<script type="text/javascript">
-	$(document).ready(function(){   
-		$('#ths').click(function(){              
-			window.location.href = './index.html';
-		});
-		
-		$('#thsb').click(function(){              
-			window.location.href = './thai-textbook-reader.html';
-		});
-		
-		$('#eea').click(function(){              
-			window.location.href = './index_eea.html';
-		});
-		
-		$('#smt').click(function(){              
-			window.location.href = './index_smt.html';
-		});
-		
-		$('#e10').click(function(){              
-			window.location.href = './index_e10.html';
-		});
-	});
+
+<script>
+jQuery(function($){   // 이 함수 안에서만 $ = jQuery
+	$('#ths').click(function(){ window.location.href = './index.html'; });
+	$('#thsb').click(function(){ window.location.href = './thai-textbook-reader.html'; });
+	$('#eea').click(function(){ window.location.href = './index_eea.html'; });
+	$('#smt').click(function(){ window.location.href = './index_smt.html'; });
+	$('#e10').click(function(){ window.location.href = './index_e10.html'; });
+});
 </script>
 </body>
 </html>
