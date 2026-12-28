@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phrasal Verbs 60</title>
+<title>Phrasal Verbs 180</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -32,13 +32,34 @@ nav button:disabled{opacity:.35;cursor:default}
 #sent{font-size:clamp(1.8rem,6vw,3.8rem);margin-top:48px;line-height:1.3}
 #sent em{font-style:normal;color:#dd0b0b}
 #hint{text-align:center;color:#777;font-size:.9rem;min-height:1.2em}
+.sitebtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.sitebtns a{border:1px solid #bbb;background:#f5f5f5;color:#000;border-radius:6px;padding:8px 14px;font-size:.85rem;font-weight:700;text-decoration:none}
+.sitebtns a:hover{background:#dd0b0b;border-color:#dd0b0b;color:#fff}
+#cats{display:grid;gap:14px;max-width:620px;margin:0 auto}
+.cat{border:2px solid #ddd;background:#fff;color:#000;border-radius:12px;padding:24px;text-align:center}
+.cat:hover{border-color:#dd0b0b;background:#fff4f4}
+.cat b{display:block;color:#dd0b0b;font-size:clamp(1.3rem,4vw,1.9rem)}
+.cat span{color:#555}
+#catTitle{font-size:clamp(1.5rem,5vw,2.2rem)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <section id="list">
-<h1>Phrasal Verbs 60</h1>
+<div class="sitebtns">
+<a href="./index.html">THS</a>
+<a href="./thai-textbook-reader.html">THSB</a>
+<a href="./index_eea.html">EEA</a>
+<a href="./index_smt.html">SMT</a>
+<a href="./index_e10.html">E10</a>
+</div>
+<h1>Phrasal Verbs 180</h1>
+<div id="cats"></div>
+</section>
+<section id="sub" hidden>
+<nav><button id="toHome">☰ 분류 목록</button></nav>
+<h1 id="catTitle" lang="en"></h1>
 <div id="grid"></div>
 </section>
 <section id="detail" hidden>
@@ -114,7 +135,127 @@ take off|to leave the ground|이륙하다|The plane will [take off] soon.
 think over|to consider carefully|곰곰이 생각하다|Let me [think] it [over].
 turn down|to refuse an offer or request|거절하다|She [turned down] the job offer.
 work out|to exercise|운동하다|I [work out] three times a week.
-wrap up|to finish something|마무리하다|Let's [wrap up] the meeting.`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+wrap up|to finish something|마무리하다|Let's [wrap up] the meeting.
+back down|to stop insisting that you are right|물러서다|Neither side would [back down].
+back out|to decide not to do something you agreed to|(약속에서) 빠지다|He [backed out] of the deal.
+blow up|to suddenly become very angry|버럭 화내다|My boss [blew up] at me.
+break out|to start suddenly|(갑자기) 발생하다|A fire [broke out] last night.
+brush off|to refuse to take something seriously|무시해 버리다|She [brushed off] my concerns.
+burst out|to suddenly start laughing or crying|(웃음·울음을) 터뜨리다|Everyone [burst out] laughing.
+come around|to change your opinion and agree|(결국) 동의하다|Dad will [come around] eventually.
+crack down on|to deal with something more strictly|단속하다|Police are [cracking down on] speeding.
+decide on|to choose after thinking|~로 정하다|We [decided on] the blue one.
+do away with|to get rid of something|없애다|The school [did away with] uniforms.
+fall for|to be tricked into believing something|속아 넘어가다|Don't [fall for] that scam.
+fall through|to fail to happen|무산되다|Our travel plans [fell through].
+freak out|to become very upset or scared|기겁하다|I [freaked out] when I saw the spider.
+go ahead|to start or continue to do something|진행하다|You can [go ahead] with the plan.
+go along with|to accept an idea or plan|따르다, 동의하다|I'll [go along with] your idea.
+hold back|to stop yourself from showing something|참다, 억누르다|She couldn't [hold back] her tears.
+jump at|to accept eagerly|덥석 받아들이다|I [jumped at] the chance.
+leave out|to not include|빼다|Don't [leave out] any details.
+check out|to look at something to see if it is good or interesting|확인해 보다, 살펴보다|[Check out] this new app.
+opt for|to choose one thing instead of others|택하다|We [opted for] the train.
+opt out|to choose not to take part|빠지기로 하다|You can [opt out] at any time.
+pass up|to not take an opportunity|(기회를) 놓치다|Don't [pass up] this offer.
+pull out|to stop taking part|철수하다, 발을 빼다|The sponsor [pulled out].
+rule out|to decide something is not possible|배제하다|We can't [rule out] rain.
+run by|to tell someone an idea to get an opinion|의견을 물어보다|Let me [run] this [by] you.
+settle for|to accept something less than you wanted|~로 만족하다|Don't [settle for] less.
+settle on|to finally choose|결정하다|They [settled on] a name.
+side with|to support one side in an argument|편을 들다|Mom always [sides with] my sister.
+snap at|to speak to someone angrily|쏘아붙이다|Sorry I [snapped at] you.
+speak up|to say what you think|목소리를 내다|If you disagree, [speak up].
+stand by|to continue to support|지지하다, 고수하다|I [stand by] my decision.
+stand up for|to defend|옹호하다|[Stand up for] your rights.
+step in|to get involved to help|개입하다|A teacher had to [step in].
+step down|to leave an important job|사임하다|The CEO will [step down].
+stick to|to not change a decision or plan|고수하다|Let's [stick to] the plan.
+sum up|to give the main points|요약하다|To [sum up], we need more time.
+take back|to admit something you said was wrong|(말을) 취소하다|I [take back] what I said.
+talk into|to persuade someone to do something|설득해서 ~하게 하다|She [talked] me [into] going.
+talk out of|to persuade someone not to do something|설득해서 그만두게 하다|I [talked] him [out of] quitting.
+turn out|to happen in a particular way in the end|(결국) ~로 드러나다|The party [turned out] great.
+add up|to calculate the total|합산하다|[Add up] your daily expenses.
+write down|to put information on paper|적어 두다|[Write down] the address.
+brush up on|to improve a skill again|복습하다|I need to [brush up on] my English.
+work on|to try to improve or finish something|~에 공을 들이다|I need to [work on] my pronunciation.
+burn out|to become exhausted from too much work|번아웃되다|Rest before you [burn out].
+clean up|to make a place clean|청소하다|[Clean up] your desk every evening.
+clear out|to remove unwanted things|비우다, 정리하다|I [cleared out] my closet.
+cram for|to study a lot just before a test|벼락치기하다|She is [cramming for] the exam.
+cross off|to draw a line through an item|(목록에서) 지우다|[Cross off] each finished task.
+doze off|to fall asleep lightly|깜빡 졸다|I [dozed off] during the movie.
+draw up|to prepare a plan or document|(계획을) 작성하다|Let's [draw up] a schedule.
+save up|to keep money to buy something later|돈을 모으다|I'm [saving up] for a car.
+fall behind|to make less progress than needed|뒤처지다|Don't [fall behind] on your work.
+get around to|to finally find time to do|(드디어) ~할 짬을 내다|I never [got around to] calling.
+get down to|to start doing seriously|착수하다|Let's [get down to] business.
+get through|to finish a task or amount of work|끝내다, 해치우다|I [got through] all my emails.
+get up|to leave your bed|일어나다|I [get up] at six every day.
+head out|to leave a place|출발하다|I'm about to [head out].
+jot down|to write quickly|적어 두다|[Jot down] your ideas.
+keep at|to continue working hard at|꾸준히 계속하다|[Keep at] it and you'll improve.
+eat out|to have a meal at a restaurant|외식하다|Let's [eat out] tonight.
+lay out|to explain or arrange clearly|펼쳐 놓다, 제시하다|She [laid out] her goals.
+log in|to enter a computer system|로그인하다|[Log in] with your password.
+map out|to plan in detail|세세히 계획하다|I [mapped out] my week.
+nod off|to fall asleep without meaning to|꾸벅꾸벅 졸다|He [nodded off] at his desk.
+pile up|to increase in amount|쌓이다|Dirty dishes [pile up] quickly.
+throw away|to get rid of something you do not want|버리다|Don't [throw away] that box.
+put away|to return things to their place|치우다|[Put away] your phone.
+read up on|to read to learn about something|~에 대해 읽어 알아보다|I [read up on] healthy sleep.
+sign up|to register for something|등록하다|I [signed up] for a yoga class.
+sleep in|to sleep later than usual|늦잠 자다|I like to [sleep in] on Sundays.
+slack off|to work less hard|게으름 피우다|Don't [slack off] now.
+sort out|to organize or solve|정리하다, 해결하다|I need to [sort out] my schedule.
+stay up|to not go to bed|깨어 있다|I [stayed up] until two.
+take up|to start a new hobby or activity|(취미를) 시작하다|He [took up] jogging.
+tidy up|to make neat|정돈하다|[Tidy up] before you leave.
+wake up|to stop sleeping|잠에서 깨다|I [woke up] early today.
+warm up|to prepare your body for exercise|준비 운동하다|Always [warm up] first.
+wind down|to relax after being busy|긴장을 풀다|I read to [wind down].
+zone out|to stop paying attention|멍해지다|I [zoned out] in class.
+bond with|to form a close feeling with someone|유대감을 쌓다|I [bonded with] my new roommate.
+bottle up|to not express your feelings|(감정을) 억누르다|Don't [bottle up] your anger.
+brighten up|to become happier|환해지다|Her face [brightened up].
+cheat on|to be unfaithful to a partner|바람피우다|He [cheated on] his girlfriend.
+get back together|to restart a relationship after ending it|다시 사귀다, 재결합하다|They [got back together] last week.
+drift apart|to slowly become less close|멀어지다|We [drifted apart] after school.
+fall apart|to lose control of your emotions|무너지다|She [fell apart] after the news.
+fall out|to stop being friends after an argument|사이가 틀어지다|They [fell out] over money.
+get together|to meet socially|모이다|Let's [get together] this weekend.
+go out with|to have a romantic relationship with|사귀다|She's [going out with] Tom.
+grow apart|to gradually stop being close|서서히 소원해지다|The two friends [grew apart].
+hit it off|to like each other immediately|금방 친해지다|We [hit it off] right away.
+lash out|to suddenly attack with words or actions|(화를) 퍼붓다|He [lashed out] at his brother.
+cheer on|to shout to encourage someone|응원하다|We [cheered on] our team.
+lighten up|to become less serious|가볍게 생각하다|[Lighten up], it was a joke.
+call back|to phone someone again or return a call|다시 전화하다|I'll [call] you [back] later.
+make fun of|to laugh at someone unkindly|놀리다|Don't [make fun of] him.
+miss out on|to lose the chance to enjoy|(좋은 것을) 놓치다|You're [missing out on] the fun.
+move in with|to start living with someone|함께 살기 시작하다|She [moved in with] her partner.
+move on|to start a new stage of life|(잊고) 나아가다|It's time to [move on].
+open up|to talk honestly about feelings|마음을 열다|He rarely [opens up] to anyone.
+patch up|to repair a relationship|화해하다|They [patched up] their friendship.
+perk up|to become more cheerful or lively|기운을 차리다|She [perked up] after lunch.
+pick on|to treat unfairly again and again|괴롭히다|Stop [picking on] your sister.
+come over|to visit someone's home|(집에) 놀러 오다|Why don't you [come over] tonight?
+pour out|to express feelings freely|(속마음을) 털어놓다|She [poured out] her heart.
+reach out|to contact someone to offer or ask for help|연락하다, 손을 내밀다|[Reach out] if you need me.
+relate to|to understand someone's feelings|공감하다|I can [relate to] that.
+rub off on|to pass a quality to someone|영향을 주다|Her joy [rubs off on] others.
+settle down|to start a quiet, stable life|정착하다|He wants to [settle down].
+split up|to end a relationship|결별하다|My parents [split up].
+stand up|to not come to a date or meeting|바람맞히다|He [stood] me [up].
+stick up for|to support or defend|감싸 주다|I'll always [stick up for] you.
+take to|to start to like|좋아하게 되다|The kids [took to] her at once.
+tear up|to start to have tears|눈시울이 붉어지다|I [teared up] at the ending.
+turn to|to go to someone for help or advice|~에게 의지하다|I always [turn to] my sister.
+warm to|to begin to like|호감을 갖게 되다|I slowly [warmed to] him.
+hang up|to end a phone call|전화를 끊다|Please don't [hang up] yet.
+win over|to gain someone's support or affection|마음을 얻다|She [won] them [over].
+check on|to make sure someone or something is all right|괜찮은지 살피다|Can you [check on] the kids?`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
 
 const $=id=>document.getElementById(id);
 let cur=0,rate=0.95,voices=[];
@@ -135,33 +276,45 @@ function say(text){
   const v=bestVoice();if(v)u.voice=v;
   synth.speak(u);
 }
+const CATS=[
+ ['Reactions and Decisions','반응과 결정','bring up|call off|calm down|come across|come up with|deal with|end up|figure out|find out|get away with|give in|give up|go over|hold on|look into|point out|put off|put up with|think over|turn down|back down|back out|blow up|break out|brush off|burst out|come around|crack down on|decide on|do away with|fall for|fall through|freak out|go ahead|go along with|hold back|jump at|leave out|check out|opt for|opt out|pass up|pull out|rule out|run by|settle for|settle on|side with|snap at|speak up|stand by|stand up for|step in|step down|stick to|sum up|take back|talk into|talk out of|turn out'],
+ ['Habits and Productivity','습관과 생산성','break down|carry on|carry out|catch up|check in|cut down on|drop off|drop out|fill out|hand in|keep up with|look up|pick up|put on|run out of|set up|show up|take off|work out|wrap up|add up|write down|brush up on|work on|burn out|clean up|clear out|cram for|cross off|doze off|draw up|save up|fall behind|get around to|get down to|get through|get up|head out|jot down|keep at|eat out|lay out|log in|map out|nod off|pile up|throw away|put away|read up on|sign up|sleep in|slack off|sort out|stay up|take up|tidy up|wake up|warm up|wind down|zone out'],
+ ['Feelings and Relationships','감정과 인간관계','dwell on|ask out|back up|break up|cheer up|count on|drop by|get along|get over|grow up|hang out|let down|look after|look down on|look forward to|look up to|make up|pass away|run into|take after|bond with|bottle up|brighten up|cheat on|get back together|drift apart|fall apart|fall out|get together|go out with|grow apart|hit it off|lash out|cheer on|lighten up|call back|make fun of|miss out on|move in with|move on|open up|patch up|perk up|pick on|come over|pour out|reach out|relate to|rub off on|settle down|split up|stand up|stick up for|take to|tear up|turn to|warm to|hang up|win over|check on']
+].map(([name,ko,words])=>({name,ko,items:words.split('|').map(w=>DATA.find(x=>x.w===w))}));
+let cat=CATS[0];
+function view(id){if(synth)synth.cancel();for(const s of ['list','sub','detail'])$(s).hidden=s!==id;scrollTo(0,0)}
 function show(i){
-  if(synth)synth.cancel();
-  cur=i;const x=DATA[i];
+  cur=i;const x=cat.items[i];
   $('word').textContent=x.w;$('def').textContent=x.d;$('ko').textContent=x.k;
   $('sent').innerHTML=x.s.replace(/\[(.*?)\]/g,'<em>$1</em>');
-  $('count').textContent=(i+1)+' / '+DATA.length;
-  $('prev').disabled=i===0;$('next').disabled=i===DATA.length-1;
-  $('list').hidden=true;$('detail').hidden=false;scrollTo(0,0);
+  $('count').textContent=(i+1)+' / '+cat.items.length;
+  $('prev').disabled=i===0;$('next').disabled=i===cat.items.length-1;
+  view('detail');
 }
-function showList(){if(synth)synth.cancel();$('detail').hidden=true;$('list').hidden=false;$('grid').children[cur].scrollIntoView({block:'center'})}
-DATA.forEach((x,i)=>{
-  const b=document.createElement('button');b.className='item';
+function card(cls,title,note,click){
+  const b=document.createElement('button');b.className=cls;
   b.innerHTML='<b></b><span></span>';
-  b.firstChild.textContent=(i+1)+'. '+x.w;b.lastChild.textContent=x.k;
-  b.onclick=()=>show(i);$('grid').append(b);
-});
+  b.firstChild.textContent=title;b.lastChild.textContent=note;b.onclick=click;return b;
+}
+function openCat(c){
+  cat=c;$('catTitle').textContent=c.name;
+  $('grid').replaceChildren(...c.items.map((x,i)=>card('item',(i+1)+'. '+x.w,x.k,()=>show(i))));
+  view('sub');
+}
+CATS.forEach(c=>$('cats').append(card('cat',c.name,c.ko+' · '+c.items.length+'개',()=>openCat(c))));
+function showList(){view('sub');$('grid').children[cur].scrollIntoView({block:'center'})}
+$('toHome').onclick=()=>view('list');
 $('toList').onclick=showList;
 $('prev').onclick=()=>show(cur-1);
 $('next').onclick=()=>show(cur+1);
-$('def').onclick=()=>say(DATA[cur].d);
-$('word').onclick=()=>say(DATA[cur].w);
-$('sent').onclick=()=>say(DATA[cur].s.replace(/[\[\]]/g,''));
+$('def').onclick=()=>say(cat.items[cur].d);
+$('word').onclick=()=>say(cat.items[cur].w);
+$('sent').onclick=()=>say(cat.items[cur].s.replace(/[\[\]]/g,''));
 for(const [id,r] of [['normal',0.95],['slow',0.65]])$(id).onclick=()=>{rate=r;$('normal').setAttribute('aria-pressed',id==='normal');$('slow').setAttribute('aria-pressed',id==='slow')};
 addEventListener('keydown',e=>{
   if($('detail').hidden)return;
   if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
-  if(e.key==='ArrowRight'&&cur<DATA.length-1)show(cur+1);
+  if(e.key==='ArrowRight'&&cur<cat.items.length-1)show(cur+1);
   if(e.key==='Escape')showList();
 });
 </script>
