@@ -4002,8 +4002,8 @@ function renderList(){
  pageInfo.innerHTML=SITE_BTNS;$("back").style.display=$("prev").style.display=$("next").style.display="none";
  $("back").style.visibility="hidden";$("prev").style.visibility=$("next").style.visibility="hidden";
 }
-const SITE_BTNS='<span class="sitebtns">'+[["ths","THS"],["thsb","THSB"],["eea","EEA"],["smt","SMT"],["e10","E10"]].map(x=>`<button type="button" class="sitebtn${x[0]==="thsb"?" cur":""}" data-site="${x[0]}">${x[1]}</button>`).join("")+'</span>';
-const SITE_URL={ths:"./index.html",thsb:"./thai-textbook-reader.html",eea:"./index_eea.html",smt:"./index_smt.html",e10:"./index_e10.html"};
+const SITE_BTNS='<span class="sitebtns">'+[["ths","THS"],["thsb","THSB"],["eea","EEA"],["smt","SMT"],["pv60","PV60"]].map(x=>`<button type="button" class="sitebtn${x[0]==="thsb"?" cur":""}" data-site="${x[0]}">${x[1]}</button>`).join("")+'</span>';
+const SITE_URL={ths:"./index.html",thsb:"./thai-textbook-reader.html",eea:"./index_eea.html",smt:"./index_smt.html",pv60:"./phrasal-verbs-60.html"};
 document.addEventListener("click",e=>{const b=e.target.closest(".sitebtn");if(!b)return;const k=b.dataset.site;
  try{if(window.jQuery&&jQuery("#"+k).length){jQuery("#"+k).trigger("click");return}}catch(_){}
  window.location.href=SITE_URL[k]});

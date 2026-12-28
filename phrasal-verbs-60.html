@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phrasal Verbs 60</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #2020ff;outline-offset:2px}
+h1{color:#dd0b0b;text-align:center;margin:16px 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.item{border:1px solid #ddd;background:#fff;border-radius:8px;padding:12px;text-align:left;color:#000}
+.item b{display:block;color:#dd0b0b;font-size:1.25rem}
+.item span{font-size:.9rem;color:#555}
+.item:hover{border-color:#dd0b0b}
+nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+nav button,.ctl button{border:1px solid #bbb;background:#f5f5f5;color:#000;border-radius:6px;padding:8px 18px}
+nav button:disabled{opacity:.35;cursor:default}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:32px}
+.ctl button[aria-pressed=true]{background:#000;color:#fff}
+.say{display:block;width:100%;border:0;background:none;text-align:center;font-weight:900;color:#000;border-radius:8px}
+.say:hover{background:#fff4f4}
+#word{color:#dd0b0b;font-size:clamp(3rem,13vw,9rem);margin:32px 0 16px;line-height:1.1}
+.mean{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.label{font-weight:bold;font-size:clamp(1.2rem,3vw,2rem);white-space:nowrap}
+.label i{font-style:normal;color:#178a1f;margin-left:10px}
+#def{color:#2020ee;font-weight:bold;font-size:clamp(1.2rem,3vw,2rem);text-align:center;max-width:720px;width:auto}
+#ko{text-align:center;color:#555;font-size:1.15rem;margin-top:10px}
+#sent{font-size:clamp(1.8rem,6vw,3.8rem);margin-top:48px;line-height:1.3}
+#sent em{font-style:normal;color:#dd0b0b}
+#hint{text-align:center;color:#777;font-size:.9rem;min-height:1.2em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="list">
+<h1>Phrasal Verbs 60</h1>
+<div id="grid"></div>
+</section>
+<section id="detail" hidden>
+<nav>
+<button id="toList">☰ 목록</button><button id="prev">◀ 이전</button><button id="next">다음 ▶</button><span id="count"></span>
+</nav>
+<button class="say" id="word" lang="en" title="클릭하면 발음을 들려줍니다"></button>
+<div class="mean"><div class="label">meaning<i>➜</i></div><button class="say" id="def" lang="en" title="클릭하면 뜻 설명을 읽어줍니다"></button></div>
+<div id="ko"></div>
+<button class="say" id="sent" lang="en" title="클릭하면 문장을 읽어줍니다"></button>
+<div class="ctl"><button id="normal" aria-pressed="true">보통 속도</button><button id="slow" aria-pressed="false">느리게</button></div>
+<p id="hint">표현, 뜻 설명, 예문을 클릭하면 발음이 나옵니다.</p>
+</section>
+</main>
+<script>
+// 형식: 표현 | 영어 뜻 | 한국어 뜻 | 예문([ ] 안은 빨간색 강조)
+const DATA=`dwell on|to keep thinking about something, especially something unpleasant|(안 좋은 일을) 곱씹다|Try not to [dwell on] your mistakes.
+ask out|to invite someone on a date|데이트 신청하다|He finally [asked] her [out].
+back up|to support someone|지지하다, 편들다|My friends always [back] me [up].
+break down|to stop working|고장 나다|My car [broke down] on the highway.
+break up|to end a relationship|헤어지다|They [broke up] last month.
+bring up|to mention a subject|(화제를) 꺼내다|Don't [bring up] politics at dinner.
+call off|to cancel something|취소하다|They [called off] the game because of rain.
+calm down|to become less upset|진정하다|Take a deep breath and [calm down].
+carry on|to continue|계속하다|Please [carry on] with your work.
+carry out|to do or complete a task|수행하다|We need to [carry out] the plan.
+catch up|to reach the same level as others|따라잡다|I have to [catch up] on my homework.
+check in|to register at a hotel or airport|체크인하다|We [checked in] at three o'clock.
+cheer up|to become or make happier|기운 내다|[Cheer up]! Things will get better.
+come across|to find by chance|우연히 발견하다|I [came across] an old photo.
+come up with|to think of an idea or plan|(아이디어를) 생각해 내다|She [came up with] a great idea.
+count on|to depend on someone|믿고 의지하다|You can [count on] me.
+cut down on|to reduce the amount of something|줄이다|I'm trying to [cut down on] sugar.
+deal with|to handle a problem or situation|처리하다|I can [deal with] this problem.
+drop by|to visit without planning much|잠깐 들르다|[Drop by] anytime you like.
+drop off|to take someone or something somewhere and leave|내려주다|Can you [drop] me [off] at the station?
+drop out|to leave school or a course early|중퇴하다|He [dropped out] of college.
+end up|to finally be in a place or situation|결국 ~하게 되다|We [ended up] staying home.
+figure out|to understand or solve something|알아내다|I can't [figure out] this question.
+fill out|to complete a form|(서식을) 작성하다|Please [fill out] this form.
+find out|to get information|알게 되다|I [found out] the truth.
+get along|to have a friendly relationship|사이좋게 지내다|I [get along] well with my coworkers.
+get away with|to avoid punishment for something|(벌을) 모면하다|He can't [get away with] lying.
+get over|to recover from something|극복하다|It took me weeks to [get over] the cold.
+give in|to finally agree to something|굴복하다|His parents finally [gave in].
+give up|to stop trying|포기하다|Never [give up] on your dreams.
+go over|to review or check carefully|검토하다|Let's [go over] the report again.
+grow up|to become an adult|자라다|I [grew up] in a small town.
+hand in|to submit something|제출하다|[Hand in] your paper by Friday.
+hang out|to spend relaxed time with others|어울려 놀다|We like to [hang out] after school.
+hold on|to wait for a short time|잠깐 기다리다|[Hold on], I'll be right back.
+keep up with|to move or progress as fast as others|뒤처지지 않다|It's hard to [keep up with] the news.
+let down|to disappoint someone|실망시키다|I won't [let] you [down].
+look after|to take care of someone|돌보다|Can you [look after] my dog?
+look down on|to think someone is less important|얕보다|Don't [look down on] others.
+look forward to|to feel excited about something in the future|고대하다|I [look forward to] seeing you.
+look into|to investigate|조사하다|We will [look into] the matter.
+look up|to search for information|찾아보다|[Look up] the word in a dictionary.
+look up to|to admire and respect|존경하다|I [look up to] my father.
+make up|to invent a story or excuse|지어내다|He [made up] an excuse.
+pass away|to die (a gentle expression)|돌아가시다|Her grandfather [passed away] last year.
+pick up|to collect someone or something|데리러 가다|I'll [pick] you [up] at seven.
+point out|to draw attention to something|지적하다|She [pointed out] a mistake.
+put off|to delay until later|미루다|Don't [put off] your work.
+put on|to start wearing something|입다, 착용하다|[Put on] your coat.
+put up with|to tolerate|참다|I can't [put up with] the noise.
+run into|to meet by chance|우연히 마주치다|I [ran into] an old friend.
+run out of|to have no more of something|다 떨어지다|We [ran out of] milk.
+set up|to arrange or establish something|마련하다, 설립하다|They [set up] a new company.
+show up|to arrive|나타나다|He didn't [show up] on time.
+take after|to look or act like a family member|닮다|I [take after] my mother.
+take off|to leave the ground|이륙하다|The plane will [take off] soon.
+think over|to consider carefully|곰곰이 생각하다|Let me [think] it [over].
+turn down|to refuse an offer or request|거절하다|She [turned down] the job offer.
+work out|to exercise|운동하다|I [work out] three times a week.
+wrap up|to finish something|마무리하다|Let's [wrap up] the meeting.`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+
+const $=id=>document.getElementById(id);
+let cur=0,rate=0.95,voices=[];
+const synth=window.speechSynthesis;
+const loadVoices=()=>{voices=synth?synth.getVoices():[]};
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function bestVoice(){
+  const us=voices.filter(v=>/^en[-_]US/i.test(v.lang));
+  const pool=us.length?us:voices.filter(v=>/^en/i.test(v.lang));
+  for(const re of [/natural/i,/google us/i,/samantha|ava|allison/i,/aria|jenny|zira/i]){const v=pool.find(x=>re.test(x.name));if(v)return v}
+  return pool[0];
+}
+function say(text){
+  if(!synth){$('hint').textContent='이 브라우저는 음성 재생을 지원하지 않습니다. Chrome, Edge, Safari에서 열어 주세요.';return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=rate;
+  const v=bestVoice();if(v)u.voice=v;
+  synth.speak(u);
+}
+function show(i){
+  if(synth)synth.cancel();
+  cur=i;const x=DATA[i];
+  $('word').textContent=x.w;$('def').textContent=x.d;$('ko').textContent=x.k;
+  $('sent').innerHTML=x.s.replace(/\[(.*?)\]/g,'<em>$1</em>');
+  $('count').textContent=(i+1)+' / '+DATA.length;
+  $('prev').disabled=i===0;$('next').disabled=i===DATA.length-1;
+  $('list').hidden=true;$('detail').hidden=false;scrollTo(0,0);
+}
+function showList(){if(synth)synth.cancel();$('detail').hidden=true;$('list').hidden=false;$('grid').children[cur].scrollIntoView({block:'center'})}
+DATA.forEach((x,i)=>{
+  const b=document.createElement('button');b.className='item';
+  b.innerHTML='<b></b><span></span>';
+  b.firstChild.textContent=(i+1)+'. '+x.w;b.lastChild.textContent=x.k;
+  b.onclick=()=>show(i);$('grid').append(b);
+});
+$('toList').onclick=showList;
+$('prev').onclick=()=>show(cur-1);
+$('next').onclick=()=>show(cur+1);
+$('def').onclick=()=>say(DATA[cur].d);
+$('word').onclick=()=>say(DATA[cur].w);
+$('sent').onclick=()=>say(DATA[cur].s.replace(/[\[\]]/g,''));
+for(const [id,r] of [['normal',0.95],['slow',0.65]])$(id).onclick=()=>{rate=r;$('normal').setAttribute('aria-pressed',id==='normal');$('slow').setAttribute('aria-pressed',id==='slow')};
+addEventListener('keydown',e=>{
+  if($('detail').hidden)return;
+  if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
+  if(e.key==='ArrowRight'&&cur<DATA.length-1)show(cur+1);
+  if(e.key==='Escape')showList();
+});
+</script>
+</body>
+</html>
