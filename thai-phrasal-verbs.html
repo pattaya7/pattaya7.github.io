@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>태국어 표현 360</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #2020ff;outline-offset:2px}
+h1{color:#dd0b0b;text-align:center;margin:16px 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.item{border:1px solid #ddd;background:#fff;border-radius:8px;padding:12px;text-align:left;color:#000}
+.item b{display:block;color:#dd0b0b;font-size:1.25rem}
+.item span{font-size:.9rem;color:#555}
+.item:hover{border-color:#dd0b0b}
+nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+nav button,.ctl button{border:1px solid #bbb;background:#f5f5f5;color:#000;border-radius:6px;padding:8px 18px}
+nav button:disabled{opacity:.35;cursor:default}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:32px}
+.ctl button[aria-pressed=true]{background:#000;color:#fff}
+.say{display:block;width:100%;border:0;background:none;text-align:center;font-weight:900;color:#000;border-radius:8px}
+.say:hover{background:#fff4f4}
+#word{color:#dd0b0b;font-size:clamp(3rem,13vw,9rem);margin:32px 0 16px;line-height:1.1}
+.mean{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.label{font-weight:bold;font-size:clamp(1.2rem,3vw,2rem);white-space:nowrap}
+.label i{font-style:normal;color:#178a1f;margin-left:10px}
+#def{color:#2020ee;font-weight:bold;font-size:clamp(1.2rem,3vw,2rem);text-align:center;max-width:720px;width:auto}
+#ko{text-align:center;color:#555;font-size:1.15rem;margin-top:10px}
+#sent{font-size:clamp(1.8rem,6vw,3.8rem);margin-top:48px;line-height:1.3}
+#sent em{font-style:normal;color:#dd0b0b}
+#hint{text-align:center;color:#777;font-size:.9rem;min-height:1.2em}
+.sitebtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.sitebtns a{border:1px solid #bbb;background:#f5f5f5;color:#000;border-radius:6px;padding:8px 14px;font-size:.85rem;font-weight:700;text-decoration:none}
+.sitebtns a:hover{background:#dd0b0b;border-color:#dd0b0b;color:#fff}
+#cats{display:grid;gap:14px;max-width:620px;margin:0 auto}
+.cat{border:2px solid #ddd;background:#fff;color:#000;border-radius:12px;padding:24px;text-align:center}
+.cat:hover{border-color:#dd0b0b;background:#fff4f4}
+.cat b{display:block;color:#dd0b0b;font-size:clamp(1.3rem,4vw,1.9rem)}
+.cat span{color:#555}
+#catTitle{font-size:clamp(1.5rem,5vw,2.2rem)}
+#detail{touch-action:pan-y pinch-zoom;min-height:90vh}
+body{font-family:Arial,"Noto Sans Thai","Leelawadee UI",Thonburi,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#word{font-size:clamp(2.4rem,9vw,6rem);line-height:1.5}
+#sent{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.7}
+#ensent{font-size:1.1rem;font-weight:400;color:#666;margin-top:14px}
+.item b{line-height:1.6}
+.rom{text-align:center;color:#666;font-size:1.05rem;line-height:1.6;margin:2px 0 12px}
+.tones{text-align:center;color:#777;font-size:.85rem}
+#word{margin-bottom:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="list">
+<div class="sitebtns">
+<a href="./index.html">THS</a>
+<a href="./thai-textbook-reader.html">THSB</a>
+<a href="./index_eea.html">EEA</a>
+<a href="./phrasal-verbs-60.html">PV60E</a>
+<a href="./index_smt.html">SMT</a>
+<a href="./index_e10.html">E10</a>
+</div>
+<h1>태국어 표현 360</h1>
+<div id="cats"></div>
+</section>
+<section id="sub" hidden>
+<nav><button id="toHome">☰ 분류 목록</button></nav>
+<h1 id="catTitle" lang="en"></h1>
+<div id="grid"></div>
+</section>
+<section id="detail" hidden>
+<nav>
+<button id="toList">☰ 목록</button><button id="prev">◀ 이전</button><button id="next">다음 ▶</button><span id="count"></span>
+</nav>
+<button class="say" id="word" lang="th" title="클릭하면 발음을 들려줍니다"></button>
+<div class="rom" id="wrom"></div>
+<div class="mean"><div class="label">meaning<i>➜</i></div><button class="say" id="def" lang="en" title="클릭하면 뜻 설명을 읽어줍니다"></button></div>
+<div id="ko"></div>
+<button class="say" id="sent" lang="th" title="클릭하면 문장을 읽어줍니다"></button>
+<div class="rom" id="srom"></div>
+<button class="say" id="ensent" lang="en" title="클릭하면 영어 문장을 읽어줍니다"></button>
+<div class="ctl"><button id="normal" aria-pressed="true">보통 속도</button><button id="slow" aria-pressed="false">느리게</button></div>
+<p class="tones">성조: a 평성(표시 없음) · à 낮은 소리 · â 내림 · á 높은 소리 · ǎ 오름</p>
+<p id="hint">태국어 표현·예문과 영어를 클릭하면 발음이 나옵니다. 좌우로 밀면 이전·다음으로 이동합니다.</p>
+</section>
+</main>
+<script>
+// 형식: 표현 | 영어 뜻 | 한국어 뜻 | 예문([ ] 안은 빨간색 강조)
+const DATA=`dwell on|to keep thinking about something, especially something unpleasant|(안 좋은 일을) 곱씹다|Try not to [dwell on] your mistakes.
+ask out|to invite someone on a date|데이트 신청하다|He finally [asked] her [out].
+back up|to support someone|지지하다, 편들다|My friends always [back] me [up].
+break down|to stop working|고장 나다|My car [broke down] on the highway.
+break up|to end a relationship|헤어지다|They [broke up] last month.
+bring up|to mention a subject|(화제를) 꺼내다|Don't [bring up] politics at dinner.
+call off|to cancel something|취소하다|They [called off] the game because of rain.
+calm down|to become less upset|진정하다|Take a deep breath and [calm down].
+carry on|to continue|계속하다|Please [carry on] with your work.
+carry out|to do or complete a task|수행하다|We need to [carry out] the plan.
+catch up|to reach the same level as others|따라잡다|I have to [catch up] on my homework.
+check in|to register at a hotel or airport|체크인하다|We [checked in] at three o'clock.
+cheer up|to become or make happier|기운 내다|[Cheer up]! Things will get better.
+come across|to find by chance|우연히 발견하다|I [came across] an old photo.
+come up with|to think of an idea or plan|(아이디어를) 생각해 내다|She [came up with] a great idea.
+count on|to depend on someone|믿고 의지하다|You can [count on] me.
+cut down on|to reduce the amount of something|줄이다|I'm trying to [cut down on] sugar.
+deal with|to handle a problem or situation|처리하다|I can [deal with] this problem.
+drop by|to visit without planning much|잠깐 들르다|[Drop by] anytime you like.
+drop off|to take someone or something somewhere and leave|내려주다|Can you [drop] me [off] at the station?
+drop out|to leave school or a course early|중퇴하다|He [dropped out] of college.
+end up|to finally be in a place or situation|결국 ~하게 되다|We [ended up] staying home.
+figure out|to understand or solve something|알아내다|I can't [figure out] this question.
+fill out|to complete a form|(서식을) 작성하다|Please [fill out] this form.
+find out|to get information|알게 되다|I [found out] the truth.
+get along|to have a friendly relationship|사이좋게 지내다|I [get along] well with my coworkers.
+get away with|to avoid punishment for something|(벌을) 모면하다|He can't [get away with] lying.
+get over|to recover from something|극복하다|It took me weeks to [get over] the cold.
+give in|to finally agree to something|굴복하다|His parents finally [gave in].
+give up|to stop trying|포기하다|Never [give up] on your dreams.
+go over|to review or check carefully|검토하다|Let's [go over] the report again.
+grow up|to become an adult|자라다|I [grew up] in a small town.
+hand in|to submit something|제출하다|[Hand in] your paper by Friday.
+hang out|to spend relaxed time with others|어울려 놀다|We like to [hang out] after school.
+hold on|to wait for a short time|잠깐 기다리다|[Hold on], I'll be right back.
+keep up with|to move or progress as fast as others|뒤처지지 않다|It's hard to [keep up with] the news.
+let down|to disappoint someone|실망시키다|I won't [let] you [down].
+look after|to take care of someone|돌보다|Can you [look after] my dog?
+look down on|to think someone is less important|얕보다|Don't [look down on] others.
+look forward to|to feel excited about something in the future|고대하다|I [look forward to] seeing you.
+look into|to investigate|조사하다|We will [look into] the matter.
+look up|to search for information|찾아보다|[Look up] the word in a dictionary.
+look up to|to admire and respect|존경하다|I [look up to] my father.
+make up|to invent a story or excuse|지어내다|He [made up] an excuse.
+pass away|to die (a gentle expression)|돌아가시다|Her grandfather [passed away] last year.
+pick up|to collect someone or something|데리러 가다|I'll [pick] you [up] at seven.
+point out|to draw attention to something|지적하다|She [pointed out] a mistake.
+put off|to delay until later|미루다|Don't [put off] your work.
+put on|to start wearing something|입다, 착용하다|[Put on] your coat.
+put up with|to tolerate|참다|I can't [put up with] the noise.
+run into|to meet by chance|우연히 마주치다|I [ran into] an old friend.
+run out of|to have no more of something|다 떨어지다|We [ran out of] milk.
+set up|to arrange or establish something|마련하다, 설립하다|They [set up] a new company.
+show up|to arrive|나타나다|He didn't [show up] on time.
+take after|to look or act like a family member|닮다|I [take after] my mother.
+take off|to leave the ground|이륙하다|The plane will [take off] soon.
+think over|to consider carefully|곰곰이 생각하다|Let me [think] it [over].
+turn down|to refuse an offer or request|거절하다|She [turned down] the job offer.
+work out|to exercise|운동하다|I [work out] three times a week.
+wrap up|to finish something|마무리하다|Let's [wrap up] the meeting.
+back down|to stop insisting that you are right|물러서다|Neither side would [back down].
+back out|to decide not to do something you agreed to|(약속에서) 빠지다|He [backed out] of the deal.
+blow up|to suddenly become very angry|버럭 화내다|My boss [blew up] at me.
+break out|to start suddenly|(갑자기) 발생하다|A fire [broke out] last night.
+brush off|to refuse to take something seriously|무시해 버리다|She [brushed off] my concerns.
+burst out|to suddenly start laughing or crying|(웃음·울음을) 터뜨리다|Everyone [burst out] laughing.
+come around|to change your opinion and agree|(결국) 동의하다|Dad will [come around] eventually.
+crack down on|to deal with something more strictly|단속하다|Police are [cracking down on] speeding.
+decide on|to choose after thinking|~로 정하다|We [decided on] the blue one.
+do away with|to get rid of something|없애다|The school [did away with] uniforms.
+fall for|to be tricked into believing something|속아 넘어가다|Don't [fall for] that scam.
+fall through|to fail to happen|무산되다|Our travel plans [fell through].
+freak out|to become very upset or scared|기겁하다|I [freaked out] when I saw the spider.
+go ahead|to start or continue to do something|진행하다|You can [go ahead] with the plan.
+go along with|to accept an idea or plan|따르다, 동의하다|I'll [go along with] your idea.
+hold back|to stop yourself from showing something|참다, 억누르다|She couldn't [hold back] her tears.
+jump at|to accept eagerly|덥석 받아들이다|I [jumped at] the chance.
+leave out|to not include|빼다|Don't [leave out] any details.
+check out|to look at something to see if it is good or interesting|확인해 보다, 살펴보다|[Check out] this new app.
+opt for|to choose one thing instead of others|택하다|We [opted for] the train.
+opt out|to choose not to take part|빠지기로 하다|You can [opt out] at any time.
+pass up|to not take an opportunity|(기회를) 놓치다|Don't [pass up] this offer.
+pull out|to stop taking part|철수하다, 발을 빼다|The sponsor [pulled out].
+rule out|to decide something is not possible|배제하다|We can't [rule out] rain.
+run by|to tell someone an idea to get an opinion|의견을 물어보다|Let me [run] this [by] you.
+settle for|to accept something less than you wanted|~로 만족하다|Don't [settle for] less.
+settle on|to finally choose|결정하다|They [settled on] a name.
+side with|to support one side in an argument|편을 들다|Mom always [sides with] my sister.
+snap at|to speak to someone angrily|쏘아붙이다|Sorry I [snapped at] you.
+speak up|to say what you think|목소리를 내다|If you disagree, [speak up].
+stand by|to continue to support|지지하다, 고수하다|I [stand by] my decision.
+stand up for|to defend|옹호하다|[Stand up for] your rights.
+step in|to get involved to help|개입하다|A teacher had to [step in].
+step down|to leave an important job|사임하다|The CEO will [step down].
+stick to|to not change a decision or plan|고수하다|Let's [stick to] the plan.
+sum up|to give the main points|요약하다|To [sum up], we need more time.
+take back|to admit something you said was wrong|(말을) 취소하다|I [take back] what I said.
+talk into|to persuade someone to do something|설득해서 ~하게 하다|She [talked] me [into] going.
+talk out of|to persuade someone not to do something|설득해서 그만두게 하다|I [talked] him [out of] quitting.
+turn out|to happen in a particular way in the end|(결국) ~로 드러나다|The party [turned out] great.
+add up|to calculate the total|합산하다|[Add up] your daily expenses.
+write down|to put information on paper|적어 두다|[Write down] the address.
+brush up on|to improve a skill again|복습하다|I need to [brush up on] my English.
+work on|to try to improve or finish something|~에 공을 들이다|I need to [work on] my pronunciation.
+burn out|to become exhausted from too much work|번아웃되다|Rest before you [burn out].
+clean up|to make a place clean|청소하다|[Clean up] your desk every evening.
+clear out|to remove unwanted things|비우다, 정리하다|I [cleared out] my closet.
+cram for|to study a lot just before a test|벼락치기하다|She is [cramming for] the exam.
+cross off|to draw a line through an item|(목록에서) 지우다|[Cross off] each finished task.
+doze off|to fall asleep lightly|깜빡 졸다|I [dozed off] during the movie.
+draw up|to prepare a plan or document|(계획을) 작성하다|Let's [draw up] a schedule.
+save up|to keep money to buy something later|돈을 모으다|I'm [saving up] for a car.
+fall behind|to make less progress than needed|뒤처지다|Don't [fall behind] on your work.
+get around to|to finally find time to do|(드디어) ~할 짬을 내다|I never [got around to] calling.
+get down to|to start doing seriously|착수하다|Let's [get down to] business.
+get through|to finish a task or amount of work|끝내다, 해치우다|I [got through] all my emails.
+get up|to leave your bed|일어나다|I [get up] at six every day.
+head out|to leave a place|출발하다|I'm about to [head out].
+jot down|to write quickly|적어 두다|[Jot down] your ideas.
+keep at|to continue working hard at|꾸준히 계속하다|[Keep at] it and you'll improve.
+eat out|to have a meal at a restaurant|외식하다|Let's [eat out] tonight.
+lay out|to explain or arrange clearly|펼쳐 놓다, 제시하다|She [laid out] her goals.
+log in|to enter a computer system|로그인하다|[Log in] with your password.
+map out|to plan in detail|세세히 계획하다|I [mapped out] my week.
+nod off|to fall asleep without meaning to|꾸벅꾸벅 졸다|He [nodded off] at his desk.
+pile up|to increase in amount|쌓이다|Dirty dishes [pile up] quickly.
+throw away|to get rid of something you do not want|버리다|Don't [throw away] that box.
+put away|to return things to their place|치우다|[Put away] your phone.
+read up on|to read to learn about something|~에 대해 읽어 알아보다|I [read up on] healthy sleep.
+sign up|to register for something|등록하다|I [signed up] for a yoga class.
+sleep in|to sleep later than usual|늦잠 자다|I like to [sleep in] on Sundays.
+slack off|to work less hard|게으름 피우다|Don't [slack off] now.
+sort out|to organize or solve|정리하다, 해결하다|I need to [sort out] my schedule.
+stay up|to not go to bed|깨어 있다|I [stayed up] until two.
+take up|to start a new hobby or activity|(취미를) 시작하다|He [took up] jogging.
+tidy up|to make neat|정돈하다|[Tidy up] before you leave.
+wake up|to stop sleeping|잠에서 깨다|I [woke up] early today.
+warm up|to prepare your body for exercise|준비 운동하다|Always [warm up] first.
+wind down|to relax after being busy|긴장을 풀다|I read to [wind down].
+zone out|to stop paying attention|멍해지다|I [zoned out] in class.
+bond with|to form a close feeling with someone|유대감을 쌓다|I [bonded with] my new roommate.
+bottle up|to not express your feelings|(감정을) 억누르다|Don't [bottle up] your anger.
+brighten up|to become happier|환해지다|Her face [brightened up].
+cheat on|to be unfaithful to a partner|바람피우다|He [cheated on] his girlfriend.
+get back together|to restart a relationship after ending it|다시 사귀다, 재결합하다|They [got back together] last week.
+drift apart|to slowly become less close|멀어지다|We [drifted apart] after school.
+fall apart|to lose control of your emotions|무너지다|She [fell apart] after the news.
+fall out|to stop being friends after an argument|사이가 틀어지다|They [fell out] over money.
+get together|to meet socially|모이다|Let's [get together] this weekend.
+go out with|to have a romantic relationship with|사귀다|She's [going out with] Tom.
+grow apart|to gradually stop being close|서서히 소원해지다|The two friends [grew apart].
+hit it off|to like each other immediately|금방 친해지다|We [hit it off] right away.
+lash out|to suddenly attack with words or actions|(화를) 퍼붓다|He [lashed out] at his brother.
+cheer on|to shout to encourage someone|응원하다|We [cheered on] our team.
+lighten up|to become less serious|가볍게 생각하다|[Lighten up], it was a joke.
+call back|to phone someone again or return a call|다시 전화하다|I'll [call] you [back] later.
+make fun of|to laugh at someone unkindly|놀리다|Don't [make fun of] him.
+miss out on|to lose the chance to enjoy|(좋은 것을) 놓치다|You're [missing out on] the fun.
+move in with|to start living with someone|함께 살기 시작하다|She [moved in with] her partner.
+move on|to start a new stage of life|(잊고) 나아가다|It's time to [move on].
+open up|to talk honestly about feelings|마음을 열다|He rarely [opens up] to anyone.
+patch up|to repair a relationship|화해하다|They [patched up] their friendship.
+perk up|to become more cheerful or lively|기운을 차리다|She [perked up] after lunch.
+pick on|to treat unfairly again and again|괴롭히다|Stop [picking on] your sister.
+come over|to visit someone's home|(집에) 놀러 오다|Why don't you [come over] tonight?
+pour out|to express feelings freely|(속마음을) 털어놓다|She [poured out] her heart.
+reach out|to contact someone to offer or ask for help|연락하다, 손을 내밀다|[Reach out] if you need me.
+relate to|to understand someone's feelings|공감하다|I can [relate to] that.
+rub off on|to pass a quality to someone|영향을 주다|Her joy [rubs off on] others.
+settle down|to start a quiet, stable life|정착하다|He wants to [settle down].
+split up|to end a relationship|결별하다|My parents [split up].
+stand up|to not come to a date or meeting|바람맞히다|He [stood] me [up].
+stick up for|to support or defend|감싸 주다|I'll always [stick up for] you.
+take to|to start to like|좋아하게 되다|The kids [took to] her at once.
+tear up|to start to have tears|눈시울이 붉어지다|I [teared up] at the ending.
+turn to|to go to someone for help or advice|~에게 의지하다|I always [turn to] my sister.
+warm to|to begin to like|호감을 갖게 되다|I slowly [warmed to] him.
+hang up|to end a phone call|전화를 끊다|Please don't [hang up] yet.
+win over|to gain someone's support or affection|마음을 얻다|She [won] them [over].
+check on|to make sure someone or something is all right|괜찮은지 살피다|Can you [check on] the kids?`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+
+const $=id=>document.getElementById(id);
+let cur=0,rate=0.95,voices=[];
+const synth=window.speechSynthesis;
+const loadVoices=()=>{voices=synth?synth.getVoices():[]};
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function bestVoice(lang){
+  const norm=v=>v.lang.replace('_','-').toLowerCase();
+  const exact=voices.filter(v=>norm(v)===lang.toLowerCase());
+  const pool=exact.length?exact:voices.filter(v=>norm(v).startsWith(lang.slice(0,2)));
+  for(const re of [/natural/i,/google/i,/kanya|narisa|premwadee|samantha|aria|jenny/i]){const v=pool.find(x=>re.test(x.name));if(v)return v}
+  return pool[0];
+}
+function deviceSay(text,lang){
+  if(!synth){$('hint').textContent='이 브라우저는 음성 재생을 지원하지 않습니다. Chrome, Edge, Safari에서 열어 주세요.';return}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang;u.rate=rate;
+  const v=bestVoice(lang);if(v)u.voice=v;
+  else if(lang==='th-TH'&&voices.length)$('hint').textContent='이 기기에 태국어 음성이 없을 수 있습니다. 기기 설정에서 태국어 음성(TTS)을 설치해 주세요.';
+  synth.speak(u);
+}
+let clip=null,run=0;
+function stopAll(){run++;if(synth)synth.cancel();if(clip){clip.onerror=null;clip.pause();clip=null}}
+function online(text,id,clients){
+  if(id!==run)return;
+  if(!clients.length)return deviceSay(text,'th-TH');
+  let failed=false;
+  const next=()=>{if(failed||id!==run)return;failed=true;clip.onerror=null;clip.pause();online(text,id,clients.slice(1))};
+  clip=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&tl=th&client='+clients[0]+'&q='+encodeURIComponent(text));
+  clip.defaultPlaybackRate=clip.playbackRate=rate<0.9?0.7:1;
+  clip.onerror=next;
+  clip.play().catch(next);
+}
+function say(text,lang){
+  stopAll();
+  if(lang==='th-TH')online(text,run,['tw-ob','gtx']);else deviceSay(text,lang);
+}
+const CATS=[
+ ['Reactions and Decisions','반응과 결정','bring up|call off|calm down|come across|come up with|deal with|end up|figure out|find out|get away with|give in|give up|go over|hold on|look into|point out|put off|put up with|think over|turn down|back down|back out|blow up|break out|brush off|burst out|come around|crack down on|decide on|do away with|fall for|fall through|freak out|go ahead|go along with|hold back|jump at|leave out|check out|opt for|opt out|pass up|pull out|rule out|run by|settle for|settle on|side with|snap at|speak up|stand by|stand up for|step in|step down|stick to|sum up|take back|talk into|talk out of|turn out'],
+ ['Habits and Productivity','습관과 생산성','break down|carry on|carry out|catch up|check in|cut down on|drop off|drop out|fill out|hand in|keep up with|look up|pick up|put on|run out of|set up|show up|take off|work out|wrap up|add up|write down|brush up on|work on|burn out|clean up|clear out|cram for|cross off|doze off|draw up|save up|fall behind|get around to|get down to|get through|get up|head out|jot down|keep at|eat out|lay out|log in|map out|nod off|pile up|throw away|put away|read up on|sign up|sleep in|slack off|sort out|stay up|take up|tidy up|wake up|warm up|wind down|zone out'],
+ ['Feelings and Relationships','감정과 인간관계','dwell on|ask out|back up|break up|cheer up|count on|drop by|get along|get over|grow up|hang out|let down|look after|look down on|look forward to|look up to|make up|pass away|run into|take after|bond with|bottle up|brighten up|cheat on|get back together|drift apart|fall apart|fall out|get together|go out with|grow apart|hit it off|lash out|cheer on|lighten up|call back|make fun of|miss out on|move in with|move on|open up|patch up|perk up|pick on|come over|pour out|reach out|relate to|rub off on|settle down|split up|stand up|stick up for|take to|tear up|turn to|warm to|hang up|win over|check on']
+].map(([name,ko,words])=>({name,ko,items:words.split('|').map(w=>DATA.find(x=>x.w===w))}));
+const ACT=`fall down|to drop to the ground|넘어지다|Be careful not to [fall down].
+walk by|to walk past someone or something|지나쳐 걷다|I [walk by] the school every day.
+sit down|to move into a sitting position|앉다|Please [sit down].
+stand up|to rise onto your feet|일어서다|Everyone [stood up].
+walk along|to walk beside or following something|~을 따라 걷다|We [walked along] the river.
+climb up|to go up using your hands and feet|기어오르다|He [climbed up] the ladder.
+climb down|to come down using your hands and feet|내려오다|[Climb down] slowly.
+go up|to move to a higher place|올라가다|Let's [go up] the stairs.
+go down|to move to a lower place|내려가다|I [went down] to the basement.
+put on|to start wearing something|입다, 착용하다|[Put on] your hat.
+take off|to remove clothing|벗다|[Take off] your shoes.
+get in|to enter a car|(차에) 타다|[Get in] the car.
+get out|to leave a car or place|(차에서) 내리다, 나가다|[Get out] of the car.
+jump in|to get in quickly|뛰어들다, 얼른 타다|[Jump in], I'll give you a ride.
+jump out|to leave with a jump|뛰어내리다, 튀어나오다|A cat [jumped out] of the box.
+get off|to leave a bus, train or plane|(버스·기차에서) 내리다|We [get off] at the next stop.
+drive away|to leave in a car|차를 몰고 떠나다|She waved and [drove away].
+drive in|to enter a place by car|차를 몰고 들어오다|He [drove in] through the gate.
+run over|to drive over someone or something|(차로) 치다|Don't [run over] the bike.
+back away|to move backwards from something|뒷걸음치다|I [backed away] from the dog.
+fall apart|to break into pieces|산산이 부서지다|My old shoes are [falling apart].
+turn on|to start a machine or light|켜다|[Turn on] the light.
+hold on|to keep holding tightly|꽉 붙잡다|[Hold on] to the rail.
+let go|to stop holding|놓다|Don't [let go] of the rope.
+pick up|to lift something|집어 들다|[Pick up] that pen.
+set down|to put something on a surface|내려놓다|[Set] the box [down] here.
+set up|to get equipment ready|설치하다|I [set up] the camera.
+pick out|to choose from a group|고르다|[Pick out] a shirt you like.
+walk up|to walk towards someone|다가가다|A man [walked up] to me.
+wake up|to stop sleeping|잠에서 깨다|[Wake up], it's seven o'clock.
+get up|to rise from bed or a seat|일어나다|He [got up] from the couch.
+point out|to show by pointing|가리켜 알려 주다|She [pointed out] her house.
+plug in|to connect to electricity|플러그를 꽂다|[Plug in] the charger.
+sit back|to relax in a seat|편히 기대앉다|[Sit back] and relax.
+give up|to stop trying|포기하다|I won't [give up].
+turn around|to face the opposite direction|돌아서다|[Turn around] and look.
+put back|to return something to its place|제자리에 놓다|[Put] the book [back].
+act out|to show something by performing it|연기로 보여 주다|Let's [act out] the story.
+do over|to do something again|다시 하다|I had to [do] it [over].
+go on|to continue|계속하다|Please [go on].
+go out|to leave home for fun|외출하다|We [went out] last night.
+walk away|to leave on foot|걸어가 버리다|He turned and [walked away].
+look at|to direct your eyes to something|바라보다|[Look at] this picture.
+take out|to remove from inside|꺼내다|[Take out] your notebook.
+put away|to return things to where they are kept|치우다|[Put away] your toys.
+give back|to return something to its owner|돌려주다|[Give] me [back] my pen.
+fill up|to make completely full|가득 채우다|[Fill up] the tank.
+take down|to remove something from a high place|(걸린 것을) 내리다|[Take down] the poster.
+turn off|to stop a machine or light|끄다|[Turn off] the TV.
+finish up|to complete the last part|마저 끝내다|Let's [finish up] and go home.
+get on|to board a bus, train or plane|(버스·기차에) 타다|We [got on] the train.
+put down|to stop holding something|내려놓다|[Put down] your phone.
+lie down|to put your body flat to rest|눕다|I need to [lie down].
+sit up|to move from lying to sitting|일어나 앉다|He [sat up] in bed.
+bend over|to lean your upper body down|허리를 굽히다|[Bend over] and touch your toes.
+hand over|to give something to someone|건네주다|[Hand over] the keys.
+pull over|to move a car to the side of the road|(차를) 길가에 대다|The police told me to [pull over].
+roll up|to fold something into a tube shape|말아 올리다|[Roll up] your sleeves.
+zip up|to close with a zipper|지퍼를 잠그다|[Zip up] your jacket.
+try on|to put on clothes to test them|입어 보다|Can I [try on] this coat?`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+CATS.push({name:'Act Phrasal Verbs',ko:'동작 표현',items:ACT});
+const VIDEO=`pass away|to die (a gentle expression)|세상을 떠나다|My grandmother [passed away] peacefully in her sleep.
+come into|to inherit money or property|상속받다|She [came into] a small house after her aunt died.
+come at|to move toward someone in order to attack|공격하다, 덤벼들다|The stray dog suddenly [came at] the cyclist.
+run over|to review or explain something briefly|간략히 설명하다, 훑어보다|Let's [run over] the main points before the presentation.
+come about|to happen|일어나다, 발생하다|Nobody knows how the misunderstanding [came about].
+go for|to attack|공격하다|The cat tried to [go for] the bird on the windowsill.
+act up|to behave or work badly|말썽을 부리다|My old laptop has been [acting up] all morning.
+play up|to behave badly|버릇없이 굴다|The students always [play up] when there is a substitute teacher.
+turn down|to make the sound lower|(소리·세기를) 낮추다|Please [turn down] the music so I can concentrate.
+speak up|to talk louder|더 크게 말하다|The room is noisy, so you'll need to [speak up].
+come off|to take place successfully|열리다, 진행되다|The charity concert [came off] without a single problem.
+pick up on|to notice something that is not obvious|알아차리다, 눈치채다|She quickly [picked up on] the tension in the room.
+act on|to have an effect on something|영향을 미치다|This medication [acts on] the central nervous system.
+come after|to chase or follow someone|뒤쫓다, 따라오다|The security guard told us not to [come after] him.
+bring up|to mention a subject|언급하다, 꺼내다|He decided to [bring up] the budget issue at the meeting.
+mess around|to behave in a silly or playful way|장난치다|Stop [messing around] and finish your homework.
+come before|to be more important than or come earlier than|앞서다, 먼저 오다|Safety should always [come before] speed.
+give back|to return something to its owner|돌려주다|I need to [give back] the jacket I borrowed from Tom.
+hang on|to wait for a moment|잠깐 기다리다|[Hang on] a second, I'll grab my coat.
+let out|to reveal a secret|누설하다, 발설하다|Who [let out] the secret about the surprise party?
+cut out (for)|to be naturally suited for something|알맞게 준비되다, 타고나다|You really have your work [cut out] for you this week.
+bring forth|to produce or create something|만들어내다, 낳다|Good leadership can [bring forth] creative solutions.
+keep away from|to avoid going near something|피하다, 멀리하다|[Keep away from] the wet paint on the bench.
+come up|to be heard in a court of law|(법정 등에) 출석하다, 나타나다|His case will [come up] in court next Monday.
+check out|to look into something to make sure about it|조사하다, 확인하다|We should [check out] the new café downtown.
+pass up|to miss or refuse a chance|거절하다, 놓치다|I couldn't [pass up] such a great job offer.
+pull in|to earn a lot of money|벌어들이다|The new movie [pulled in] millions of dollars on opening weekend.
+turn down|to refuse an offer or invitation|거절하다|She had to [turn down] the invitation because of work.
+go off|to leave and go somewhere|떠나다|He [went off] to the gym without saying goodbye.
+go against|to break a rule or oppose something|위반하다, 거스르다|Parking here [goes against] the city regulations.
+go on|to do something next|계속해서 ~하다|After finishing college, she [went on] to become a doctor.
+hold up|to stop and wait|기다리다|[Hold up]! You forgot your wallet on the table.
+get on with|to make progress with something or someone|해 나가다, 처리하다|How are you [getting on with] your new neighbors?
+hold out|to manage to last in a difficult situation|버티다, 견디다|The hikers managed to [hold out] until rescue arrived.
+set back|to cost someone a lot of money|비용이 ~들게 하다|Fixing the car engine [set] me [back] five hundred dollars.
+turn out|to come to attend an event|참석하다, 나타나다|Over two hundred guests [turned out] for the wedding.
+come over|to suddenly affect someone, as a feeling|(감정이) 엄습하다|A sudden wave of nostalgia [came over] me.
+look around|to walk about and see a place|둘러보다, 찾아보다|We spent the afternoon [looking around] the museum.
+stand by|to do nothing while something bad happens|수수방관하다|I won't just [stand by] while you make a huge mistake.
+back up|to go back to an earlier point|되돌리다, 한 발 물러서다|Let's [back up] and review the first step again.
+get at|to mean or suggest something|의미하다, 암시하다|I'm not sure what you're [getting at] with that question.
+be along|to arrive or come|도착하다, 오다|Don't worry, the bus will [be along] in five minutes.
+break into|to force something open|열다, 뜯다|We had to [break into] the emergency supply box.
+feel down|to feel sad|우울하다, 기분이 가라앉다|He has been [feeling down] since he lost his job.
+bring about|to cause something to happen|이루다, 초래하다|The new policy [brought about] positive changes.
+come back|to return|돌아오다|When do you plan to [come back] from your trip?
+carry off|to remove something by carrying it|운반해 가다|They hired movers to [carry off] the old sofa.
+let down|to disappoint someone|실망시키다|I promised to help, and I don't want to [let] you [down].
+be down with|to be ill with something|(~병을) 앓다|Half the office [is down with] a bad cold this week.
+pass over|to ignore someone or not choose them|무시하다, 건너뛰다|He was disappointed to be [passed over] for the promotion.
+bring up|to vomit food|토하다|The puppy [brought up] its food on the rug.
+answer for|to be responsible for something|보증하다, 책임지다|You will have to [answer for] your actions someday.
+pass out|to give something to each person|나누어 주다, 배포하다|Volunteers [passed out] water bottles to the runners.
+get at|to contact someone|연락하다|Leave a message, and I'll [get at] you after lunch.
+look at|to consider or examine something|고려하다, 검토하다|The team is [looking at] several ways to cut costs.
+put in|to contribute time or effort|투입하다, 보태다|She [put in] a lot of effort to pass the exam.
+be fed up (with)|to be very annoyed or bored with something|진절머리가 나다|I['m] completely [fed up] with this rainy weather.
+hold down|to keep a job|(직업을) 유지하다|It isn't easy to [hold down] two jobs while studying.
+come along|to go somewhere with someone|동행하다, 함께 가다|Feel free to [come along] if you're free tonight.
+come up|to happen unexpectedly|생기다, 발생하다|Something urgent [came up], so I have to leave early.
+pass on|to say no to an offer|건너뛰다, 사양하다|I'll [pass on] coffee tonight because I want to sleep well.
+take off|to suddenly become successful|갑자기 성공하다|Their online bakery really [took off] during the holidays.
+pick up|to answer the phone|전화를 받다|I tried calling twice, but nobody [picked up].
+kick back|to relax|쉬다, 긴장을 풀다|All I want to do tonight is [kick back] and watch a movie.
+take off|to leave the ground, or to depart|떠나다, 출발하다|The plane is scheduled to [take off] at noon.
+be with (someone)|to agree with someone|동의하다|I['m] totally [with] you on choosing the blue design.
+get over|to recover from or overcome something|극복하다|It took months to [get over] the disappointment.
+break off|to end a relationship or engagement|관계를 끝내다, 헤어지다|They decided to [break off] their engagement last month.
+come at|to approach a problem in a certain way|시도하다|We should [come at] this problem from a different angle.
+drift off|to gradually fall asleep|스르르 잠들다|I [drifted off] while reading a book on the couch.
+cut out|to stop eating or using something|없애다, 제거하다|Try to [cut out] sugary drinks from your daily diet.
+get out|to escape or leave a place|탈출하다, 나가다|Everyone needs to [get out] of the building immediately.
+carry on|to continue|계속하다, 유지하다|Despite the interruption, she [carried on] with her speech.
+fall in with|to accept or agree with a plan|받아들이다, 동의하다|Most members [fell in with] the chairman's proposal.
+come up|to rise, as the sun does|(해가) 떠오르다|We woke up early to watch the sun [come up].
+get down on|to criticize someone|비판하다, 잔소리하다|Stop [getting down on] yourself for a small mistake.
+mess about|to behave in a silly way|장난치다, 말썽을 부리다|The kids were [messing about] in the backyard.
+kick off|to begin|시작하다|The festival will [kick off] with a firework show.
+take up|to continue something after a break|다시 시작하다|We'll [take up] the discussion after a short break.
+carry off|to cause someone's death|목숨을 앗아가다|The epidemic [carried off] thousands of lives that winter.
+go for|to accept or support an idea|받아들이다, 찬성하다|Do you think the clients will [go for] this new plan?
+get down|to make someone feel sad|낙담시키다, 우울하게 하다|Don't let a single bad review [get] you [down].
+come in|to enter|들어오다|The door is unlocked, so please [come in].
+go out|to leave home or go outside|나가다|Let's [go out] for some fresh air after dinner.
+take out|to carry something outside, such as trash|내놓다, 치우다|It's your turn to [take out] the recycling tonight.
+put through|to connect someone by phone|전화를 연결해 주다|One moment, I'll [put] you [through] to the manager.
+put down|to write something|적다, 쓰다|[Put down] your email address on the sign-up sheet.
+come down|to become lower|내려가다, 하락하다|Gas prices have finally started to [come down].
+bring around|to persuade someone to agree|설득하다|It took hours to [bring] him [around] to our idea.
+get behind|to support something|지지하다, 지원하다|The whole community [got behind] the new library project.
+bring up|to raise a child|기르다, 양육하다|She was [brought up] in a small coastal town.
+get through|to finish an amount of work|끝내다, 마치다|I have a lot of emails to [get through] before noon.
+back up|to drive a car backwards|후진하다|You need to [back up] carefully out of the driveway.
+run after|to chase someone or something|뒤쫓다|The boy [ran after] the ice cream truck down the street.
+come in|to arrive|도착하다|The train from Busan is [coming in] on platform three.
+fall down|to be weak or fail|실패하다, 무너지다|That's the exact point where the argument [falls down].
+throw up|to vomit|토하다|He felt so seasick that he thought he might [throw up].
+turn out|to produce something|생산하다, 만들어내다|This workshop [turns out] handmade leather bags.
+go off|to explode|폭발하다|The fireworks [went off] right above the river.
+take up|to fill space or use time|차지하다|That huge armchair [takes up] too much space in the living room.
+come apart|to break into pieces|부서지다, 떨어져 나가다|My old sneakers finally [came apart] in the rain.
+hold back|to stop yourself from showing something|막다, 억제하다|She tried hard to [hold back] her tears during the movie.
+put out|to produce in large amounts|생산하다|The printing press can [put out] thousands of flyers an hour.
+call for|to demand or ask for something publicly|요구하다, 촉구하다|Local residents are [calling for] safer crosswalks.
+run in|to arrest someone|체포하다|The police [ran] him [in] for driving without a license.
+bring down|to reduce something|줄이다, 낮추다|We are working hard to [bring down] shipping costs.
+make off|to escape quickly|도망치다|The shoplifter [made off] before the guard arrived.
+pass off|to happen and be completed|일어나다, 지나가다|The outdoor event [passed off] smoothly despite the wind.
+make for|to help produce a particular result|(~에) 기여하다, 도움이 되다|Soft lighting [makes for] a very cozy atmosphere.
+come along|to progress or improve|잘 진행되다, 발전하다|Your painting is really [coming along] nicely!
+run out|to expire|만료되다|My gym membership [runs out] at the end of the month.
+let up|to stop or become weaker|멈추다, 누그러지다|The heavy snow finally began to [let up] by midnight.
+kick up|to raise a price|올리다, 인상하다|The airline [kicked up] ticket prices for the summer season.
+put off|to delay until later|미루다, 연기하다|We had to [put off] the picnic because of the thunderstorm.
+come through|to succeed or do what is needed|해내다, 성공하다|Even under pressure, our team [came through] on time.
+throw away|to waste an opportunity|낭비하다, 버리다|Don't [throw away] this rare opportunity to study abroad.
+get away|to leave or set off|출발하다, 떠나다|We plan to [get away] early tomorrow morning to avoid traffic.
+knock out|to finish something quickly|해치우다, 끝내다|Let's [knock out] these last two tasks before lunch.
+make away with|to steal something and escape|훔쳐 달아나다|Someone [made away with] my bicycle from the rack.
+set about|to attack someone|공격하다, 덤벼들다|The stray cats [set about] each other over a piece of fish.`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+CATS.push({name:'Common Phrasal Verbs',ko:'영상 표현',items:VIDEO});
+const ROM=[["yók khʉ̂n maa phûut","yàa yók rʉ̂ang kaan mʉang khʉ̂n maa phûut tɔɔn kin khâao"],["yók lə̂ək","khǎo yók lə̂ək kaan khɛ̀ɛng khǎn phrɔ́ fǒn tòk"],["jai yen long","hǎai jai lʉ́k lʉ́k lɛ́ɛo jai yen kɔ̀ɔn"],["pai jəə dooi bang əən","chǎn pai jəə rûup kào bai nʉ̀ng dooi bang əən"],["khít ɔ̀ɔk","thəə khít ai dia dii dii ɔ̀ɔk"],["jàt kaan","chǎn jàt kaan pan hǎa níi dâai"],["long əəi","sùt tháai rao kɔ̂ɔ long əəi dûai kaan yùu bâan"],["hǎa kham tɔ̀ɔp hâi dâai","chǎn khít khɔ̂ɔ níi mâi ɔ̀ɔk"],["dâai rúu","chǎn dâai rúu khwaam jing lɛ́ɛo"],["rɔ̂ɔt tua pai","khǎo kà-hòok lɛ́ɛo jà rɔ̂ɔt tua pai mâi dâai rɔ̀ɔk"],["yɔɔm taam","nai thîi sùt phɔ̂ɔ mɛ̂ɛ khɔ̌ɔng khǎo kɔ̂ɔ yɔɔm taam"],["lóm lə̂ək","yàa lóm lə̂ək khwaam fǎn khɔ̌ɔng tua eeng"],["trùat thaan","rao maa trùat thaan raai ngaan kan ìik rɔ̂ɔp"],["rɔɔ sàk khrûu","rɔɔ sàk khrûu ná dǐao klàp maa"],["trùat sɔ̀ɔp","rao jà trùat sɔ̀ɔp rʉ̂ang níi"],["chíi hâi hěn","thəə chíi hâi hěn khɔ̂ɔ phìt phlâat jùt nʉ̀ng"],["phàt wan prà kan phrûng","yàa phàt wan prà kan phrûng rʉ̂ang ngaan"],["thon","chǎn thon sǐang dang bɛ̀ɛp níi mâi wǎi"],["khít thóp thuan","khɔ̌ɔ khít thóp thuan duu kɔ̀ɔn ná"],["pà-tì sèet","thəə pà-tì sèet khɔ̂ɔ sà-nə̌ə ngaan nán"],["yɔɔm thɔ̌ɔi","mâi mii fàai nǎi yɔɔm thɔ̌ɔi"],["thɔ̌ɔn tua","khǎo thɔ̌ɔn tua jàak khɔ̂ɔ tòk long"],["rá bə̀ət aa rom","hǔa nâa rá bə̀ət aa rom sài chǎn"],["kə̀ət khʉ̂n kà than hǎn","mʉ̂a khʉʉn kə̀ət fai mâi khʉ̂n"],["pàt tòk pai","thəə pàt khwaam kang won khɔ̌ɔng chǎn thíng pai"],["lùt hǔa rɔ́ ɔ̀ɔk maa","thúk khon lùt hǔa rɔ́ ɔ̀ɔk maa"],["yɔɔm hěn dûai nai thîi sùt","dǐao phɔ̂ɔ kɔ̂ɔ yɔɔm hěn dûai eeng"],["kwàat láang","tam rùat kam lang kùat khǎn jàp kum kaan khàp rót reo"],["tàt sǐn jai lʉ̂ak","rao tàt sǐn jai lʉ̂ak an sǐi fáa"],["yók lə̂ək pai ləəi","roong rian yók lə̂ək khrʉ̂ang bɛ̀ɛp pai lɛ́ɛo"],["lǒng chʉ̂a","yàa lǒng chʉ̂a kon koong bɛ̀ɛp nán"],["lôm pai","phɛ̌ɛn thîao khɔ̌ɔng rao lôm lɛ́ɛo"],["tòk jai sùt khìit","chǎn tòk jai sùt khìit tɔɔn hěn mɛɛng mum"],["dam nəən kaan tɔ̀ɔ","khun dam nəən kaan taam phɛ̌ɛn dâai ləəi"],["ao taam","chǎn jà ao taam khwaam khít khɔ̌ɔng khun"],["klân wái","thəə klân náam taa wái mâi yùu"],["rîip khwáa wái","chǎn rîip khwáa oo kàat nán wái"],["tòk lòn","yàa hâi raai lá ìat tòk lòn"],["lɔɔng duu","lɔɔng ɛ̀ɛp mài níi duu sì"],["lʉ̂ak","rao lʉ̂ak nâng rót fai"],["khɔ̌ɔ mâi khâo rûam","khun khɔ̌ɔ mâi khâo rûam dâai thúk mʉ̂a"],["plɔ̀ɔi hâi lùt mʉʉ","yàa plɔ̀ɔi khɔ̂ɔ sà-nə̌ə níi hâi lùt mʉʉ"],["thɔ̌ɔn tua ɔ̀ɔk","phûu sà-nàp sà-nǔn thɔ̌ɔn tua ɔ̀ɔk pai lɛ́ɛo"],["tàt khwaam pen pai dâai","rao yang tàt khwaam pen pai dâai thîi fǒn jà tòk mâi dâai"],["lɔɔng thǎam khwaam hěn","khɔ̌ɔ thǎam khwaam hěn rʉ̂ang níi nɔ̀ɔi"],["yɔɔm ráp khɛ̂ɛ","yàa yɔɔm ráp khɛ̂ɛ sìng thîi dɔ̂ɔi kwàa"],["tòk long lʉ̂ak","phûak khǎo tòk long lʉ̂ak chʉ̂ʉ dâai lɛ́ɛo"],["khâo khâang","mɛ̂ɛ khâo khâang nɔ́ɔng sǎao tà-lɔ̀ɔt"],["tà-wàat sài","khɔ̌ɔ thôot thîi tà-wàat sài ná"],["phûut ɔ̀ɔk maa","thâa mâi hěn dûai kɔ̂ɔ phûut ɔ̀ɔk maa"],["yʉʉn yan","chǎn yʉʉn yan nai kaan tàt sǐn jai khɔ̌ɔng tua eeng"],["lúk khʉ̂n pòk pɔ̂ɔng","jong lúk khʉ̂n pòk pɔ̂ɔng sìt thí khɔ̌ɔng tua eeng"],["khâo thrɛ̂ɛk sɛɛng","khruu tɔ̂ɔng khâo pai thrɛ̂ɛk sɛɛng"],["long jàak tam nɛ̀ɛng","sii ii oo jà long jàak tam nɛ̀ɛng"],["yʉ́t taam","rao yʉ́t taam phɛ̌ɛn kan thə̀"],["sà-rùp","sà-rùp khʉʉ rao tɔ̂ɔng kaan wee laa phə̂əm"],["thɔ̌ɔn kham phûut","chǎn khɔ̌ɔ thɔ̌ɔn kham phûut"],["klɔ̀ɔm hâi tham","thəə klɔ̀ɔm hâi chǎn pai dûai"],["hâam praam","chǎn hâam khǎo mâi hâi laa ɔ̀ɔk"],["ɔ̀ɔk maa pen","ngaan líang ɔ̀ɔk maa dii mâak"],["sǐa","rót khɔ̌ɔng chǎn sǐa bon thaang dùan"],["tham tɔ̀ɔ pai","chəən tham ngaan tɔ̀ɔ pai ləəi"],["dam nəən kaan","rao tɔ̂ɔng dam nəən kaan taam phɛ̌ɛn"],["taam hâi than","chǎn tɔ̂ɔng tham kaan bâan hâi taam than"],["chék in","rao chék in tɔɔn bàai sǎam moong"],["lót pà-rí maan","chǎn kam lang phá-yaa yaam lót náam taan"],["pai sòng","chûai pai sòng chǎn thîi sà-thǎa nii dâai mǎi"],["laa ɔ̀ɔk klaang khan","khǎo laa ɔ̀ɔk jàak má-hǎa wít-thá yaa lai klaang khan"],["krɔ̀ɔk bɛ̀ɛp fɔɔm","kà-rú naa krɔ̀ɔk bɛ̀ɛp fɔɔm níi"],["sòng ngaan","sòng raai ngaan phaai nai wan sùk"],["tìt taam hâi than","kaan tìt taam khàao hâi than pen rʉ̂ang yâak"],["khón hǎa","pə̀ət hǎa kham nán nai phót-jà naa nú krom"],["pai ráp","chǎn jà pai ráp khun tɔɔn nʉ̀ng thûm"],["sǔam","sǔam sʉ̂a khlum dûai"],["mòt","nom rao mòt lɛ́ɛo"],["kɔ̀ɔ tâng","phûak khǎo kɔ̀ɔ tâng bɔɔ-rí sàt mài"],["phlòo maa","khǎo mâi dâai phlòo maa trong wee laa"],["khrʉ̂ang khʉ̂n","khrʉ̂ang bin jà khʉ̂n nai mâi cháa"],["ɔ̀ɔk kam lang kaai","chǎn ɔ̀ɔk kam lang kaai sàp daa lá sǎam khráng"],["pìt tháai","rao maa pìt tháai kaan prà chum kan thə̀"],["bùak ruam","lɔɔng bùak ruam khâa chái jàai raai wan duu"],["jòt wái","jòt thîi yùu wái"],["fʉ́ʉn fuu thák sà","chǎn tɔ̂ɔng thóp thuan phaa sǎa ang krìt"],["fʉ̀k pràp prung","chǎn tɔ̂ɔng fʉ̀k kaan ɔ̀ɔk sǐang"],["mòt fai","phák bâang kɔ̀ɔn thîi jà mòt fai"],["tham khwaam sà àat","tham khwaam sà àat tó thúk yen"],["khlia khɔ̌ɔng ɔ̀ɔk","chǎn khlia tûu sʉ̂a phâa lɛ́ɛo"],["tiu khóong sùt tháai","thəə kam lang àan nǎng sʉ̌ʉ hǎam rûng hǎam khâm triam sɔ̀ɔp"],["khìit khâa ɔ̀ɔk","khìit khâa ngaan thîi tham sèt lɛ́ɛo ɔ̀ɔk"],["phlə̌ə làp","chǎn phlə̌ə làp rá wàang duu nǎng"],["râang phɛ̌ɛn","rao maa râang taa raang wee laa kan"],["kèp ngən","chǎn kam lang kèp ngən sʉ́ʉ rót"],["taam mâi than","yàa plɔ̀ɔi hâi ngaan lâa cháa"],["hǎa wee laa tham jà-ná dâai","chǎn mâi khəəi hǎa wee laa thoo-rá dâai ləəi"],["long mʉʉ jing jang","rao maa khâo rʉ̂ang kan ləəi"],["jàt kaan jà-ná sèt","chǎn jàt kaan ii meen tháng mòt jà-ná sèt"],["tʉ̀ʉn lúk jàak thîi nɔɔn","chǎn tʉ̀ʉn hòk moong thúk wan"],["ɔ̀ɔk dəən thaang","chǎn kam lang jà ɔ̀ɔk pai lɛ́ɛo"],["jòt yɔ̂ɔ yɔ̂ɔ","jòt khwaam khít khɔ̌ɔng khun wái"],["tham tɔ̀ɔ mâi yɔ̂ɔ thɔ́ɔ","tham tɔ̀ɔ pai rʉ̂ai rʉ̂ai lɛ́ɛo jà kèeng khʉ̂n"],["kin khâao nɔ̂ɔk bâan","khʉʉn níi pai kin khâao nɔ̂ɔk bâan kan thə̀"],["jɛ̀ɛk jɛɛng","thəə jɛ̀ɛk jɛɛng pâo mǎai khɔ̌ɔng tua eeng"],["khâo sùu rá bòp","khâo sùu rá bòp dûai rá-hàt phàan khɔ̌ɔng khun"],["waang phɛ̌ɛn lá ìat","chǎn waang phɛ̌ɛn tháng sàp daa wái lɛ́ɛo"],["sàp-pà ngòk","khǎo sàp-pà ngòk yùu thîi tó tham ngaan"],["kɔɔng phá nəən","jaan sòk-kà pròk kɔɔng phá nəən reo mâak"],["thíng","yàa thíng klɔ̀ɔng nán"],["kèp khâo thîi","kèp thoo-rá sàp sá"],["àan hǎa khɔ̂ɔ muun","chǎn àan hǎa khɔ̂ɔ muun rʉ̂ang kaan nɔɔn thîi dii tɔ̀ɔ sùk-khà phâap"],["sà-màk","chǎn sà-màk rian yoo khá"],["nɔɔn tʉ̀ʉn sǎai","chǎn chɔ̂ɔp nɔɔn tʉ̀ʉn sǎai wan aa thít"],["ûu ngaan","tɔɔn níi yàa ûu"],["jàt rá bìap","chǎn tɔ̂ɔng jàt taa raang wee laa hâi rîap rɔ́ɔi"],["mâi nɔɔn","chǎn mâi nɔɔn jon thʉ̌ng tii sɔ̌ɔng"],["rə̂əm ngaan à-dì rèek","khǎo rə̂əm hàt wîng jɔ́ɔk kîng"],["kèp kwàat hâi rîap rɔ́ɔi","kèp kwàat hâi rîap rɔ́ɔi kɔ̀ɔn ɔ̀ɔk pai"],["tʉ̀ʉn nɔɔn","wan níi chǎn tʉ̀ʉn cháo"],["òp ùn râang kaai","òp ùn râang kaai kɔ̀ɔn sà-mə̌ə"],["phɔ̀ɔn khlaai","chǎn àan nǎng sʉ̌ʉ phʉ̂a phɔ̀ɔn khlaai"],["jai lɔɔi","chǎn jai lɔɔi nai hɔ̂ɔng rian"],["khít won wian","phá-yaa yaam yàa khít won wian kàp khwaam phìt phlâat khɔ̌ɔng tua eeng"],["chuan pai dèet","nai thîi sùt khǎo kɔ̂ɔ chuan thəə pai dèet"],["nǔn lǎng","phʉ̂an phʉ̂an nǔn lǎng chǎn sà-mə̌ə"],["lə̂ək kan","phûak khǎo lə̂ək kan mʉ̂a dʉan thîi lɛ́ɛo"],["râa rəəng khʉ̂n","râa rəəng nɔ̀ɔi dǐao à rai à rai kɔ̂ɔ dii khʉ̂n"],["phʉ̂ng phaa dâai","khun phʉ̂ng chǎn dâai"],["wɛ́ maa","wɛ́ maa dâai thúk mʉ̂a ná"],["khâo kan dâai dii","chǎn khâo kan dâai dii kàp phʉ̂an rûam ngaan"],["hǎai jàak","chǎn chái wee laa lǎai sàp daa kwàa jà hǎai jàak wàt"],["tə̀əp too","chǎn too maa nai mʉang lék lék"],["ɔ̀ɔk pai thîao lêen","rao chɔ̂ɔp pai thîao lêen dûai kan lǎng lə̂ək rian"],["tham hâi phìt wǎng","chǎn jà mâi tham hâi khun phìt wǎng"],["duu lɛɛ","chûai duu lɛɛ mǎa khɔ̌ɔng chǎn dâai mǎi"],["duu thùuk","yàa duu thùuk khon ʉ̀ʉn"],["tâng taa rɔɔ","chǎn tâng taa rɔɔ thîi jà dâai jəə khun"],["náp thʉ̌ʉ","chǎn náp thʉ̌ʉ phɔ̂ɔ"],["tɛ̀ɛng rʉ̂ang","khǎo tɛ̀ɛng khɔ̂ɔ kɛ̂ɛ tua khʉ̂n maa"],["thʉ̌ng kɛ̀ɛ kam","khun taa khɔ̌ɔng thəə sǐa mʉ̂a pii thîi lɛ́ɛo"],["bang əən jəə","chǎn bang əən jəə phʉ̂an kào"],["thɔ̀ɔt bɛ̀ɛp maa jàak","chǎn mʉ̌an mɛ̂ɛ"],["sâang khwaam phùuk phan","chǎn sà-nìt sà-nǒm kàp ruum mêet khon mài"],["kèp kòt khwaam rúu sʉ̀k","yàa kèp kòt khwaam kròot wái"],["sòt sǎi khʉ̂n","sǐi nâa khɔ̌ɔng thəə sòt sǎi khʉ̂n"],["nɔ̂ɔk jai","khǎo nɔ̂ɔk jai fɛɛn"],["klàp maa khóp kan","phûak khǎo klàp maa khóp kan mʉ̂a sàp daa thîi lɛ́ɛo"],["hàang hə̌ən kan pai","rao hàang hə̌ən kan pai lǎng rian jòp"],["sà-tì tɛ̀ɛk","thəə sà-tì tɛ̀ɛk lǎng dâai yin khàao"],["phìt jai kan","phûak khǎo phìt jai kan rʉ̂ang ngən"],["nát jəə kan","sùt sàp daa níi maa jəə kan thə̀"],["khóp hǎa duu jai","thəə kam lang khóp yùu kàp thɔɔm"],["khɔ̂ɔi khɔ̂ɔi hàang kan","phʉ̂an sɔ̌ɔng khon nán khɔ̂ɔi khɔ̂ɔi hàang kan"],["thùuk khɔɔ kan than thii","rao thùuk khɔɔ kan than thii"],["fâat nguang fâat ngaa","khǎo rá baai aa rom sài nɔ́ɔng chaai"],["sòng sǐang chia","rao chia thiim khɔ̌ɔng rao"],["yàa khrîat","yàa khrîat sì khɛ̂ɛ lɔ́ɔ lêen"],["thoo-rá klàp","dǐao chǎn thoo-rá klàp ná"],["lɔ́ɔ lian","yàa lɔ́ɔ lian khǎo"],["phlâat khɔ̌ɔng dii","khun kam lang phlâat khwaam sà-nùk ná"],["yáai pai yùu dûai kan","thəə yáai pai yùu kàp khon rák"],["kâao tɔ̀ɔ pai","thʉ̌ng wee laa kâao tɔ̀ɔ pai lɛ́ɛo"],["pə̀ət jai","khǎo mâi khɔ̂ɔi pə̀ət jai kàp khrai"],["khʉʉn dii kan","phûak khǎo khʉʉn dii kan lɛ́ɛo"],["krà prîi krà prào khʉ̂n","lǎng mʉ́ʉ thîang thəə kɔ̂ɔ sòt chʉ̂ʉn khʉ̂n"],["klàn klɛ̂ɛng","lə̂ək klɛ̂ɛng nɔ́ɔng sǎao dâai lɛ́ɛo"],["wɛ́ maa hǎa","khʉʉn níi maa thîi bâan sì"],["rá baai khwaam nai jai","thəə rá baai khwaam nai jai ɔ̀ɔk maa"],["tìt tɔ̀ɔ pai hǎa","thâa tɔ̂ɔng kaan chǎn kɔ̂ɔ tìt tɔ̀ɔ maa dâai"],["khâo jai khwaam rúu sʉ̀k","chǎn khâo jai khwaam rúu sʉ̀k nán"],["sòng tɔ̀ɔ thʉ̌ng","khwaam sòt sǎi khɔ̌ɔng thəə sòng tɔ̀ɔ thʉ̌ng khon ʉ̀ʉn"],["long làk pàk thǎan","khǎo yàak long làk pàk thǎan"],["yɛ̂ɛk thaang kan","phɔ̂ɔ mɛ̂ɛ khɔ̌ɔng chǎn yɛ̂ɛk thaang kan"],["bîao nát","khǎo bîao nát chǎn"],["ɔ̀ɔk nâa thɛɛn","chǎn jà ɔ̀ɔk nâa thɛɛn khun sà-mə̌ə"],["thùuk chá taa","dèk dèk thùuk chá taa kàp thəə than thii"],["náam taa khlɔɔ","chǎn náam taa khlɔɔ tɔɔn jòp"],["hǎn pai phʉ̂ng","chǎn hǎn pai phʉ̂ng phîi sǎao sà-mə̌ə"],["rə̂əm en duu","chǎn khɔ̂ɔi khɔ̂ɔi rə̂əm chɔ̂ɔp khǎo"],["waang sǎai","yàa phə̂əng waang sǎai"],["chá-ná jai","thəə chá-ná jai phûak khǎo dâai"],["wɛ́ pai duu","chûai pai duu dèk dèk nɔ̀ɔi dâai mǎi"],["hòk lóm","rá-wang yàa hòk lóm ná"],["dəən phàan","chǎn dəən phàan roong rian thúk wan"],["nâng long","chəən nâng long"],["yʉʉn khʉ̂n","thúk khon yʉʉn khʉ̂n"],["dəən lîap","rao dəən lîap mɛ̂ɛ náam"],["piin khʉ̂n","khǎo piin khʉ̂n ban dai"],["piin long","khɔ̂ɔi khɔ̂ɔi piin long maa ná"],["khʉ̂n pai","rao khʉ̂n ban dai pai kan thə̀"],["long pai","chǎn long pai thîi hɔ̂ɔng tâai din"],["sài","sài mùak dûai"],["thɔ̀ɔt","thɔ̀ɔt rɔɔng tháao"],["khʉ̂n rót","khʉ̂n rót sì"],["long jàak rót","long jàak rót"],["krà dòot khʉ̂n rót","khʉ̂n maa ləəi dǐao pai sòng"],["krà dòot ɔ̀ɔk maa","mɛɛo krà dòot ɔ̀ɔk maa jàak klɔ̀ɔng"],["long rót","rao long pâai nâa"],["khàp rót ɔ̀ɔk pai","thəə bòok mʉʉ lɛ́ɛo khàp rót ɔ̀ɔk pai"],["khàp rót khâo maa","khǎo khàp rót khâo maa thaang prà tuu rúa"],["khàp rót tháp","yàa khàp tháp jàk-krà yaan"],["thɔ̌ɔi nǐi","chǎn thɔ̌ɔi nǐi jàak mǎa"],["phang pen chín chín","rɔɔng tháao kào khɔ̌ɔng chǎn kam lang phang"],["pə̀ət","pə̀ət fai"],["jàp hâi nɛ̂ɛn","jàp raao wái hâi nɛ̂ɛn"],["plɔ̀ɔi mʉʉ","yàa plɔ̀ɔi chʉ̂ak"],["yìp khʉ̂n maa","yìp pàak kaa dâam nán khʉ̂n maa"],["waang long","waang klɔ̀ɔng long trong níi"],["tìt tâng","chǎn tìt tâng klɔ̂ɔng lɛ́ɛo"],["lʉ̂ak yìp","lʉ̂ak sʉ̂a thîi chɔ̂ɔp maa tua nʉ̀ng"],["dəən khâo pai hǎa","phûu chaai khon nʉ̀ng dəən khâo maa hǎa chǎn"],["tʉ̀ʉn","tʉ̀ʉn dâai lɛ́ɛo jèt moong lɛ́ɛo"],["lúk khʉ̂n","khǎo lúk khʉ̂n jàak soo faa"],["chíi hâi duu","thəə chíi bâan khɔ̌ɔng thəə hâi duu"],["sìap plák","sìap thîi châat"],["een lǎng phák phɔ̀ɔn","een lǎng lɛ́ɛo phák hâi sà-baai"],["yɔɔm phɛ́ɛ","chǎn jà mâi yɔɔm phɛ́ɛ"],["hǎn klàp","hǎn klàp maa duu sì"],["waang khʉʉn thîi dəəm","kèp nǎng sʉ̌ʉ khâo thîi"],["sà-dɛɛng thâa thaang prà kɔ̀ɔp","rao maa sà-dɛɛng rʉ̂ang níi kan thə̀"],["tham mài","chǎn tɔ̂ɔng tham mài"],["wâa tɔ̀ɔ pai","chəən phûut tɔ̀ɔ dâai ləəi"],["ɔ̀ɔk pai khâang nɔ̂ɔk","mʉ̂a khʉʉn rao ɔ̀ɔk pai thîao"],["dəən jàak pai","khǎo hǎn lǎng lɛ́ɛo dəən jàak pai"],["mɔɔng duu","duu rûup níi sì"],["yìp ɔ̀ɔk maa","yìp sà-mùt ɔ̀ɔk maa"],["kèp hâi rîap rɔ́ɔi","kèp khɔ̌ɔng lêen sá"],["khʉʉn hâi","khʉʉn pàak kaa hâi chǎn"],["təəm hâi tem","təəm náam man hâi tem thǎng"],["plòt long","ao pòot tə̂ə long"],["pìt","pìt thii wii"],["tham hâi sèt","rao tham hâi sèt lɛ́ɛo klàp bâan kan"],["khʉ̂n yaan phaa hà-ná","rao khʉ̂n rót fai lɛ́ɛo"],["waang","waang thoo-rá sàp long"],["nɔɔn long","chǎn tɔ̂ɔng nɔɔn phák"],["lúk khʉ̂n nâng","khǎo lúk khʉ̂n nâng bon tiang"],["kôm tua","kôm tua lɛ́ɛo tɛ̀ plaai tháao"],["yʉ̂ʉn sòng hâi","sòng kun jɛɛ maa"],["jɔ̀ɔt khâang thaang","tam rùat sàng hâi chǎn jɔ̀ɔt khâang thaang"],["pháp khʉ̂n","pháp khɛ̌ɛn sʉ̂a khʉ̂n"],["rûut síp","rûut síp sʉ̂a jɛ́k kèt"],["lɔɔng sài","khɔ̌ɔ lɔɔng sài sʉ̂a tua níi dâai mǎi"],["jàak pai","khun yaai khɔ̌ɔng chǎn jàak pai yàang sà-ngòp khà-nà làp"],["dâai ráp mɔɔ-rá dòk","thəə dâai ráp mɔɔ-rá dòk pen bâan lǎng lék lǎng jàak pâa sǐa chii wít"],["phûng khâo sài","mǎa jɔɔn jàt phûng khâo sài khon pàn jàk-krà yaan than thii"],["thuan khrâao khrâao","rao maa thuan prà den làk khrâao khrâao kɔ̀ɔn nam sà-nə̌ə"],["kə̀ət khʉ̂n","mâi mii khrai rúu wâa khwaam khâo jai phìt kə̀ət khʉ̂n dâai yàang rai"],["jùu joom","mɛɛo phá-yaa yaam tà khrúp nók thîi khɔ̀ɔp nâa tàang"],["ruan","lɛ́p thɔ́p khrʉ̂ang kào khɔ̌ɔng chǎn ruan tà-lɔ̀ɔt cháo"],["dʉ̂ʉ son","nák rian chɔ̂ɔp pùan wee laa mii khruu sɔ̌ɔn thɛɛn"],["bao sǐang","chûai bao phleeng long nɔ̀ɔi chǎn jà dâai mii sà-maa thí"],["phûut hâi dang khʉ̂n","hɔ̂ɔng sǐang dang khun tɔ̂ɔng phûut dang khʉ̂n"],["jàt dâai sǎm rèt","khɔɔn sə̀ət kaan kù sǒn phàan pai dâai dûai dii dooi mâi mii pan hǎa ləəi"],["jàp sǎng kèet dâai","thəə jàp sǎng kèet khwaam tʉng khrîat nai hɔ̂ɔng dâai yàang rûat reo"],["ɔ̀ɔk rít tɔ̀ɔ","yaa níi ɔ̀ɔk rít tɔ̀ɔ rá bòp prà sàat sùan klaang"],["taam lâa","rɔɔ pɔɔ phɔɔ bɔ̀ɔk rao wâa yàa taam khǎo pai"],["yìp yók khʉ̂n maa","khǎo tàt sǐn jai yìp yók rʉ̂ang ngóp prà maan khʉ̂n maa nai thîi prà chum"],["lêen son","lə̂ək lêen lɛ́ɛo tham kaan bâan hâi sèt"],["maa kɔ̀ɔn","khwaam plɔ̀ɔt phai tɔ̂ɔng maa kɔ̀ɔn khwaam reo sà-mə̌ə"],["ao khʉʉn","chǎn tɔ̂ɔng khʉʉn sʉ̂a jɛ́k kèt thîi yʉʉm thɔɔm maa"],["dǐao kɔ̀ɔn","dǐao kɔ̀ɔn ná khɔ̌ɔ yìp sʉ̂a khlum pɛ́ɛp nʉ̀ng"],["phrɛ̂ɛng phraai","khrai phrɛ̂ɛng phraai khwaam láp rʉ̂ang paa tîi sə̂ə phrai"],["mɔ̀ dooi tham-má châat","sàp daa níi khun jəə ngaan hǐn khâo lɛ́ɛo"],["kɔ̀ɔ hâi kə̀ət","khwaam pen phûu nam thîi dii kɔ̀ɔ hâi kə̀ət thaang kɛ̂ɛ thîi sâang sǎn dâai"],["yùu hâi hàang","yùu hâi hàang jàak sǐi thîi yang mâi hɛ̂ɛng bon máa nâng"],["khʉ̂n sǎan","khá-dii khɔ̌ɔng khǎo jà khʉ̂n sùu kaan phí jaa rá-naa khɔ̌ɔng sǎan wan jan nâa"],["lɔɔng pai duu","rao nâa jà lɔɔng pai duu khaa fêe pə̀ət mài nai tua mʉang"],["phlâat oo kàat","chǎn jà plɔ̀ɔi khɔ̂ɔ sà-nə̌ə ngaan dii dii bɛ̀ɛp níi lùt mʉʉ mâi dâai"],["tham raai dâai","nǎng rʉ̂ang mài tham raai dâai lǎai láan dɔɔn laa nai sàp daa pə̀ət tua"],["pà-tì sèet","thəə tɔ̂ɔng pà-tì sèet kham chəən phrɔ́ tìt ngaan"],["plìik tua ɔ̀ɔk pai","khǎo ɔ̀ɔk pai yim dooi mâi bɔ̀ɔk laa"],["khàt tɔ̀ɔ","kaan jɔ̀ɔt rót trong níi khàt tɔ̀ɔ rá bìap khɔ̌ɔng mʉang"],["tɔ̀ɔ maa dâai pen","lǎng rian jòp thəə kâao tɔ̀ɔ pai jà-ná dâai pen mɔ̌ɔ"],["yùt kɔ̀ɔn","yùt kɔ̀ɔn khun lʉʉm krà pǎo sà-taang wái bon tó"],["khâo kan dâai","khun khâo kàp phʉ̂an bâan mài dâai dii mǎi"],["yʉʉn yàt","nák dəən pàa yʉʉn yàt yùu dâai jà-ná kûu phai maa thʉ̌ng"],["tham hâi sǐa ngən","khâa sɔ̂ɔm khrʉ̂ang yon tham hâi chǎn sǐa ngən pai hâa rɔ́ɔi dɔɔn laa"],["maa rûam ngaan","khɛ̀ɛk kwàa sɔ̌ɔng rɔ́ɔi khon maa rûam ngaan tɛ̀ɛng"],["thǎa thǒom khâo maa","khwaam khít thʉ̌ng à-dìit thǎa thǒom khâo maa nai jai chǎn than thii"],["dəən chom","rao chái wee laa chûang bàai dəən chom phí phít-thá phan"],["nîng duu daai","chǎn jà mâi yʉʉn duu chə̌əi chə̌əi tɔɔn thîi khun kam lang tham phìt khráng yài"],["yɔ́ɔn klàp pai","rao yɔ́ɔn klàp pai thóp thuan khân rɛ̂ɛk ìik khráng thə̀"],["mǎai khwaam wâa","chǎn mâi nɛ̂ɛ jai wâa khun thǎam bɛ̀ɛp nán mǎai thʉ̌ng à rai"],["jà maa thʉ̌ng","mâi tɔ̂ɔng hùang ìik hâa naa thii rót mee kɔ̂ɔ maa thʉ̌ng"],["ngát pə̀ət","rao tɔ̂ɔng ngát klɔ̀ɔng ù-pà kɔɔn chùk chə̌ən"],["rúu sʉ̀k hòt hùu","khǎo rúu sʉ̀k hòt hùu tâng tɛ̀ɛ tòk ngaan"],["nam maa sʉ̂ng","ná-yoo baai mài nam maa sʉ̂ng kaan plìan plɛɛng thîi dii"],["klàp maa","khun tâng jai jà klàp jàak thîao mʉ̂a rai"],["khǒn ɔ̀ɔk pai","khǎo jâang khon maa khǒn soo faa kào ɔ̀ɔk pai"],["tham hâi phìt wǎng","chǎn sǎn yaa wâa jà chûai lɛ́ mâi yàak tham hâi khun phìt wǎng"],["pùai pen","khon khrʉ̂ng ɔ̀ɔp fít pùai pen wàt nàk sàp daa níi"],["mɔɔng khâam","khǎo phìt wǎng thîi thùuk mɔɔng khâam nai kaan lʉ̂an tam nɛ̀ɛng"],["aa jian ɔ̀ɔk maa","lûuk mǎa sǎm rɔ̂ɔk aa hǎan sài phrom"],["ráp phìt chɔ̂ɔp","sàk wan khun jà tɔ̂ɔng ráp phìt chɔ̂ɔp tɔ̀ɔ kaan krà tham khɔ̌ɔng tua eeng"],["jɛ̀ɛk jàai","aa sǎa sà-màk jɛ̀ɛk khùat náam hâi nák wîng"],["tìt tɔ̀ɔ hǎa","fàak khɔ̂ɔ khwaam wái dǐao lǎng thîang chǎn jà tìt tɔ̀ɔ pai"],["phí jaa rá-naa","thiim kam lang phí jaa rá-naa lǎai wí thii phʉ̂a lót tôn thun"],["thûm thee","thəə thûm thee khwaam phá-yaa yaam yàang mâak phʉ̂a sɔ̀ɔp hâi phàan"],["bʉ̀a nàai","chǎn bʉ̀a aa kàat fǒn tòk bɛ̀ɛp níi tem thon"],["rák sǎa ngaan wái","kaan tham ngaan sɔ̌ɔng thîi hâi rɔ̂ɔt rá wàang rian mâi châi rʉ̂ang ngâai"],["pai dûai kan","thâa khʉʉn níi wâang kɔ̂ɔ maa dûai kan dâai ná"],["mii rʉ̂ang khâo maa","mii rʉ̂ang dùan khâo maa chǎn ləəi tɔ̂ɔng klàp kɔ̀ɔn"],["khɔ̌ɔ phàan","khʉʉn níi chǎn khɔ̌ɔ phàan kaa fɛɛ phrɔ́ yàak nɔɔn hâi làp sà-nìt"],["dòong dang khʉ̂n maa","ráan bee-kəə-rîi ɔɔn lai khɔ̌ɔng phûak khǎo pang mâak chûang thêet-sà kaan"],["ráp sǎai","chǎn thoo-rá pai sɔ̌ɔng khráng tɛ̀ɛ mâi mii khrai ráp sǎai"],["phák sà-baai sà-baai","khʉʉn níi chǎn khɛ̂ɛ yàak een lǎng chiu chiu duu nǎng"],["ɔ̀ɔk dəən thaang","khrʉ̂ang bin mii kam nòt ɔ̀ɔk dəən thaang tɔɔn thîang"],["hěn dûai kàp","rʉ̂ang lʉ̂ak bɛ̀ɛp sǐi fáa chǎn hěn dûai kàp khun tem thîi"],["tham jai dâai","tɔ̂ɔng chái wee laa lǎai dʉan kwàa jà tham jai jàak khwaam phìt wǎng dâai"],["yók lə̂ək khwaam sǎm phan","phûak khǎo tàt sǐn jai thɔ̌ɔn mân mʉ̂a dʉan thîi lɛ́ɛo"],["lɔɔng khâo hǎa","rao nâa jà mɔɔng pan hǎa níi jàak ìik mum nʉ̀ng"],["khlə́əm làp","chǎn khlə́əm làp tɔɔn àan nǎng sʉ̌ʉ yùu bon soo faa"],["tàt ɔ̀ɔk","phá-yaa yaam tàt khrʉ̂ang dʉ̀ʉm wǎan ɔ̀ɔk jàak aa hǎan prà jam wan"],["ɔ̀ɔk pai hâi phón","thúk khon tɔ̂ɔng ɔ̀ɔk jàak aa khaan than thii"],["dam nəən tɔ̀ɔ","mɛ́ɛ thùuk khàt jang wà thəə kɔ̂ɔ yang klàao sǔn thɔɔ-rá phót tɔ̀ɔ"],["khlɔ́ɔi taam","sà-maa chík sùan yài hěn chɔ̂ɔp taam khɔ̂ɔ sà-nə̌ə khɔ̌ɔng prà thaan"],["khʉ̂n jàak khɔ̀ɔp fáa","rao tʉ̀ʉn tɛ̀ɛ cháo phʉ̂a duu phrá aa thít khʉ̂n"],["tam nì","lə̂ək thôot tua eeng phrɔ́ khwaam phìt lék nɔ́ɔi dâai lɛ́ɛo"],["lêen súk son","dèk dèk lêen son kan yùu lǎng bâan"],["pə̀ət chàak","thêet-sà kaan jà pə̀ət chàak dûai kaan sà-dɛɛng dɔ̀ɔk máai fai"],["yìp maa khui tɔ̀ɔ","rao jà khui rʉ̂ang níi tɔ̀ɔ lǎng phák sân sân"],["khrâa chii wít","rôok rá bàat khrâa chii wít phûu khon lǎai phan nai rʉ́ duu nǎao nán"],["tɔ̀ɔp ráp","khun khít wâa lûuk kháa jà ao dûai kàp phɛ̌ɛn mài níi mǎi"],["tham hâi hɔ̀ɔ hìao","yàa hâi rii-wiu yɛ̂ɛ yɛ̂ɛ an diao bàn thɔɔn jai khun"],["khâo maa","prà tuu mâi dâai lɔ́k chəən khâo maa ləəi"],["ɔ̀ɔk pai","lǎng mʉ́ʉ yen rao ɔ̀ɔk pai sùut aa kàat kan thə̀"],["ao ɔ̀ɔk pai thíng","khʉʉn níi thʉ̌ng taa khun ao khà-yà rii sai khəən ɔ̀ɔk pai lɛ́ɛo"],["oon sǎai","sàk khrûu ná khá jà oon sǎai pai hǎa phûu jàt kaan hâi"],["khǐan long pai","khǐan ii meen khɔ̌ɔng khun long nai bai long thá bian"],["pràp lót long","nai thîi sùt raa khaa náam man kɔ̂ɔ rə̂əm lót long"],["nóom náao","tɔ̂ɔng chái wee laa lǎai chûa moong kwàa jà nóom náao hâi khǎo hěn dûai"],["sà-nàp sà-nǔn","tháng chum chon rûam kan sà-nàp sà-nǔn khroong kaan hɔ̂ɔng sà-mùt mài"],["líang duu","thəə thùuk líang duu nai mʉang lék lék rim thá lee"],["sà sǎang hâi sèt","chǎn mii ii meen tɔ̂ɔng sà sǎang ìik yə́ kɔ̀ɔn thîang"],["thɔ̌ɔi rót","khun tɔ̂ɔng thɔ̌ɔi rót ɔ̀ɔk jàak thaang khâo bâan yàang rá wang"],["wîng lâi","dèk chaai wîng taam rót ai sà-kriim pai taam thà-nǒn"],["khâo thîap","rót fai jàak puu saan kam lang khâo thîap chaan chaa laa thîi sǎam"],["fang mâi khʉ̂n","trong jùt nán lɛ̀ thîi khɔ̂ɔ tôo yɛ́ɛng fang mâi khʉ̂n"],["ûak","khǎo mao rʉa mâak jà-ná khít wâa jà ûak"],["phà-lìt ɔ̀ɔk maa","wə̂ək chɔ́p hɛ̀ɛng níi phà-lìt krà pǎo nǎng tham mʉʉ"],["rá bə̀ət","phlú tɛ̀ɛk nʉ̌a mɛ̂ɛ náam phɔɔ dii"],["kin phʉ́ʉn thîi","kâo îi nuam tua yài nán kin phʉ́ʉn thîi nai hɔ̂ɔng nâng lêen mâak kəən pai"],["lùt yɛ̂ɛk ɔ̀ɔk jàak kan","sùt tháai rɔɔng tháao phâa bai khûu kào khɔ̌ɔng chǎn kɔ̂ɔ phang klaang sǎai fǒn"],["yáp yáng wái","thəə phá-yaa yaam klân náam taa wái rá wàang duu nǎng"],["phim ɔ̀ɔk phə̌əi phrɛ̂ɛ","thɛ̂ɛn phim níi phà-lìt bai pliu dâai chûa moong lá lǎai phan bai"],["rîak rɔ́ɔng","chaao bâan kam lang rîak rɔ́ɔng thaang máa laai thîi plɔ̀ɔt phai kwàa níi"],["jàp kum tua","tam rùat jàp khǎo khɔ̂ɔ hǎa khàp rót dooi mâi mii bai khàp khìi"],["pràp hâi lót long","rao kam lang phá-yaa yaam yàang nàk phʉ̂a lót khâa khǒn sòng"],["phèen nǐi","khon khà-mooi khɔ̌ɔng nai ráan phèen nǐi pai kɔ̀ɔn thîi yaam jà maa thʉ̌ng"],["phàan pai dâai","ngaan klaang jɛ̂ɛng phàan pai yàang râap rʉ̂ʉn mɛ́ɛ mii lom rɛɛng"],["chûai hâi kə̀ət","sɛ̌ɛng nûm nûm chûai hâi kə̀ət ban yaa kàat thîi òp ùn sà-baai"],["khʉ̂ʉp nâa","phâap wâat khɔ̌ɔng khun khʉ̂ʉp nâa pai dâai sǔai mâak"],["mòt aa yú","sà-maa chík fít nêet khɔ̌ɔng chǎn jà mòt aa yú sîn dʉan níi"],["saa long","hì má thîi tòk nàk rə̂əm saa long tɔɔn thîang khʉʉn"],["pràp khʉ̂n raa khaa","sǎai kaan bin pràp khʉ̂n raa khaa tǔa chûang rʉ́ duu rɔ́ɔn"],["lʉ̂an ɔ̀ɔk pai","rao tɔ̂ɔng lʉ̂an pìk ník ɔ̀ɔk pai phrɔ́ phaa yú fǒn fáa khá nɔɔng"],["tham dâai sǎm rèt","mɛ́ɛ jà kòt dan thiim khɔ̌ɔng rao kɔ̂ɔ tham dâai sǎm rèt than wee laa"],["thíng khwâang","yàa thíng khwâang oo kàat hǎa yâak thîi jà dâai pai rian tàang prà thêet"],["rîip ɔ̀ɔk dəən thaang","phrûng níi cháo rao waang phɛ̌ɛn jà ɔ̀ɔk dəən thaang tɛ̀ɛ cháo phʉ̂a lîang rót tìt"],["khlia hâi jòp","rao maa khlia ngaan sɔ̌ɔng chín sùt tháai hâi jòp kɔ̀ɔn thîang"],["khà-mooi lɛ́ɛo nǐi pai","mii khon khà-mooi jàk-krà yaan khɔ̌ɔng chǎn pai jàak thîi jɔ̀ɔt"],["pə̀ət chàak tà lum bɔɔn","mɛɛo jɔɔn jàt tà lum bɔɔn kan phʉ̂a yɛ̂ɛng plaa chín nʉ̀ng"]];
+const TH=[["ยกขึ้นมาพูด","อย่า[ยก]เรื่องการเมือง[ขึ้นมาพูด]ตอนกินข้าว"],["ยกเลิก","เขา[ยกเลิก]การแข่งขันเพราะฝนตก"],["ใจเย็นลง","หายใจลึก ๆ แล้ว[ใจเย็น]ก่อน"],["ไปเจอโดยบังเอิญ","ฉัน[ไปเจอ]รูปเก่าใบหนึ่ง[โดยบังเอิญ]"],["คิดออก","เธอ[คิด]ไอเดียดี ๆ [ออก]"],["จัดการ","ฉัน[จัดการ]ปัญหานี้ได้"],["ลงเอย","สุดท้ายเราก็[ลงเอย]ด้วยการอยู่บ้าน"],["หาคำตอบให้ได้","ฉัน[คิด]ข้อนี้[ไม่ออก]"],["ได้รู้","ฉัน[ได้รู้]ความจริงแล้ว"],["รอดตัวไป","เขาโกหกแล้วจะ[รอดตัว]ไปไม่ได้หรอก"],["ยอมตาม","ในที่สุดพ่อแม่ของเขาก็[ยอมตาม]"],["ล้มเลิก","อย่า[ล้มเลิก]ความฝันของตัวเอง"],["ตรวจทาน","เรามา[ตรวจทาน]รายงานกันอีกรอบ"],["รอสักครู่","[รอสักครู่]นะ เดี๋ยวกลับมา"],["ตรวจสอบ","เราจะ[ตรวจสอบ]เรื่องนี้"],["ชี้ให้เห็น","เธอ[ชี้ให้เห็น]ข้อผิดพลาดจุดหนึ่ง"],["ผัดวันประกันพรุ่ง","อย่า[ผัดวันประกันพรุ่ง]เรื่องงาน"],["ทน","ฉัน[ทน]เสียงดังแบบนี้ไม่ไหว"],["คิดทบทวน","ขอ[คิดทบทวน]ดูก่อนนะ"],["ปฏิเสธ","เธอ[ปฏิเสธ]ข้อเสนองานนั้น"],["ยอมถอย","ไม่มีฝ่ายไหน[ยอมถอย]"],["ถอนตัว","เขา[ถอนตัว]จากข้อตกลง"],["ระเบิดอารมณ์","หัวหน้า[ระเบิดอารมณ์]ใส่ฉัน"],["เกิดขึ้นกะทันหัน","เมื่อคืน[เกิด]ไฟไหม้[ขึ้น]"],["ปัดตกไป","เธอ[ปัด]ความกังวลของฉัน[ทิ้งไป]"],["หลุดหัวเราะออกมา","ทุกคน[หลุดหัวเราะออกมา]"],["ยอมเห็นด้วยในที่สุด","เดี๋ยวพ่อก็[ยอมเห็นด้วย]เอง"],["กวาดล้าง","ตำรวจกำลัง[กวดขันจับกุม]การขับรถเร็ว"],["ตัดสินใจเลือก","เรา[ตัดสินใจเลือก]อันสีฟ้า"],["ยกเลิกไปเลย","โรงเรียน[ยกเลิก]เครื่องแบบ[ไปแล้ว]"],["หลงเชื่อ","อย่า[หลงเชื่อ]กลโกงแบบนั้น"],["ล่มไป","แผนเที่ยวของเรา[ล่ม]แล้ว"],["ตกใจสุดขีด","ฉัน[ตกใจสุดขีด]ตอนเห็นแมงมุม"],["ดำเนินการต่อ","คุณ[ดำเนินการ]ตามแผนได้เลย"],["เอาตาม","ฉันจะ[เอาตาม]ความคิดของคุณ"],["กลั้นไว้","เธอ[กลั้น]น้ำตา[ไว้]ไม่อยู่"],["รีบคว้าไว้","ฉัน[รีบคว้า]โอกาสนั้น[ไว้]"],["ตกหล่น","อย่าให้รายละเอียด[ตกหล่น]"],["ลองดู","[ลอง]แอปใหม่นี้[ดู]สิ"],["เลือก","เรา[เลือก]นั่งรถไฟ"],["ขอไม่เข้าร่วม","คุณ[ขอไม่เข้าร่วม]ได้ทุกเมื่อ"],["ปล่อยให้หลุดมือ","อย่า[ปล่อย]ข้อเสนอนี้[ให้หลุดมือ]"],["ถอนตัวออก","ผู้สนับสนุน[ถอนตัวออก]ไปแล้ว"],["ตัดความเป็นไปได้","เรายัง[ตัดความเป็นไปได้]ที่ฝนจะตกไม่ได้"],["ลองถามความเห็น","ขอ[ถามความเห็น]เรื่องนี้หน่อย"],["ยอมรับแค่","อย่า[ยอมรับแค่]สิ่งที่ด้อยกว่า"],["ตกลงเลือก","พวกเขา[ตกลงเลือก]ชื่อได้แล้ว"],["เข้าข้าง","แม่[เข้าข้าง]น้องสาวตลอด"],["ตวาดใส่","ขอโทษที่[ตวาดใส่]นะ"],["พูดออกมา","ถ้าไม่เห็นด้วยก็[พูดออกมา]"],["ยืนยัน","ฉัน[ยืนยัน]ในการตัดสินใจของตัวเอง"],["ลุกขึ้นปกป้อง","จง[ลุกขึ้นปกป้อง]สิทธิของตัวเอง"],["เข้าแทรกแซง","ครูต้อง[เข้าไปแทรกแซง]"],["ลงจากตำแหน่ง","ซีอีโอจะ[ลงจากตำแหน่ง]"],["ยึดตาม","เรา[ยึดตาม]แผนกันเถอะ"],["สรุป","[สรุป]คือเราต้องการเวลาเพิ่ม"],["ถอนคำพูด","ฉันขอ[ถอนคำพูด]"],["กล่อมให้ทำ","เธอ[กล่อม]ให้ฉันไปด้วย"],["ห้ามปราม","ฉัน[ห้าม]เขาไม่ให้ลาออก"],["ออกมาเป็น","งานเลี้ยง[ออกมา]ดีมาก"],["เสีย","รถของฉัน[เสีย]บนทางด่วน"],["ทำต่อไป","เชิญ[ทำ]งาน[ต่อไป]เลย"],["ดำเนินการ","เราต้อง[ดำเนินการ]ตามแผน"],["ตามให้ทัน","ฉันต้องทำการบ้าน[ให้ตามทัน]"],["เช็กอิน","เรา[เช็กอิน]ตอนบ่ายสามโมง"],["ลดปริมาณ","ฉันกำลังพยายาม[ลด]น้ำตาล"],["ไปส่ง","ช่วย[ไปส่ง]ฉันที่สถานีได้ไหม"],["ลาออกกลางคัน","เขา[ลาออก]จากมหาวิทยาลัย[กลางคัน]"],["กรอกแบบฟอร์ม","กรุณา[กรอกแบบฟอร์ม]นี้"],["ส่งงาน","[ส่ง]รายงานภายในวันศุกร์"],["ติดตามให้ทัน","การ[ติดตาม]ข่าว[ให้ทัน]เป็นเรื่องยาก"],["ค้นหา","[เปิดหา]คำนั้นในพจนานุกรม"],["ไปรับ","ฉันจะ[ไปรับ]คุณตอนหนึ่งทุ่ม"],["สวม","[สวม]เสื้อคลุมด้วย"],["หมด","นมเรา[หมด]แล้ว"],["ก่อตั้ง","พวกเขา[ก่อตั้ง]บริษัทใหม่"],["โผล่มา","เขาไม่ได้[โผล่มา]ตรงเวลา"],["เครื่องขึ้น","เครื่องบินจะ[ขึ้น]ในไม่ช้า"],["ออกกำลังกาย","ฉัน[ออกกำลังกาย]สัปดาห์ละสามครั้ง"],["ปิดท้าย","เรามา[ปิดท้าย]การประชุมกันเถอะ"],["บวกรวม","ลอง[บวกรวม]ค่าใช้จ่ายรายวันดู"],["จดไว้","[จด]ที่อยู่[ไว้]"],["ฟื้นฟูทักษะ","ฉันต้อง[ทบทวน]ภาษาอังกฤษ"],["ฝึกปรับปรุง","ฉันต้อง[ฝึก]การออกเสียง"],["หมดไฟ","พักบ้างก่อนที่จะ[หมดไฟ]"],["ทำความสะอาด","[ทำความสะอาด]โต๊ะทุกเย็น"],["เคลียร์ของออก","ฉัน[เคลียร์]ตู้เสื้อผ้าแล้ว"],["ติวโค้งสุดท้าย","เธอกำลัง[อ่านหนังสือหามรุ่งหามค่ำ]เตรียมสอบ"],["ขีดฆ่าออก","[ขีดฆ่า]งานที่ทำเสร็จแล้ว[ออก]"],["เผลอหลับ","ฉัน[เผลอหลับ]ระหว่างดูหนัง"],["ร่างแผน","เรามา[ร่าง]ตารางเวลากัน"],["เก็บเงิน","ฉันกำลัง[เก็บเงิน]ซื้อรถ"],["ตามไม่ทัน","อย่าปล่อยให้งาน[ล่าช้า]"],["หาเวลาทำจนได้","ฉันไม่เคย[หาเวลา]โทรได้เลย"],["ลงมือจริงจัง","เรามา[เข้าเรื่อง]กันเลย"],["จัดการจนเสร็จ","ฉัน[จัดการ]อีเมลทั้งหมด[จนเสร็จ]"],["ตื่นลุกจากที่นอน","ฉัน[ตื่น]หกโมงทุกวัน"],["ออกเดินทาง","ฉันกำลังจะ[ออกไป]แล้ว"],["จดย่อ ๆ","[จด]ความคิดของคุณไว้"],["ทำต่อไม่ย่อท้อ","[ทำต่อไป]เรื่อย ๆ แล้วจะเก่งขึ้น"],["กินข้าวนอกบ้าน","คืนนี้ไป[กินข้าวนอกบ้าน]กันเถอะ"],["แจกแจง","เธอ[แจกแจง]เป้าหมายของตัวเอง"],["เข้าสู่ระบบ","[เข้าสู่ระบบ]ด้วยรหัสผ่านของคุณ"],["วางแผนละเอียด","ฉัน[วางแผน]ทั้งสัปดาห์ไว้แล้ว"],["สัปหงก","เขา[สัปหงก]อยู่ที่โต๊ะทำงาน"],["กองพะเนิน","จานสกปรก[กองพะเนิน]เร็วมาก"],["ทิ้ง","อย่า[ทิ้ง]กล่องนั้น"],["เก็บเข้าที่","[เก็บ]โทรศัพท์ซะ"],["อ่านหาข้อมูล","ฉัน[อ่านหาข้อมูล]เรื่องการนอนที่ดีต่อสุขภาพ"],["สมัคร","ฉัน[สมัคร]เรียนโยคะ"],["นอนตื่นสาย","ฉันชอบ[นอนตื่นสาย]วันอาทิตย์"],["อู้งาน","ตอนนี้อย่า[อู้]"],["จัดระเบียบ","ฉันต้อง[จัด]ตารางเวลา[ให้เรียบร้อย]"],["ไม่นอน","ฉัน[ไม่นอน]จนถึงตีสอง"],["เริ่มงานอดิเรก","เขา[เริ่มหัด]วิ่งจ๊อกกิ้ง"],["เก็บกวาดให้เรียบร้อย","[เก็บกวาดให้เรียบร้อย]ก่อนออกไป"],["ตื่นนอน","วันนี้ฉัน[ตื่น]เช้า"],["อบอุ่นร่างกาย","[อบอุ่นร่างกาย]ก่อนเสมอ"],["ผ่อนคลาย","ฉันอ่านหนังสือเพื่อ[ผ่อนคลาย]"],["ใจลอย","ฉัน[ใจลอย]ในห้องเรียน"],["คิดวนเวียน","พยายามอย่า[คิดวนเวียน]กับความผิดพลาดของตัวเอง"],["ชวนไปเดต","ในที่สุดเขาก็[ชวน]เธอ[ไปเดต]"],["หนุนหลัง","เพื่อน ๆ [หนุนหลัง]ฉันเสมอ"],["เลิกกัน","พวกเขา[เลิกกัน]เมื่อเดือนที่แล้ว"],["ร่าเริงขึ้น","[ร่าเริง]หน่อย! เดี๋ยวอะไร ๆ ก็ดีขึ้น"],["พึ่งพาได้","คุณ[พึ่ง]ฉันได้"],["แวะมา","[แวะมา]ได้ทุกเมื่อนะ"],["เข้ากันได้ดี","ฉัน[เข้ากันได้ดี]กับเพื่อนร่วมงาน"],["หายจาก","ฉันใช้เวลาหลายสัปดาห์กว่าจะ[หายจาก]หวัด"],["เติบโต","ฉัน[โต]มาในเมืองเล็ก ๆ"],["ออกไปเที่ยวเล่น","เราชอบ[ไปเที่ยวเล่นด้วยกัน]หลังเลิกเรียน"],["ทำให้ผิดหวัง","ฉันจะไม่[ทำให้]คุณ[ผิดหวัง]"],["ดูแล","ช่วย[ดูแล]หมาของฉันได้ไหม"],["ดูถูก","อย่า[ดูถูก]คนอื่น"],["ตั้งตารอ","ฉัน[ตั้งตารอ]ที่จะได้เจอคุณ"],["นับถือ","ฉัน[นับถือ]พ่อ"],["แต่งเรื่อง","เขา[แต่ง]ข้อแก้ตัวขึ้นมา"],["ถึงแก่กรรม","คุณตาของเธอ[เสีย]เมื่อปีที่แล้ว"],["บังเอิญเจอ","ฉัน[บังเอิญเจอ]เพื่อนเก่า"],["ถอดแบบมาจาก","ฉัน[เหมือน]แม่"],["สร้างความผูกพัน","ฉัน[สนิทสนม]กับรูมเมตคนใหม่"],["เก็บกดความรู้สึก","อย่า[เก็บกด]ความโกรธไว้"],["สดใสขึ้น","สีหน้าของเธอ[สดใสขึ้น]"],["นอกใจ","เขา[นอกใจ]แฟน"],["กลับมาคบกัน","พวกเขา[กลับมาคบกัน]เมื่อสัปดาห์ที่แล้ว"],["ห่างเหินกันไป","เรา[ห่างเหินกันไป]หลังเรียนจบ"],["สติแตก","เธอ[สติแตก]หลังได้ยินข่าว"],["ผิดใจกัน","พวกเขา[ผิดใจกัน]เรื่องเงิน"],["นัดเจอกัน","สุดสัปดาห์นี้มา[เจอกัน]เถอะ"],["คบหาดูใจ","เธอกำลัง[คบ]อยู่กับทอม"],["ค่อย ๆ ห่างกัน","เพื่อนสองคนนั้น[ค่อย ๆ ห่างกัน]"],["ถูกคอกันทันที","เรา[ถูกคอกันทันที]"],["ฟาดงวงฟาดงา","เขา[ระบายอารมณ์ใส่]น้องชาย"],["ส่งเสียงเชียร์","เรา[เชียร์]ทีมของเรา"],["อย่าเครียด","[อย่าเครียด]สิ แค่ล้อเล่น"],["โทรกลับ","เดี๋ยวฉัน[โทรกลับ]นะ"],["ล้อเลียน","อย่า[ล้อเลียน]เขา"],["พลาดของดี","คุณกำลัง[พลาด]ความสนุกนะ"],["ย้ายไปอยู่ด้วยกัน","เธอ[ย้ายไปอยู่]กับคนรัก"],["ก้าวต่อไป","ถึงเวลา[ก้าวต่อไป]แล้ว"],["เปิดใจ","เขาไม่ค่อย[เปิดใจ]กับใคร"],["คืนดีกัน","พวกเขา[คืนดีกัน]แล้ว"],["กระปรี้กระเปร่าขึ้น","หลังมื้อเที่ยงเธอก็[สดชื่นขึ้น]"],["กลั่นแกล้ง","เลิก[แกล้ง]น้องสาวได้แล้ว"],["แวะมาหา","คืนนี้[มาที่บ้าน]สิ"],["ระบายความในใจ","เธอ[ระบายความในใจ]ออกมา"],["ติดต่อไปหา","ถ้าต้องการฉันก็[ติดต่อมา]ได้"],["เข้าใจความรู้สึก","ฉัน[เข้าใจความรู้สึก]นั้น"],["ส่งต่อถึง","ความสดใสของเธอ[ส่งต่อถึง]คนอื่น"],["ลงหลักปักฐาน","เขาอยาก[ลงหลักปักฐาน]"],["แยกทางกัน","พ่อแม่ของฉัน[แยกทางกัน]"],["เบี้ยวนัด","เขา[เบี้ยวนัด]ฉัน"],["ออกหน้าแทน","ฉันจะ[ออกหน้าแทน]คุณเสมอ"],["ถูกชะตา","เด็ก ๆ [ถูกชะตา]กับเธอทันที"],["น้ำตาคลอ","ฉัน[น้ำตาคลอ]ตอนจบ"],["หันไปพึ่ง","ฉัน[หันไปพึ่ง]พี่สาวเสมอ"],["เริ่มเอ็นดู","ฉันค่อย ๆ [เริ่มชอบ]เขา"],["วางสาย","อย่าเพิ่ง[วางสาย]"],["ชนะใจ","เธอ[ชนะใจ]พวกเขาได้"],["แวะไปดู","ช่วย[ไปดู]เด็ก ๆ หน่อยได้ไหม"],["หกล้ม","ระวังอย่า[หกล้ม]นะ"],["เดินผ่าน","ฉัน[เดินผ่าน]โรงเรียนทุกวัน"],["นั่งลง","เชิญ[นั่งลง]"],["ยืนขึ้น","ทุกคน[ยืนขึ้น]"],["เดินเลียบ","เรา[เดินเลียบ]แม่น้ำ"],["ปีนขึ้น","เขา[ปีนขึ้น]บันได"],["ปีนลง","ค่อย ๆ [ปีนลง]มานะ"],["ขึ้นไป","เรา[ขึ้น]บันได[ไป]กันเถอะ"],["ลงไป","ฉัน[ลงไป]ที่ห้องใต้ดิน"],["ใส่","[ใส่]หมวกด้วย"],["ถอด","[ถอด]รองเท้า"],["ขึ้นรถ","[ขึ้นรถ]สิ"],["ลงจากรถ","[ลงจากรถ]"],["กระโดดขึ้นรถ","[ขึ้นมา]เลย เดี๋ยวไปส่ง"],["กระโดดออกมา","แมว[กระโดดออกมา]จากกล่อง"],["ลงรถ","เรา[ลง]ป้ายหน้า"],["ขับรถออกไป","เธอโบกมือแล้ว[ขับรถออกไป]"],["ขับรถเข้ามา","เขา[ขับรถเข้ามา]ทางประตูรั้ว"],["ขับรถทับ","อย่า[ขับทับ]จักรยาน"],["ถอยหนี","ฉัน[ถอยหนี]จากหมา"],["พังเป็นชิ้น ๆ","รองเท้าเก่าของฉันกำลัง[พัง]"],["เปิด","[เปิด]ไฟ"],["จับให้แน่น","[จับ]ราว[ไว้ให้แน่น]"],["ปล่อยมือ","อย่า[ปล่อย]เชือก"],["หยิบขึ้นมา","[หยิบ]ปากกาด้ามนั้น[ขึ้นมา]"],["วางลง","[วาง]กล่อง[ลง]ตรงนี้"],["ติดตั้ง","ฉัน[ติดตั้ง]กล้องแล้ว"],["เลือกหยิบ","[เลือก]เสื้อที่ชอบมาตัวหนึ่ง"],["เดินเข้าไปหา","ผู้ชายคนหนึ่ง[เดินเข้ามาหา]ฉัน"],["ตื่น","[ตื่น]ได้แล้ว เจ็ดโมงแล้ว"],["ลุกขึ้น","เขา[ลุกขึ้น]จากโซฟา"],["ชี้ให้ดู","เธอ[ชี้]บ้านของเธอ[ให้ดู]"],["เสียบปลั๊ก","[เสียบ]ที่ชาร์จ"],["เอนหลังพักผ่อน","[เอนหลัง]แล้วพักให้สบาย"],["ยอมแพ้","ฉันจะไม่[ยอมแพ้]"],["หันกลับ","[หันกลับ]มาดูสิ"],["วางคืนที่เดิม","[เก็บ]หนังสือ[เข้าที่]"],["แสดงท่าทางประกอบ","เรามา[แสดง]เรื่องนี้กันเถอะ"],["ทำใหม่","ฉันต้อง[ทำใหม่]"],["ว่าต่อไป","เชิญ[พูดต่อ]ได้เลย"],["ออกไปข้างนอก","เมื่อคืนเรา[ออกไปเที่ยว]"],["เดินจากไป","เขาหันหลังแล้ว[เดินจากไป]"],["มองดู","[ดู]รูปนี้สิ"],["หยิบออกมา","[หยิบ]สมุด[ออกมา]"],["เก็บให้เรียบร้อย","[เก็บ]ของเล่นซะ"],["คืนให้","[คืน]ปากกาให้ฉัน"],["เติมให้เต็ม","[เติม]น้ำมัน[ให้เต็มถัง]"],["ปลดลง","[เอา]โปสเตอร์[ลง]"],["ปิด","[ปิด]ทีวี"],["ทำให้เสร็จ","เรา[ทำให้เสร็จ]แล้วกลับบ้านกัน"],["ขึ้นยานพาหนะ","เรา[ขึ้น]รถไฟแล้ว"],["วาง","[วาง]โทรศัพท์ลง"],["นอนลง","ฉันต้อง[นอนพัก]"],["ลุกขึ้นนั่ง","เขา[ลุกขึ้นนั่ง]บนเตียง"],["ก้มตัว","[ก้มตัว]แล้วแตะปลายเท้า"],["ยื่นส่งให้","[ส่ง]กุญแจ[มา]"],["จอดข้างทาง","ตำรวจสั่งให้ฉัน[จอดข้างทาง]"],["พับขึ้น","[พับ]แขนเสื้อ[ขึ้น]"],["รูดซิป","[รูดซิป]เสื้อแจ็กเก็ต"],["ลองใส่","ขอ[ลองใส่]เสื้อตัวนี้ได้ไหม"],["จากไป","คุณยายของฉัน[จากไป]อย่างสงบขณะหลับ"],["ได้รับมรดก","เธอ[ได้รับมรดก]เป็นบ้านหลังเล็กหลังจากป้าเสียชีวิต"],["พุ่งเข้าใส่","หมาจรจัด[พุ่งเข้าใส่]คนปั่นจักรยานทันที"],["ทวนคร่าว ๆ","เรามา[ทวน]ประเด็นหลัก[คร่าว ๆ]ก่อนนำเสนอ"],["เกิดขึ้น","ไม่มีใครรู้ว่าความเข้าใจผิด[เกิดขึ้น]ได้อย่างไร"],["จู่โจม","แมวพยายาม[ตะครุบ]นกที่ขอบหน้าต่าง"],["รวน","แล็ปท็อปเครื่องเก่าของฉัน[รวน]ตลอดเช้า"],["ดื้อซน","นักเรียนชอบ[ป่วน]เวลามีครูสอนแทน"],["เบาเสียง","ช่วย[เบา]เพลง[ลง]หน่อย ฉันจะได้มีสมาธิ"],["พูดให้ดังขึ้น","ห้องเสียงดัง คุณต้อง[พูดดังขึ้น]"],["จัดได้สำเร็จ","คอนเสิร์ตการกุศล[ผ่านไปได้ด้วยดี]โดยไม่มีปัญหาเลย"],["จับสังเกตได้","เธอ[จับสังเกต]ความตึงเครียดในห้อง[ได้]อย่างรวดเร็ว"],["ออกฤทธิ์ต่อ","ยานี้[ออกฤทธิ์ต่อ]ระบบประสาทส่วนกลาง"],["ตามล่า","รปภ. บอกเราว่าอย่า[ตาม]เขาไป"],["หยิบยกขึ้นมา","เขาตัดสินใจ[หยิบยก]เรื่องงบประมาณ[ขึ้นมา]ในที่ประชุม"],["เล่นซน","เลิก[เล่น]แล้วทำการบ้านให้เสร็จ"],["มาก่อน","ความปลอดภัยต้อง[มาก่อน]ความเร็วเสมอ"],["เอาคืน","ฉันต้อง[คืน]เสื้อแจ็กเก็ตที่ยืมทอมมา"],["เดี๋ยวก่อน","[เดี๋ยวก่อน]นะ ขอหยิบเสื้อคลุมแป๊บหนึ่ง"],["แพร่งพราย","ใคร[แพร่งพราย]ความลับเรื่องปาร์ตี้เซอร์ไพรส์"],["เหมาะโดยธรรมชาติ","สัปดาห์นี้คุณ[เจองานหิน]เข้าแล้ว"],["ก่อให้เกิด","ความเป็นผู้นำที่ดี[ก่อให้เกิด]ทางแก้ที่สร้างสรรค์ได้"],["อยู่ให้ห่าง","[อยู่ให้ห่าง]จากสีที่ยังไม่แห้งบนม้านั่ง"],["ขึ้นศาล","คดีของเขาจะ[ขึ้นสู่การพิจารณา]ของศาลวันจันทร์หน้า"],["ลองไปดู","เราน่าจะ[ลองไปดู]คาเฟ่เปิดใหม่ในตัวเมือง"],["พลาดโอกาส","ฉันจะ[ปล่อย]ข้อเสนองานดี ๆ แบบนี้[หลุดมือ]ไม่ได้"],["ทำรายได้","หนังเรื่องใหม่[ทำรายได้]หลายล้านดอลลาร์ในสัปดาห์เปิดตัว"],["ปฏิเสธ","เธอต้อง[ปฏิเสธ]คำเชิญเพราะติดงาน"],["ปลีกตัวออกไป","เขา[ออกไป]ยิมโดยไม่บอกลา"],["ขัดต่อ","การจอดรถตรงนี้[ขัดต่อ]ระเบียบของเมือง"],["ต่อมาได้เป็น","หลังเรียนจบ เธอ[ก้าวต่อไป]จนได้เป็นหมอ"],["หยุดก่อน","[หยุดก่อน]! คุณลืมกระเป๋าสตางค์ไว้บนโต๊ะ"],["เข้ากันได้","คุณ[เข้ากับ]เพื่อนบ้านใหม่[ได้]ดีไหม"],["ยืนหยัด","นักเดินป่า[ยืนหยัด]อยู่ได้จนกู้ภัยมาถึง"],["ทำให้เสียเงิน","ค่าซ่อมเครื่องยนต์ทำให้ฉัน[เสียเงิน]ไปห้าร้อยดอลลาร์"],["มาร่วมงาน","แขกกว่าสองร้อยคน[มาร่วม]งานแต่ง"],["ถาโถมเข้ามา","ความคิดถึงอดีต[ถาโถมเข้ามา]ในใจฉันทันที"],["เดินชม","เราใช้เวลาช่วงบ่าย[เดินชม]พิพิธภัณฑ์"],["นิ่งดูดาย","ฉันจะไม่[ยืนดูเฉย ๆ]ตอนที่คุณกำลังทำผิดครั้งใหญ่"],["ย้อนกลับไป","เรา[ย้อนกลับไป]ทบทวนขั้นแรกอีกครั้งเถอะ"],["หมายความว่า","ฉันไม่แน่ใจว่าคุณถามแบบนั้น[หมายถึง]อะไร"],["จะมาถึง","ไม่ต้องห่วง อีกห้านาทีรถเมล์ก็[มาถึง]"],["งัดเปิด","เราต้อง[งัด]กล่องอุปกรณ์ฉุกเฉิน"],["รู้สึกหดหู่","เขา[รู้สึกหดหู่]ตั้งแต่ตกงาน"],["นำมาซึ่ง","นโยบายใหม่[นำมาซึ่ง]การเปลี่ยนแปลงที่ดี"],["กลับมา","คุณตั้งใจจะ[กลับ]จากเที่ยวเมื่อไร"],["ขนออกไป","เขาจ้างคนมา[ขน]โซฟาเก่า[ออกไป]"],["ทำให้ผิดหวัง","ฉันสัญญาว่าจะช่วย และไม่อยาก[ทำให้]คุณ[ผิดหวัง]"],["ป่วยเป็น","คนครึ่งออฟฟิศ[ป่วยเป็น]หวัดหนักสัปดาห์นี้"],["มองข้าม","เขาผิดหวังที่ถูก[มองข้าม]ในการเลื่อนตำแหน่ง"],["อาเจียนออกมา","ลูกหมา[สำรอก]อาหารใส่พรม"],["รับผิดชอบ","สักวันคุณจะต้อง[รับผิดชอบ]ต่อการกระทำของตัวเอง"],["แจกจ่าย","อาสาสมัคร[แจก]ขวดน้ำให้นักวิ่ง"],["ติดต่อหา","ฝากข้อความไว้ เดี๋ยวหลังเที่ยงฉันจะ[ติดต่อ]ไป"],["พิจารณา","ทีมกำลัง[พิจารณา]หลายวิธีเพื่อลดต้นทุน"],["ทุ่มเท","เธอ[ทุ่มเท]ความพยายามอย่างมากเพื่อสอบให้ผ่าน"],["เบื่อหน่าย","ฉัน[เบื่อ]อากาศฝนตกแบบนี้เต็มทน"],["รักษางานไว้","การ[ทำ]งานสองที่[ให้รอด]ระหว่างเรียนไม่ใช่เรื่องง่าย"],["ไปด้วยกัน","ถ้าคืนนี้ว่างก็[มาด้วยกัน]ได้นะ"],["มีเรื่องเข้ามา","มีเรื่องด่วน[เข้ามา] ฉันเลยต้องกลับก่อน"],["ขอผ่าน","คืนนี้ฉันขอ[ผ่าน]กาแฟ เพราะอยากนอนให้หลับสนิท"],["โด่งดังขึ้นมา","ร้านเบเกอรี่ออนไลน์ของพวกเขา[ปัง]มากช่วงเทศกาล"],["รับสาย","ฉันโทรไปสองครั้งแต่ไม่มีใคร[รับสาย]"],["พักสบาย ๆ","คืนนี้ฉันแค่อยาก[เอนหลังชิล ๆ]ดูหนัง"],["ออกเดินทาง","เครื่องบินมีกำหนด[ออกเดินทาง]ตอนเที่ยง"],["เห็นด้วยกับ","เรื่องเลือกแบบสีฟ้า ฉัน[เห็นด้วยกับคุณ]เต็มที่"],["ทำใจได้","ต้องใช้เวลาหลายเดือนกว่าจะ[ทำใจ]จากความผิดหวังได้"],["ยกเลิกความสัมพันธ์","พวกเขาตัดสินใจ[ถอนหมั้น]เมื่อเดือนที่แล้ว"],["ลองเข้าหา","เราน่าจะ[มอง]ปัญหานี้จากอีกมุมหนึ่ง"],["เคลิ้มหลับ","ฉัน[เคลิ้มหลับ]ตอนอ่านหนังสืออยู่บนโซฟา"],["ตัดออก","พยายาม[ตัด]เครื่องดื่มหวานออกจากอาหารประจำวัน"],["ออกไปให้พ้น","ทุกคนต้อง[ออกจาก]อาคารทันที"],["ดำเนินต่อ","แม้ถูกขัดจังหวะ เธอก็ยัง[กล่าวสุนทรพจน์ต่อ]"],["คล้อยตาม","สมาชิกส่วนใหญ่[เห็นชอบตาม]ข้อเสนอของประธาน"],["ขึ้นจากขอบฟ้า","เราตื่นแต่เช้าเพื่อดูพระอาทิตย์[ขึ้น]"],["ตำหนิ","เลิก[โทษ]ตัวเองเพราะความผิดเล็กน้อยได้แล้ว"],["เล่นซุกซน","เด็ก ๆ [เล่นซน]กันอยู่หลังบ้าน"],["เปิดฉาก","เทศกาลจะ[เปิดฉาก]ด้วยการแสดงดอกไม้ไฟ"],["หยิบมาคุยต่อ","เราจะ[คุย]เรื่องนี้[ต่อ]หลังพักสั้น ๆ"],["คร่าชีวิต","โรคระบาด[คร่าชีวิต]ผู้คนหลายพันในฤดูหนาวนั้น"],["ตอบรับ","คุณคิดว่าลูกค้าจะ[เอาด้วย]กับแผนใหม่นี้ไหม"],["ทำให้ห่อเหี่ยว","อย่าให้รีวิวแย่ ๆ อันเดียว[บั่นทอนใจ]คุณ"],["เข้ามา","ประตูไม่ได้ล็อก เชิญ[เข้ามา]เลย"],["ออกไป","หลังมื้อเย็นเรา[ออกไป]สูดอากาศกันเถอะ"],["เอาออกไปทิ้ง","คืนนี้ถึงตาคุณ[เอา]ขยะรีไซเคิล[ออกไป]แล้ว"],["โอนสาย","สักครู่นะคะ จะ[โอนสาย]ไปหาผู้จัดการให้"],["เขียนลงไป","[เขียน]อีเมลของคุณ[ลง]ในใบลงทะเบียน"],["ปรับลดลง","ในที่สุดราคาน้ำมันก็เริ่ม[ลดลง]"],["โน้มน้าว","ต้องใช้เวลาหลายชั่วโมงกว่าจะ[โน้มน้าว]ให้เขาเห็นด้วย"],["สนับสนุน","ทั้งชุมชนร่วมกัน[สนับสนุน]โครงการห้องสมุดใหม่"],["เลี้ยงดู","เธอถูก[เลี้ยงดู]ในเมืองเล็ก ๆ ริมทะเล"],["สะสางให้เสร็จ","ฉันมีอีเมลต้อง[สะสาง]อีกเยอะก่อนเที่ยง"],["ถอยรถ","คุณต้อง[ถอยรถ]ออกจากทางเข้าบ้านอย่างระวัง"],["วิ่งไล่","เด็กชาย[วิ่งตาม]รถไอศกรีมไปตามถนน"],["เข้าเทียบ","รถไฟจากปูซานกำลัง[เข้าเทียบ]ชานชาลาที่สาม"],["ฟังไม่ขึ้น","ตรงจุดนั้นแหละที่ข้อโต้แย้ง[ฟังไม่ขึ้น]"],["อ้วก","เขาเมาเรือมากจนคิดว่าจะ[อ้วก]"],["ผลิตออกมา","เวิร์กช็อปแห่งนี้[ผลิต]กระเป๋าหนังทำมือ"],["ระเบิด","พลุ[แตก]เหนือแม่น้ำพอดี"],["กินพื้นที่","เก้าอี้นวมตัวใหญ่นั้น[กินพื้นที่]ในห้องนั่งเล่นมากเกินไป"],["หลุดแยกออกจากกัน","สุดท้ายรองเท้าผ้าใบคู่เก่าของฉันก็[พัง]กลางสายฝน"],["ยับยั้งไว้","เธอพยายาม[กลั้น]น้ำตา[ไว้]ระหว่างดูหนัง"],["พิมพ์ออกเผยแพร่","แท่นพิมพ์นี้[ผลิต]ใบปลิวได้ชั่วโมงละหลายพันใบ"],["เรียกร้อง","ชาวบ้านกำลัง[เรียกร้อง]ทางม้าลายที่ปลอดภัยกว่านี้"],["จับกุมตัว","ตำรวจ[จับ]เขาข้อหาขับรถโดยไม่มีใบขับขี่"],["ปรับให้ลดลง","เรากำลังพยายามอย่างหนักเพื่อ[ลด]ค่าขนส่ง"],["เผ่นหนี","คนขโมยของในร้าน[เผ่นหนี]ไปก่อนที่ยามจะมาถึง"],["ผ่านไปได้","งานกลางแจ้ง[ผ่านไป]อย่างราบรื่นแม้มีลมแรง"],["ช่วยให้เกิด","แสงนุ่ม ๆ [ช่วยให้เกิด]บรรยากาศที่อบอุ่นสบาย"],["คืบหน้า","ภาพวาดของคุณ[คืบหน้า]ไปได้สวยมาก"],["หมดอายุ","สมาชิกฟิตเนสของฉันจะ[หมดอายุ]สิ้นเดือนนี้"],["ซาลง","หิมะที่ตกหนักเริ่ม[ซาลง]ตอนเที่ยงคืน"],["ปรับขึ้นราคา","สายการบิน[ปรับขึ้น]ราคาตั๋วช่วงฤดูร้อน"],["เลื่อนออกไป","เราต้อง[เลื่อน]ปิกนิก[ออกไป]เพราะพายุฝนฟ้าคะนอง"],["ทำได้สำเร็จ","แม้จะกดดัน ทีมของเราก็[ทำได้สำเร็จ]ทันเวลา"],["ทิ้งขว้าง","อย่า[ทิ้งขว้าง]โอกาสหายากที่จะได้ไปเรียนต่างประเทศ"],["รีบออกเดินทาง","พรุ่งนี้เช้าเราวางแผนจะ[ออกเดินทาง]แต่เช้าเพื่อเลี่ยงรถติด"],["เคลียร์ให้จบ","เรามา[เคลียร์]งานสองชิ้นสุดท้าย[ให้จบ]ก่อนเที่ยง"],["ขโมยแล้วหนีไป","มีคน[ขโมย]จักรยานของฉันไปจากที่จอด"],["เปิดฉากตะลุมบอน","แมวจรจัด[ตะลุมบอน]กันเพื่อแย่งปลาชิ้นหนึ่ง"]];
+CATS.flatMap(c=>c.items).forEach((x,i)=>{[x.th,x.ts]=TH[i];[x.tr,x.sr]=ROM[i]});
+let cat=CATS[0];
+function view(id){stopAll();for(const s of ['list','sub','detail'])$(s).hidden=s!==id;scrollTo(0,0)}
+function show(i){
+  cur=i;const x=cat.items[i];
+  $('word').textContent=x.th;$('wrom').textContent=x.tr;$('srom').textContent=x.sr;$('def').textContent=x.w+' : '+x.d;$('ko').textContent=x.k;
+  $('ensent').textContent=x.s.replace(/[\[\]]/g,'');
+  $('sent').innerHTML=x.ts.replace(/\[(.*?)\]/g,'<em>$1</em>');
+  $('count').textContent=(i+1)+' / '+cat.items.length;
+  $('prev').disabled=i===0;$('next').disabled=i===cat.items.length-1;
+  view('detail');
+}
+function card(cls,title,note,click){
+  const b=document.createElement('button');b.className=cls;
+  b.innerHTML='<b></b><span></span>';
+  b.firstChild.textContent=title;b.lastChild.textContent=note;b.onclick=click;return b;
+}
+function openCat(c){
+  cat=c;$('catTitle').textContent=c.name;
+  $('grid').replaceChildren(...c.items.map((x,i)=>card('item',(i+1)+'. '+x.th,x.tr+' · '+x.k+' · '+x.w,()=>show(i))));
+  view('sub');
+}
+CATS.forEach(c=>$('cats').append(card('cat',c.name,c.ko+' · '+c.items.length+'개',()=>openCat(c))));
+function showList(){view('sub');$('grid').children[cur].scrollIntoView({block:'center'})}
+$('toHome').onclick=()=>view('list');
+$('toList').onclick=showList;
+$('prev').onclick=()=>show(cur-1);
+$('next').onclick=()=>show(cur+1);
+$('word').onclick=()=>say(cat.items[cur].th,'th-TH');
+$('sent').onclick=()=>say(cat.items[cur].ts.replace(/[\[\]]/g,''),'th-TH');
+$('def').onclick=()=>say(cat.items[cur].w+', '+cat.items[cur].d,'en-US');
+$('ensent').onclick=()=>say(cat.items[cur].s.replace(/[\[\]]/g,''),'en-US');
+for(const [id,r] of [['normal',0.95],['slow',0.65]])$(id).onclick=()=>{rate=r;$('normal').setAttribute('aria-pressed',id==='normal');$('slow').setAttribute('aria-pressed',id==='slow')};
+// 좌우로 밀어 이전/다음 이동 (왼쪽=다음, 오른쪽=이전)
+let start=null;
+$('detail').addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+$('detail').addEventListener('touchcancel',()=>{start=null});
+$('detail').addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  if(e.cancelable)e.preventDefault(); // 스와이프가 클릭(발음 재생)으로 처리되지 않게
+  const to=cur+(dx<0?1:-1);
+  if(to>=0&&to<cat.items.length)show(to);
+});
+addEventListener('keydown',e=>{
+  if($('detail').hidden)return;
+  if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
+  if(e.key==='ArrowRight'&&cur<cat.items.length-1)show(cur+1);
+  if(e.key==='Escape')showList();
+});
+</script>
+</body>
+</html>

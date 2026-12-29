@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phrasal Verbs 180</title>
+<title>Phrasal Verbs 360</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -41,6 +41,7 @@ nav button:disabled{opacity:.35;cursor:default}
 .cat b{display:block;color:#dd0b0b;font-size:clamp(1.3rem,4vw,1.9rem)}
 .cat span{color:#555}
 #catTitle{font-size:clamp(1.5rem,5vw,2.2rem)}
+#detail{touch-action:pan-y pinch-zoom;min-height:90vh}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -51,10 +52,11 @@ nav button:disabled{opacity:.35;cursor:default}
 <a href="./index.html">THS</a>
 <a href="./thai-textbook-reader.html">THSB</a>
 <a href="./index_eea.html">EEA</a>
+<a href="./thai-phrasal-verbs.html">PV60T</a>
 <a href="./index_smt.html">SMT</a>
 <a href="./index_e10.html">E10</a>
 </div>
-<h1>Phrasal Verbs 180</h1>
+<h1>Phrasal Verbs 360</h1>
 <div id="cats"></div>
 </section>
 <section id="sub" hidden>
@@ -71,7 +73,7 @@ nav button:disabled{opacity:.35;cursor:default}
 <div id="ko"></div>
 <button class="say" id="sent" lang="en" title="클릭하면 문장을 읽어줍니다"></button>
 <div class="ctl"><button id="normal" aria-pressed="true">보통 속도</button><button id="slow" aria-pressed="false">느리게</button></div>
-<p id="hint">표현, 뜻 설명, 예문을 클릭하면 발음이 나옵니다.</p>
+<p id="hint">표현, 뜻 설명, 예문을 클릭하면 발음이 나옵니다. 좌우로 밀면 이전·다음으로 이동합니다.</p>
 </section>
 </main>
 <script>
@@ -281,6 +283,188 @@ const CATS=[
  ['Habits and Productivity','습관과 생산성','break down|carry on|carry out|catch up|check in|cut down on|drop off|drop out|fill out|hand in|keep up with|look up|pick up|put on|run out of|set up|show up|take off|work out|wrap up|add up|write down|brush up on|work on|burn out|clean up|clear out|cram for|cross off|doze off|draw up|save up|fall behind|get around to|get down to|get through|get up|head out|jot down|keep at|eat out|lay out|log in|map out|nod off|pile up|throw away|put away|read up on|sign up|sleep in|slack off|sort out|stay up|take up|tidy up|wake up|warm up|wind down|zone out'],
  ['Feelings and Relationships','감정과 인간관계','dwell on|ask out|back up|break up|cheer up|count on|drop by|get along|get over|grow up|hang out|let down|look after|look down on|look forward to|look up to|make up|pass away|run into|take after|bond with|bottle up|brighten up|cheat on|get back together|drift apart|fall apart|fall out|get together|go out with|grow apart|hit it off|lash out|cheer on|lighten up|call back|make fun of|miss out on|move in with|move on|open up|patch up|perk up|pick on|come over|pour out|reach out|relate to|rub off on|settle down|split up|stand up|stick up for|take to|tear up|turn to|warm to|hang up|win over|check on']
 ].map(([name,ko,words])=>({name,ko,items:words.split('|').map(w=>DATA.find(x=>x.w===w))}));
+const ACT=`fall down|to drop to the ground|넘어지다|Be careful not to [fall down].
+walk by|to walk past someone or something|지나쳐 걷다|I [walk by] the school every day.
+sit down|to move into a sitting position|앉다|Please [sit down].
+stand up|to rise onto your feet|일어서다|Everyone [stood up].
+walk along|to walk beside or following something|~을 따라 걷다|We [walked along] the river.
+climb up|to go up using your hands and feet|기어오르다|He [climbed up] the ladder.
+climb down|to come down using your hands and feet|내려오다|[Climb down] slowly.
+go up|to move to a higher place|올라가다|Let's [go up] the stairs.
+go down|to move to a lower place|내려가다|I [went down] to the basement.
+put on|to start wearing something|입다, 착용하다|[Put on] your hat.
+take off|to remove clothing|벗다|[Take off] your shoes.
+get in|to enter a car|(차에) 타다|[Get in] the car.
+get out|to leave a car or place|(차에서) 내리다, 나가다|[Get out] of the car.
+jump in|to get in quickly|뛰어들다, 얼른 타다|[Jump in], I'll give you a ride.
+jump out|to leave with a jump|뛰어내리다, 튀어나오다|A cat [jumped out] of the box.
+get off|to leave a bus, train or plane|(버스·기차에서) 내리다|We [get off] at the next stop.
+drive away|to leave in a car|차를 몰고 떠나다|She waved and [drove away].
+drive in|to enter a place by car|차를 몰고 들어오다|He [drove in] through the gate.
+run over|to drive over someone or something|(차로) 치다|Don't [run over] the bike.
+back away|to move backwards from something|뒷걸음치다|I [backed away] from the dog.
+fall apart|to break into pieces|산산이 부서지다|My old shoes are [falling apart].
+turn on|to start a machine or light|켜다|[Turn on] the light.
+hold on|to keep holding tightly|꽉 붙잡다|[Hold on] to the rail.
+let go|to stop holding|놓다|Don't [let go] of the rope.
+pick up|to lift something|집어 들다|[Pick up] that pen.
+set down|to put something on a surface|내려놓다|[Set] the box [down] here.
+set up|to get equipment ready|설치하다|I [set up] the camera.
+pick out|to choose from a group|고르다|[Pick out] a shirt you like.
+walk up|to walk towards someone|다가가다|A man [walked up] to me.
+wake up|to stop sleeping|잠에서 깨다|[Wake up], it's seven o'clock.
+get up|to rise from bed or a seat|일어나다|He [got up] from the couch.
+point out|to show by pointing|가리켜 알려 주다|She [pointed out] her house.
+plug in|to connect to electricity|플러그를 꽂다|[Plug in] the charger.
+sit back|to relax in a seat|편히 기대앉다|[Sit back] and relax.
+give up|to stop trying|포기하다|I won't [give up].
+turn around|to face the opposite direction|돌아서다|[Turn around] and look.
+put back|to return something to its place|제자리에 놓다|[Put] the book [back].
+act out|to show something by performing it|연기로 보여 주다|Let's [act out] the story.
+do over|to do something again|다시 하다|I had to [do] it [over].
+go on|to continue|계속하다|Please [go on].
+go out|to leave home for fun|외출하다|We [went out] last night.
+walk away|to leave on foot|걸어가 버리다|He turned and [walked away].
+look at|to direct your eyes to something|바라보다|[Look at] this picture.
+take out|to remove from inside|꺼내다|[Take out] your notebook.
+put away|to return things to where they are kept|치우다|[Put away] your toys.
+give back|to return something to its owner|돌려주다|[Give] me [back] my pen.
+fill up|to make completely full|가득 채우다|[Fill up] the tank.
+take down|to remove something from a high place|(걸린 것을) 내리다|[Take down] the poster.
+turn off|to stop a machine or light|끄다|[Turn off] the TV.
+finish up|to complete the last part|마저 끝내다|Let's [finish up] and go home.
+get on|to board a bus, train or plane|(버스·기차에) 타다|We [got on] the train.
+put down|to stop holding something|내려놓다|[Put down] your phone.
+lie down|to put your body flat to rest|눕다|I need to [lie down].
+sit up|to move from lying to sitting|일어나 앉다|He [sat up] in bed.
+bend over|to lean your upper body down|허리를 굽히다|[Bend over] and touch your toes.
+hand over|to give something to someone|건네주다|[Hand over] the keys.
+pull over|to move a car to the side of the road|(차를) 길가에 대다|The police told me to [pull over].
+roll up|to fold something into a tube shape|말아 올리다|[Roll up] your sleeves.
+zip up|to close with a zipper|지퍼를 잠그다|[Zip up] your jacket.
+try on|to put on clothes to test them|입어 보다|Can I [try on] this coat?`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+CATS.push({name:'Act Phrasal Verbs',ko:'동작 표현',items:ACT});
+const VIDEO=`pass away|to die (a gentle expression)|세상을 떠나다|My grandmother [passed away] peacefully in her sleep.
+come into|to inherit money or property|상속받다|She [came into] a small house after her aunt died.
+come at|to move toward someone in order to attack|공격하다, 덤벼들다|The stray dog suddenly [came at] the cyclist.
+run over|to review or explain something briefly|간략히 설명하다, 훑어보다|Let's [run over] the main points before the presentation.
+come about|to happen|일어나다, 발생하다|Nobody knows how the misunderstanding [came about].
+go for|to attack|공격하다|The cat tried to [go for] the bird on the windowsill.
+act up|to behave or work badly|말썽을 부리다|My old laptop has been [acting up] all morning.
+play up|to behave badly|버릇없이 굴다|The students always [play up] when there is a substitute teacher.
+turn down|to make the sound lower|(소리·세기를) 낮추다|Please [turn down] the music so I can concentrate.
+speak up|to talk louder|더 크게 말하다|The room is noisy, so you'll need to [speak up].
+come off|to take place successfully|열리다, 진행되다|The charity concert [came off] without a single problem.
+pick up on|to notice something that is not obvious|알아차리다, 눈치채다|She quickly [picked up on] the tension in the room.
+act on|to have an effect on something|영향을 미치다|This medication [acts on] the central nervous system.
+come after|to chase or follow someone|뒤쫓다, 따라오다|The security guard told us not to [come after] him.
+bring up|to mention a subject|언급하다, 꺼내다|He decided to [bring up] the budget issue at the meeting.
+mess around|to behave in a silly or playful way|장난치다|Stop [messing around] and finish your homework.
+come before|to be more important than or come earlier than|앞서다, 먼저 오다|Safety should always [come before] speed.
+give back|to return something to its owner|돌려주다|I need to [give back] the jacket I borrowed from Tom.
+hang on|to wait for a moment|잠깐 기다리다|[Hang on] a second, I'll grab my coat.
+let out|to reveal a secret|누설하다, 발설하다|Who [let out] the secret about the surprise party?
+cut out (for)|to be naturally suited for something|알맞게 준비되다, 타고나다|You really have your work [cut out] for you this week.
+bring forth|to produce or create something|만들어내다, 낳다|Good leadership can [bring forth] creative solutions.
+keep away from|to avoid going near something|피하다, 멀리하다|[Keep away from] the wet paint on the bench.
+come up|to be heard in a court of law|(법정 등에) 출석하다, 나타나다|His case will [come up] in court next Monday.
+check out|to look into something to make sure about it|조사하다, 확인하다|We should [check out] the new café downtown.
+pass up|to miss or refuse a chance|거절하다, 놓치다|I couldn't [pass up] such a great job offer.
+pull in|to earn a lot of money|벌어들이다|The new movie [pulled in] millions of dollars on opening weekend.
+turn down|to refuse an offer or invitation|거절하다|She had to [turn down] the invitation because of work.
+go off|to leave and go somewhere|떠나다|He [went off] to the gym without saying goodbye.
+go against|to break a rule or oppose something|위반하다, 거스르다|Parking here [goes against] the city regulations.
+go on|to do something next|계속해서 ~하다|After finishing college, she [went on] to become a doctor.
+hold up|to stop and wait|기다리다|[Hold up]! You forgot your wallet on the table.
+get on with|to make progress with something or someone|해 나가다, 처리하다|How are you [getting on with] your new neighbors?
+hold out|to manage to last in a difficult situation|버티다, 견디다|The hikers managed to [hold out] until rescue arrived.
+set back|to cost someone a lot of money|비용이 ~들게 하다|Fixing the car engine [set] me [back] five hundred dollars.
+turn out|to come to attend an event|참석하다, 나타나다|Over two hundred guests [turned out] for the wedding.
+come over|to suddenly affect someone, as a feeling|(감정이) 엄습하다|A sudden wave of nostalgia [came over] me.
+look around|to walk about and see a place|둘러보다, 찾아보다|We spent the afternoon [looking around] the museum.
+stand by|to do nothing while something bad happens|수수방관하다|I won't just [stand by] while you make a huge mistake.
+back up|to go back to an earlier point|되돌리다, 한 발 물러서다|Let's [back up] and review the first step again.
+get at|to mean or suggest something|의미하다, 암시하다|I'm not sure what you're [getting at] with that question.
+be along|to arrive or come|도착하다, 오다|Don't worry, the bus will [be along] in five minutes.
+break into|to force something open|열다, 뜯다|We had to [break into] the emergency supply box.
+feel down|to feel sad|우울하다, 기분이 가라앉다|He has been [feeling down] since he lost his job.
+bring about|to cause something to happen|이루다, 초래하다|The new policy [brought about] positive changes.
+come back|to return|돌아오다|When do you plan to [come back] from your trip?
+carry off|to remove something by carrying it|운반해 가다|They hired movers to [carry off] the old sofa.
+let down|to disappoint someone|실망시키다|I promised to help, and I don't want to [let] you [down].
+be down with|to be ill with something|(~병을) 앓다|Half the office [is down with] a bad cold this week.
+pass over|to ignore someone or not choose them|무시하다, 건너뛰다|He was disappointed to be [passed over] for the promotion.
+bring up|to vomit food|토하다|The puppy [brought up] its food on the rug.
+answer for|to be responsible for something|보증하다, 책임지다|You will have to [answer for] your actions someday.
+pass out|to give something to each person|나누어 주다, 배포하다|Volunteers [passed out] water bottles to the runners.
+get at|to contact someone|연락하다|Leave a message, and I'll [get at] you after lunch.
+look at|to consider or examine something|고려하다, 검토하다|The team is [looking at] several ways to cut costs.
+put in|to contribute time or effort|투입하다, 보태다|She [put in] a lot of effort to pass the exam.
+be fed up (with)|to be very annoyed or bored with something|진절머리가 나다|I['m] completely [fed up] with this rainy weather.
+hold down|to keep a job|(직업을) 유지하다|It isn't easy to [hold down] two jobs while studying.
+come along|to go somewhere with someone|동행하다, 함께 가다|Feel free to [come along] if you're free tonight.
+come up|to happen unexpectedly|생기다, 발생하다|Something urgent [came up], so I have to leave early.
+pass on|to say no to an offer|건너뛰다, 사양하다|I'll [pass on] coffee tonight because I want to sleep well.
+take off|to suddenly become successful|갑자기 성공하다|Their online bakery really [took off] during the holidays.
+pick up|to answer the phone|전화를 받다|I tried calling twice, but nobody [picked up].
+kick back|to relax|쉬다, 긴장을 풀다|All I want to do tonight is [kick back] and watch a movie.
+take off|to leave the ground, or to depart|떠나다, 출발하다|The plane is scheduled to [take off] at noon.
+be with (someone)|to agree with someone|동의하다|I['m] totally [with] you on choosing the blue design.
+get over|to recover from or overcome something|극복하다|It took months to [get over] the disappointment.
+break off|to end a relationship or engagement|관계를 끝내다, 헤어지다|They decided to [break off] their engagement last month.
+come at|to approach a problem in a certain way|시도하다|We should [come at] this problem from a different angle.
+drift off|to gradually fall asleep|스르르 잠들다|I [drifted off] while reading a book on the couch.
+cut out|to stop eating or using something|없애다, 제거하다|Try to [cut out] sugary drinks from your daily diet.
+get out|to escape or leave a place|탈출하다, 나가다|Everyone needs to [get out] of the building immediately.
+carry on|to continue|계속하다, 유지하다|Despite the interruption, she [carried on] with her speech.
+fall in with|to accept or agree with a plan|받아들이다, 동의하다|Most members [fell in with] the chairman's proposal.
+come up|to rise, as the sun does|(해가) 떠오르다|We woke up early to watch the sun [come up].
+get down on|to criticize someone|비판하다, 잔소리하다|Stop [getting down on] yourself for a small mistake.
+mess about|to behave in a silly way|장난치다, 말썽을 부리다|The kids were [messing about] in the backyard.
+kick off|to begin|시작하다|The festival will [kick off] with a firework show.
+take up|to continue something after a break|다시 시작하다|We'll [take up] the discussion after a short break.
+carry off|to cause someone's death|목숨을 앗아가다|The epidemic [carried off] thousands of lives that winter.
+go for|to accept or support an idea|받아들이다, 찬성하다|Do you think the clients will [go for] this new plan?
+get down|to make someone feel sad|낙담시키다, 우울하게 하다|Don't let a single bad review [get] you [down].
+come in|to enter|들어오다|The door is unlocked, so please [come in].
+go out|to leave home or go outside|나가다|Let's [go out] for some fresh air after dinner.
+take out|to carry something outside, such as trash|내놓다, 치우다|It's your turn to [take out] the recycling tonight.
+put through|to connect someone by phone|전화를 연결해 주다|One moment, I'll [put] you [through] to the manager.
+put down|to write something|적다, 쓰다|[Put down] your email address on the sign-up sheet.
+come down|to become lower|내려가다, 하락하다|Gas prices have finally started to [come down].
+bring around|to persuade someone to agree|설득하다|It took hours to [bring] him [around] to our idea.
+get behind|to support something|지지하다, 지원하다|The whole community [got behind] the new library project.
+bring up|to raise a child|기르다, 양육하다|She was [brought up] in a small coastal town.
+get through|to finish an amount of work|끝내다, 마치다|I have a lot of emails to [get through] before noon.
+back up|to drive a car backwards|후진하다|You need to [back up] carefully out of the driveway.
+run after|to chase someone or something|뒤쫓다|The boy [ran after] the ice cream truck down the street.
+come in|to arrive|도착하다|The train from Busan is [coming in] on platform three.
+fall down|to be weak or fail|실패하다, 무너지다|That's the exact point where the argument [falls down].
+throw up|to vomit|토하다|He felt so seasick that he thought he might [throw up].
+turn out|to produce something|생산하다, 만들어내다|This workshop [turns out] handmade leather bags.
+go off|to explode|폭발하다|The fireworks [went off] right above the river.
+take up|to fill space or use time|차지하다|That huge armchair [takes up] too much space in the living room.
+come apart|to break into pieces|부서지다, 떨어져 나가다|My old sneakers finally [came apart] in the rain.
+hold back|to stop yourself from showing something|막다, 억제하다|She tried hard to [hold back] her tears during the movie.
+put out|to produce in large amounts|생산하다|The printing press can [put out] thousands of flyers an hour.
+call for|to demand or ask for something publicly|요구하다, 촉구하다|Local residents are [calling for] safer crosswalks.
+run in|to arrest someone|체포하다|The police [ran] him [in] for driving without a license.
+bring down|to reduce something|줄이다, 낮추다|We are working hard to [bring down] shipping costs.
+make off|to escape quickly|도망치다|The shoplifter [made off] before the guard arrived.
+pass off|to happen and be completed|일어나다, 지나가다|The outdoor event [passed off] smoothly despite the wind.
+make for|to help produce a particular result|(~에) 기여하다, 도움이 되다|Soft lighting [makes for] a very cozy atmosphere.
+come along|to progress or improve|잘 진행되다, 발전하다|Your painting is really [coming along] nicely!
+run out|to expire|만료되다|My gym membership [runs out] at the end of the month.
+let up|to stop or become weaker|멈추다, 누그러지다|The heavy snow finally began to [let up] by midnight.
+kick up|to raise a price|올리다, 인상하다|The airline [kicked up] ticket prices for the summer season.
+put off|to delay until later|미루다, 연기하다|We had to [put off] the picnic because of the thunderstorm.
+come through|to succeed or do what is needed|해내다, 성공하다|Even under pressure, our team [came through] on time.
+throw away|to waste an opportunity|낭비하다, 버리다|Don't [throw away] this rare opportunity to study abroad.
+get away|to leave or set off|출발하다, 떠나다|We plan to [get away] early tomorrow morning to avoid traffic.
+knock out|to finish something quickly|해치우다, 끝내다|Let's [knock out] these last two tasks before lunch.
+make away with|to steal something and escape|훔쳐 달아나다|Someone [made away with] my bicycle from the rack.
+set about|to attack someone|공격하다, 덤벼들다|The stray cats [set about] each other over a piece of fish.`.split('\n').map(l=>{const [w,d,k,s]=l.split('|');return{w,d,k,s}});
+CATS.push({name:'Common Phrasal Verbs',ko:'영상 표현',items:VIDEO});
 let cat=CATS[0];
 function view(id){if(synth)synth.cancel();for(const s of ['list','sub','detail'])$(s).hidden=s!==id;scrollTo(0,0)}
 function show(i){
@@ -311,6 +495,18 @@ $('def').onclick=()=>say(cat.items[cur].d);
 $('word').onclick=()=>say(cat.items[cur].w);
 $('sent').onclick=()=>say(cat.items[cur].s.replace(/[\[\]]/g,''));
 for(const [id,r] of [['normal',0.95],['slow',0.65]])$(id).onclick=()=>{rate=r;$('normal').setAttribute('aria-pressed',id==='normal');$('slow').setAttribute('aria-pressed',id==='slow')};
+// 좌우로 밀어 이전/다음 이동 (왼쪽=다음, 오른쪽=이전)
+let start=null;
+$('detail').addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+$('detail').addEventListener('touchcancel',()=>{start=null});
+$('detail').addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  if(e.cancelable)e.preventDefault(); // 스와이프가 클릭(발음 재생)으로 처리되지 않게
+  const to=cur+(dx<0?1:-1);
+  if(to>=0&&to<cat.items.length)show(to);
+});
 addEventListener('keydown',e=>{
   if($('detail').hidden)return;
   if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
